@@ -21,3 +21,4 @@ Work from top to bottom. Pick ONE bounded task per autonomous run, verify agains
 
 - [x] (2026-12-07) Class C context cues + BIS stress test: join_cues in kp_context.yaml, tests/test_bis.py (80 sentences), eval/stress_bis.py; metrics in LEARNINGS.
 - [x] (2026-12-07) Gold-sheet audit (docs/EVALUATION.md), D7a/license, visual audit.
+- [x] (2026-12-07) तमिलनाडु demoted to suggest; BIS test + stress re-run.

@@ -1,6 +1,7 @@
 # Change log
 
 ## 0.3.0, 7 December 2026
+- तमिलनाडु (foreign place name) is suggest only.
 - BIS stress test (6,170 sentences, all green) and 80 derived sentence tests (tests/test_bis.py, tests/bis_cases.jsonl); the BIS .xlsx stays out of the repo and wheel.
 - kp_context.yaml `join_cues`: abbreviation tail, unit after a number and को "who" silence R14 join suggestions.
 - Visual audit complete: 5 page citations corrected, 2 rows demoted to suggest.

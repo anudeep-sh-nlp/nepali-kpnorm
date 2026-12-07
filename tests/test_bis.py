@@ -26,5 +26,7 @@ for line in open(os.path.join(here, 'bis_cases.jsonl'), encoding='utf-8'):
         check('no join ' + c['id'], not any(e['rule'] == 'KP-R14' and e['action'] == 'apply' and (' को' in e['original'] or ' ले' in e['original'] or ' मा' in e['original'] or 'कि' in e['original'] or 'पछि' in e['original']) for e in ev))
     if 'ki_genitive' in why or 'ka_name' in why:
         check('name की/का only suggested ' + c['id'], not any(' की' in e['original'] or ' का' in e['original'] for e in ev if e['action'] == 'apply'))
+    if 'foreign_place_name' in why:
+        check('तमिलनाडु kept ' + c['id'], 'तमिलनाडू' not in out and 'तमिलनाडु' in out and not any(e['action'] == 'apply' and 'तमिलनाडु' in e['original'] for e in ev))
 print(f'{n - bad}/{n} BIS sentence checks pass, {bad} failures')
 sys.exit(1 if bad else 0)

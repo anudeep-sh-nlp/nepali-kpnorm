@@ -245,7 +245,8 @@ rules:
     right: तमिलनाडू
     evidence: derived
     page: 46
-    action: apply
+    action: suggest
+    note: South Indian place name, not a Nepali स्थाननाम; the -ू rule is not applied to it (2026-12-07 decision). Suffixed forms follow suffix_policy.
   - wrong: बम्बइ
     right: बम्बई
     evidence: derived
