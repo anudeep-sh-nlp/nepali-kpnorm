@@ -1495,8 +1495,7 @@ rules:
     right: भगवान्
     evidence: derived
     page: 59
-    action: suggest
-    note: no halant when used as a personal name
+    action: apply   # D7a: pure tatsama, rarely a personal name (Anudip, 7 Dec)
   - wrong: श्रीमान
     right: श्रीमान्
     evidence: derived

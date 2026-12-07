@@ -14,6 +14,7 @@
 | 5 Dec | Claude, default | Sanskrit matches are unconfirmed candidates in a separate file (non-commercial licence); the engine does not read it. |
 
 | 7 Dec | Anudip | **D7, halant on `-वान्`/`-मान्`/tatsama words (p.59).** Name-ambiguous forms (धनवान, श्रीमान, भगवान, बुद्धिमान, जगत, शरद, विराट, आशावान, आस्थावान, आयुष्मान, महान, बलवान, गुणवान) stay `suggest`, since p.59 says they take no halant as personal names; `apply` only if `kp_context.yaml` ever gives a reliable not-a-name cue. Unambiguous tatsama words (भगवत्, उपनिषद्, पार्षद्, संवत्, परिषद्, संसद्, विद्वान्, सम्राट्, अर्थात्, यथावत्) are `apply`. |
+| 7 Dec | Anudip | **D7a.** भगवान → भगवान् is `apply` (pure tatsama, rarely a personal name); भाग्यवान stays `apply`; महान, बलवान, गुणवान, धनवान, श्रीमान, बुद्धिमान stay `suggest`. Licence: Apache-2.0 for the code, with NOTICE for CC0 Common Voice, Bhashini data and the book (permission for book examples pending). |
 | 7 Dec | Claude, default | With a case ending (संसदमा, परिषदका) G20 only suggests: p.59 lists bare forms and the book does not say whether the halant carries into suffixed forms. Engine field `suffix_policy: suggest`. भाग्यवान stays `apply` (not in D7; also name-capable, see AMBIGUITIES). |
 
 ## Waiting for Anudip
@@ -21,4 +22,4 @@
 1. **Linear conjuncts.** pp.48-49 encourage the linear form and call both shapes alternatives; p.48 warns against insisting where stacking causes no trouble. D3 is kept. Applying it adds an invisible character that can break search; `--no-linear` switches it off. Keep it on by default?
 2. **Numerals.** Confirm suggestion-only for तिन, बिस, तिस.
 3. Words long by polite usage (p.28); chandrabindu in surnames such as प्रसाईं.
-4. Rights for the book, the dictionary and the dissertation before public release.
+4. Rights for the book, the dictionary and the dissertation before public release. (Code licence decided: Apache-2.0, D7a. Book-example permission still pending.)

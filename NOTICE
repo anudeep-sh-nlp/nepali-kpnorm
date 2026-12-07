@@ -1,0 +1,22 @@
+kpnorm
+Copyright 2026 the kpnorm authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). The software is Apache-2.0;
+the data and reference works it was built with and tested against have their own terms:
+
+Mozilla Common Voice (Nepali sentences, tests/cv_ne.txt)
+  Released under CC0 1.0 (public domain dedication). https://commonvoice.mozilla.org/
+
+Bhashini, bis_pos_tagged_addn.xlsx (6,170 Nepali sentences with English glosses and BIS POS tags)
+  Cleared for open-source release via Bhashini. Test cases derived from it live under tests/.
+  The spreadsheet itself is not part of the installed package (pyproject.toml ships only the engine and rules).
+
+Kalebung Prastavana ra yasaka adharaharu (ed. Sanjay Bista, first edition, February 2017;
+Upama Prakashan, Kalebung)
+  The rules in rules/ implement the orthographic resolutions and examples of this book and cite its pages.
+  Permission to reproduce the book's examples is PENDING; until it is granted, treat the example
+  words in rules/ and tests/ as quoted for the purpose of rule citation only.
+  The scanned book, page images and any OCR text of it are NOT distributed with this project.
+
+Nepali Brihat Shabdakosh and the Prasain (2011/2012) dissertation
+  Not distributed. The engine can read a headword list supplied by the user through --lexicon.

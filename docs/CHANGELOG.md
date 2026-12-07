@@ -1,6 +1,8 @@
 # Change log
 
 ## Unreleased, 7 December 2026
+- D7a (G20): भगवान -> भगवान् is `apply`; भाग्यवान stays `apply`; the other name-capable forms stay `suggest`.
+- License: Apache-2.0 (`LICENSE`, `license` field in pyproject.toml) with `NOTICE` for Common Voice (CC0), Bhashini data and the book (permission pending). Wheel checked: engine, rules, LICENSE, NOTICE only.
 - Engine: suffix peeling takes up to two endings and knows `पर्तिर`, `बमोजिम`, `अनुसार` (p.50). One CV change: `तपाईंहरूसँग -> तपाईँहरूसँग`; cv_out.txt and cv_trace.jsonl regenerated.
 - Rules: KP-G19 rows गर्मी, तर्क, सर्प now cite p.59 (were p.58). eval/locate_rules_in_scan.py added (candidate finder for visual page checks).
 - Packaging: pyproject.toml (Python >= 3.9, only dependency pyyaml, `kpnorm` console script, rules installed under share/kpnorm/rules). CLI finds its rules next to the source or in the installed copy; `--version` added. No license field yet: rights are open (DECISIONS item 4).
