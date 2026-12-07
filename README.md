@@ -1,4 +1,4 @@
-# kpnorm 0.2 (release candidate, unverified)
+# kpnorm 0.3.1
 
 A spelling and word-joining normalizer for Nepali, following the Kalebung Prastavana (Kalimpong Proposal, 2016).
 Every change is listed with the rule and book page behind it. What the rules do not decide is left as written.
