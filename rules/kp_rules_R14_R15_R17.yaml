@@ -30,6 +30,29 @@ rules:
   - सँग
   - सित
   - सम्म
+  not_hosts:   # p.50: the host of a joined postposition is a noun, pronoun or number; these words cannot be one, so no join is suggested after them
+  - हो
+  - छ
+  - छन्
+  - छु
+  - छौ
+  - थियो
+  - थिए
+  - हुन्
+  - र
+  - तर
+  - पनि
+  - नै
+  - त
+  - नि
+  - कि
+  - की
+  - का
+  - ले
+  - मा
+  - सँग
+  - सम्म
+  - सित
   classifiers:
   - वटा
   - वटै

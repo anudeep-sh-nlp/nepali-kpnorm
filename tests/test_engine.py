@@ -132,6 +132,13 @@ check('second pass emits no apply event', not second_apply, second_apply[:3])
 for s, want in [('संसदमा बहस भयो ।', 'संसदमा बहस भयो ।'), ('परिषदका सदस्य आए ।', 'परिषदका सदस्य आए ।'),
                 ('विद्वानले भने ।', 'विद्वानले भने ।'), ('यो संसद हो ।', 'यो संसद् हो ।'), ('संसद्मा छ ।', 'संसद्मा छ ।')]:
     check('suffix policy', run(s) == nfc(want), (s, want, run(s)))
+# 9d. R14 precision: a copula, particle, postposition or the same word is not a host for a joined postposition (p.50)
+def r14_suggestions(s): return [e for rec in normalize(R, s)[1] for e in rec['events'] if e['rule'] == 'KP-R14' and e['action'] == 'suggest']
+for s in ['को को आए ।', 'यो हो की त्यो ।', 'यो पनि को हो ?', 'राम छ की छैन ?']:
+    check('R14 precision', not r14_suggestions(s), (s, r14_suggestions(s)))
+for s in ['आज को कुरा हो ।', 'राम्रो सँग बस ।', 'कलेज मा पढ ।', 'अहिले सम्म आएन ।']:
+    check('R14 precision', len(r14_suggestions(s)) == 1, (s, r14_suggestions(s)))
+    check('R14 precision', run(s) == s, (s, run(s)))   # a suggestion never changes the text
 # 9c. D7: name-capable forms are suggestions only; unambiguous tatsama words take the final halant (p.59)
 for s, want in [('बुद्धिमान प्रधान आए ।', 'बुद्धिमान प्रधान आए ।'), ('जगत छेत्री आए ।', 'जगत छेत्री आए ।'), ('शरद छेत्री आए ।', 'शरद छेत्री आए ।'),
                 ('महान नेता हुन् ।', 'महान नेता हुन् ।'), ('बलवान मान्छे हो ।', 'बलवान मान्छे हो ।'), ('श्रीमान आए ।', 'श्रीमान आए ।'),

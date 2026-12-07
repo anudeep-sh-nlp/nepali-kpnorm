@@ -11,7 +11,7 @@
 {"sentence": 10, "language": "ne", "input": "अझै निन्द्रा मरेको छैन।\n", "output": "अझै निन्द्रा मरेको छैन।\n", "events": []}
 {"sentence": 11, "language": "ne", "input": "अझै पनि विश्वास छ महिला फुटबललाई साथ र सहयोग गर्नुहुनेछ ।\n", "output": "अझै पनि विश्वास छ महिला फुटबललाई साथ र सहयोग गर्नुहुनेछ ।\n", "events": []}
 {"sentence": 12, "language": "ne", "input": "अण्डा र दाल खान लागेको ।\n", "output": "अन्डा र दाल खान लागेको ।\n", "events": [{"rule": "KP-R06.3", "page": 41, "action": "apply", "before": "अण्डा", "after": "अन्डा", "word": 0, "start": 0, "end": 5, "original": "अण्डा"}]}
-{"sentence": 13, "language": "ne", "input": "अत्ती गर्मी छ आज ।\n", "output": "अत्ती गर्मी छ आज ।\n", "events": [{"rule": "KP-G19", "page": 58, "action": "apply", "before": "गर्मी", "after": "गर्मी", "word": 1, "start": 6, "end": 11, "original": "गर्मी"}]}
+{"sentence": 13, "language": "ne", "input": "अत्ती गर्मी छ आज ।\n", "output": "अत्ती गर्मी छ आज ।\n", "events": []}
 {"sentence": 14, "language": "ne", "input": "अत्याधिक सवारीसाधन, अव्यवस्थित सहरीकरण, बिबिध कारणहरू छन नि भाई!\n", "output": "अत्याधिक सवारीसाधन, अव्यवस्थित सहरीकरण, बिबिध कारणहरू छन नि भाइ!\n", "events": [{"rule": "KP-G02", "page": 53, "action": "apply", "before": "भाई", "after": "भाइ", "word": 8, "start": 60, "end": 63, "original": "भाई"}]}
 {"sentence": 15, "language": "ne", "input": "अद्भुत छौ तिमीहरू!\n", "output": "अद्भुत छौ तिमीहरू!\n", "events": []}
 {"sentence": 16, "language": "ne", "input": "अधिकांश ठाउँ बिक्रीमा भएकाले खुला स्थानको माग बढी छ ।\n", "output": "अधिकांश ठाउँ बिक्रीमा भएकाले खुला स्थानको माग बढी छ ।\n", "events": []}
@@ -69,7 +69,7 @@
 {"sentence": 68, "language": "ne", "input": "अहिलेको मौसममा खासै राम्रो हुन्न होला ।\n", "output": "अहिलेको मौसममा खासै राम्रो हुन्न होला ।\n", "events": []}
 {"sentence": 69, "language": "ne", "input": "अहिलेलाई एक हजारवटा वाक्यहरु जम्मा गर्ने हो ।\n", "output": "अहिलेलाई एक हजारवटा वाक्यहरू जम्मा गर्ने हो ।\n", "events": [{"rule": "KP-G15", "page": 56, "action": "apply", "before": "वाक्यहरु", "after": "वाक्यहरू", "word": 3, "start": 20, "end": 28, "original": "वाक्यहरु"}]}
 {"sentence": 70, "language": "ne", "input": "अहिलेसम्म बैज्ञानिकहरुले प्रतिपादन गरेका कुनै सिद्धान्त लागु नहुने संसार ।\n", "output": "अहिलेसम्म बैज्ञानिकहरूले प्रतिपादन गरेका कुनै सिद्धान्त लागु नहुने संसार ।\n", "events": [{"rule": "KP-G15", "page": 56, "action": "apply", "before": "बैज्ञानिकहरुले", "after": "बैज्ञानिकहरूले", "word": 1, "start": 10, "end": 24, "original": "बैज्ञानिकहरुले"}]}
-{"sentence": 71, "language": "ne", "input": "आज अलि गर्मी कम छ जस्तो लागिराछ मलाई ।\n", "output": "आज अलि गर्मी कम छ जस्तो लागिराछ मलाई ।\n", "events": [{"rule": "KP-G19", "page": 58, "action": "apply", "before": "गर्मी", "after": "गर्मी", "word": 2, "start": 7, "end": 12, "original": "गर्मी"}], "before_cleanup": "अाज अलि गर्मी कम छ जस्तो लागिराछ मलाई ।\n"}
+{"sentence": 71, "language": "ne", "input": "आज अलि गर्मी कम छ जस्तो लागिराछ मलाई ।\n", "output": "आज अलि गर्मी कम छ जस्तो लागिराछ मलाई ।\n", "events": [], "before_cleanup": "अाज अलि गर्मी कम छ जस्तो लागिराछ मलाई ।\n"}
 {"sentence": 72, "language": "ne", "input": "आज एक्कासि रुघा लाग्न थाल्यो ।\n", "output": "आज एक्कासि रुघा लाग्न थाल्यो ।\n", "events": [], "before_cleanup": "अाज एक्कासि रुघा लाग्न थाल्यो ।\n"}
 {"sentence": 73, "language": "ne", "input": "आज कति गते हो?\n", "output": "आज कति गते हो?\n", "events": [], "before_cleanup": "अाज कति गते हो?\n"}
 {"sentence": 74, "language": "ne", "input": "आज जिमखानामा आवाजले भन्दै थियो त रामु काका भनेर ।\n", "output": "आज जिमखानामा आवाजले भन्दै थियो त रामु काका भनेर ।\n", "events": [], "before_cleanup": "अाज जिमखानामा अावाजले भन्दै थियो त रामु काका भनेर ।\n"}
@@ -158,7 +158,7 @@
 {"sentence": 157, "language": "ne", "input": "आरामै दाजु?\n", "output": "आरामै दाजु?\n", "events": []}
 {"sentence": 158, "language": "ne", "input": "आरोहण खुलेका अन्य हिमालमा पनि पारखीका पाइला पुगिसके ।\n", "output": "आरोहण खुलेका अन्य हिमालमा पनि पारखीका पाइला पुगिसके ।\n", "events": []}
 {"sentence": 159, "language": "ne", "input": "आलु खाएर पेडाको धाक\n", "output": "आलु खाएर पेडाको धाक\n", "events": []}
-{"sentence": 160, "language": "ne", "input": "इंग्ल्याण्डले ६ गोल हानि सक्यो ।\n", "output": "इंग्ल्याण्डले ६ गोल हानि सक्यो ।\n", "events": [{"rule": "KP-R17", "page": 51, "action": "suggest", "before": "हानि सक्यो", "after": "हानिसक्यो", "note": "join if this is one compound verb", "word": 2, "start": 20, "end": 30, "original": "हानि सक्यो"}]}
+{"sentence": 160, "language": "ne", "input": "इंग्ल्याण्डले ६ गोल हानि सक्यो ।\n", "output": "इंग्ल्याण्डले ६ गोल हानि सक्यो ।\n", "events": []}
 {"sentence": 161, "language": "ne", "input": "इन्टरनेट पनि कत्ती ढिलो चलेको ।\n", "output": "इन्टरनेट पनि कत्ती ढिलो चलेको ।\n", "events": []}
 {"sentence": 162, "language": "ne", "input": "उनको डाह गर्ने स्वाभाविकरूपमै धेरै हुन्छन् ।\n", "output": "उनको डाह गर्ने स्वाभाविकरूपमै धेरै हुन्छन् ।\n", "events": []}
 {"sentence": 163, "language": "ne", "input": "उनलाई एन्फाले विशेष योगदान बापत १५ लाख पुरस्कार दिएको छ ।\n", "output": "उनलाई एन्फाले विशेष योगदान बापत १५ लाख पुरस्कार दिएको छ ।\n", "events": []}
@@ -169,7 +169,7 @@
 {"sentence": 168, "language": "ne", "input": "उनीहरू ठगिँदा र विस्थापित हुँदा पनि नगरपालिका र दलाल नै फाइदामा ।\n", "output": "उनीहरू ठगिँदा र विस्थापित हुँदा पनि नगरपालिका र दलाल नै फाइदामा ।\n", "events": []}
 {"sentence": 169, "language": "ne", "input": "उनीहरू थर्पुतिरबाट आएका थिए ।\n", "output": "उनीहरू थर्पुतिरबाट आएका थिए ।\n", "events": []}
 {"sentence": 170, "language": "ne", "input": "उनीहरूलाई लाग्यो बजार विस्तार गरे त्यो सम्भव छ ।\n", "output": "उनीहरूलाई लाग्यो बजार विस्तार गरे त्यो सम्भव छ ।\n", "events": []}
-{"sentence": 171, "language": "ne", "input": "उनीहरूले विरोध गर्न पाउनुपर्ने तर्क राखे ।\n", "output": "उनीहरूले विरोध गर्न पाउनु पर्ने तर्क राखे ।\n", "events": [{"rule": "KP-G19", "page": 58, "action": "apply", "before": "तर्क", "after": "तर्क", "word": 4, "start": 31, "end": 35, "original": "तर्क"}, {"rule": "KP-R17", "page": 52, "action": "apply", "before": "पाउनुपर्ने", "after": "पाउनु पर्ने", "word": 3, "start": 20, "end": 30, "original": "पाउनुपर्ने"}]}
+{"sentence": 171, "language": "ne", "input": "उनीहरूले विरोध गर्न पाउनुपर्ने तर्क राखे ।\n", "output": "उनीहरूले विरोध गर्न पाउनु पर्ने तर्क राखे ।\n", "events": [{"rule": "KP-R17", "page": 52, "action": "apply", "before": "पाउनुपर्ने", "after": "पाउनु पर्ने", "word": 3, "start": 20, "end": 30, "original": "पाउनुपर्ने"}]}
 {"sentence": 172, "language": "ne", "input": "उन्नति चाहने मान्छेले निन्द्रा,भय,क्रोध,अल्छीपन जस्तो अवगुण त्याग्नु पर्दछ ।\n", "output": "उन्नति चाहने मान्छेले निन्द्रा,भय,क्रोध,अल्छीपन जस्तो अवगुण त्याग्नु पर्दछ ।\n", "events": []}
 {"sentence": 173, "language": "ne", "input": "उमेरले गर्दा पैसा चाहिँं आउँदैन ।\n", "output": "उमेरले गर्दा पैसा चाहिँं आउँदैन ।\n", "events": []}
 {"sentence": 174, "language": "ne", "input": "उसको दिन बलियो थियो ।\n", "output": "उसको दिन बलियो थियो ।\n", "events": []}
@@ -211,7 +211,7 @@
 {"sentence": 210, "language": "ne", "input": "कती पर्न सकेको यो झरी पनि!\n", "output": "कति पर्न सकेको यो झरी पनि!\n", "events": [{"rule": "KP-G03", "page": 53, "action": "apply", "before": "कती", "after": "कति", "word": 0, "start": 0, "end": 3, "original": "कती"}]}
 {"sentence": 211, "language": "ne", "input": "कथा रमाइलो छ, कौतुहलपूर्ण छ।\n", "output": "कथा रमाइलो छ, कौतुहलपूर्ण छ।\n", "events": []}
 {"sentence": 212, "language": "ne", "input": "कम्तीमा मैले थाहा पाएको छैन ।\n", "output": "कम्तीमा मैले थाहा पाएको छैन ।\n", "events": []}
-{"sentence": 213, "language": "ne", "input": "कर्म गर फलको आश नगर।\n", "output": "कर्म गर फलको आश नगर।\n", "events": [{"rule": "KP-G19", "page": 58, "action": "apply", "before": "कर्म", "after": "कर्म", "word": 0, "start": 0, "end": 4, "original": "कर्म"}]}
+{"sentence": 213, "language": "ne", "input": "कर्म गर फलको आश नगर।\n", "output": "कर्म गर फलको आश नगर।\n", "events": []}
 {"sentence": 214, "language": "ne", "input": "कलाको खेल नै मान्छेको मनसँग हो उसको मस्तिष्कसँग हो ।\n", "output": "कलाको खेल नै मान्छेको मनसँग हो उसको मस्तिष्कसँग हो ।\n", "events": []}
 {"sentence": 215, "language": "ne", "input": "कलामा त खास यस्ता मानकको कुनै अर्थ नै हुँदैन ।\n", "output": "कलामा त खास यस्ता मानकको कुनै अर्थ नै हुँदैन ।\n", "events": []}
 {"sentence": 216, "language": "ne", "input": "कलाले मानिसको त्यो क्षमतालाई थप परिस्कृत बनाउँछ ।\n", "output": "कलाले मानिसको त्यो क्षमतालाई थप परिस्कृत बनाउँछ ।\n", "events": []}
@@ -292,7 +292,7 @@
 {"sentence": 291, "language": "ne", "input": "कोही नेताले चुनाव हार्दैमा मुलक बरबाद हुँदैन ।\n", "output": "कोही नेताले चुनाव हार्दैमा मुलक बरबाद हुँदैन ।\n", "events": []}
 {"sentence": 292, "language": "ne", "input": "क्यामेरा खोल ।\n", "output": "क्यामेरा खोल ।\n", "events": []}
 {"sentence": 293, "language": "ne", "input": "क्षमा चाहन्छु।\n", "output": "क्षमा चाहन्छु।\n", "events": []}
-{"sentence": 294, "language": "ne", "input": "खर्चको आंकलन पनि त्यति बेलै हुन्छ।\n", "output": "खर्चको आंकलन पनि त्यति बेलै हुन्छ।\n", "events": [{"rule": "KP-R12", "page": 29, "action": "suggest", "before": "आंकलन", "after": "आँकलन", "note": "R12.d: only the chandrabindu form is a headword", "word": 1, "start": 7, "end": 12, "original": "आंकलन"}]}
+{"sentence": 294, "language": "ne", "input": "खर्चको आंकलन पनि त्यति बेलै हुन्छ।\n", "output": "खर्चको आंकलन पनि त्यति बेलै हुन्छ।\n", "events": []}
 {"sentence": 295, "language": "ne", "input": "खाइसकेको मैले त ।\n", "output": "खाइसकेको मैले त ।\n", "events": []}
 {"sentence": 296, "language": "ne", "input": "खाजा खाने बेला भयो कति बेर कुर्ने?\n", "output": "खाजा खाने बेला भयो कति बेर कुर्ने?\n", "events": []}
 {"sentence": 297, "language": "ne", "input": "खाजा खाने बेला भैसक्यो.\n", "output": "खाजा खाने बेला भैसक्यो.\n", "events": []}
@@ -316,7 +316,7 @@
 {"sentence": 315, "language": "ne", "input": "गर्दिन म अलमल ।\n", "output": "गर्दिन म अलमल ।\n", "events": []}
 {"sentence": 316, "language": "ne", "input": "गर्न थाल्छ म्याँ–म्याँ ।\n", "output": "गर्न थाल्छ म्याँ–म्याँ ।\n", "events": []}
 {"sentence": 317, "language": "ne", "input": "गर्नु पर्ने काम धेरै छ ।\n", "output": "गर्नु पर्ने काम धेरै छ ।\n", "events": []}
-{"sentence": 318, "language": "ne", "input": "गर्मीको मौसममा पौडी खेल्दा छुट्टै आनन्द नि।\n", "output": "गर्मीको मौसममा पौडी खेल्दा छुट्‌टै आनन्द नि।\n", "events": [{"rule": "KP-G19", "page": 58, "action": "apply", "before": "गर्मीको", "after": "गर्मीको", "word": 0, "start": 0, "end": 7, "original": "गर्मीको"}, {"rule": "KP-R13", "page": 29, "action": "apply", "before": "छुट्टै", "after": "छुट्‌टै", "note": "linear conjunct (decision D3)", "word": 4, "start": 27, "end": 33, "original": "छुट्टै"}], "before_cleanup": "गर्मीको मौसममा पौडी खेल्दा छुट्टै अानन्द नि।\n"}
+{"sentence": 318, "language": "ne", "input": "गर्मीको मौसममा पौडी खेल्दा छुट्टै आनन्द नि।\n", "output": "गर्मीको मौसममा पौडी खेल्दा छुट्‌टै आनन्द नि।\n", "events": [{"rule": "KP-R13", "page": 29, "action": "apply", "before": "छुट्टै", "after": "छुट्‌टै", "note": "linear conjunct (decision D3)", "word": 4, "start": 27, "end": 33, "original": "छुट्टै"}], "before_cleanup": "गर्मीको मौसममा पौडी खेल्दा छुट्टै अानन्द नि।\n"}
 {"sentence": 319, "language": "ne", "input": "गल्ती भएकोमा क्षमापार्थी छु।\n", "output": "गल्ती भएकोमा क्षमापार्थी छु।\n", "events": []}
 {"sentence": 320, "language": "ne", "input": "गाईले २ लिटर दूध दिन्छ।\n", "output": "गाईले २ लिटर दुध दिन्छ।\n", "events": [{"rule": "KP-R07", "page": 28, "action": "apply", "before": "दूध", "after": "दुध", "word": 2, "start": 13, "end": 16, "original": "दूध"}]}
 {"sentence": 321, "language": "ne", "input": "गाउँले र छिमेकी गाउँका भाइहरू पनि थिए ।\n", "output": "गाउँले र छिमेकी गाउँका भाइहरू पनि थिए ।\n", "events": []}
@@ -436,7 +436,7 @@
 {"sentence": 435, "language": "ne", "input": "तिमी एकदम राम्रो छौ ।\n", "output": "तिमी एकदम राम्रो छौ ।\n", "events": []}
 {"sentence": 436, "language": "ne", "input": "तिमी के के गर्न सक्छौ?\n", "output": "तिमी के के गर्न सक्छौ?\n", "events": []}
 {"sentence": 437, "language": "ne", "input": "तिमी के गर्दै छौ निर्मल?\n", "output": "तिमी के गर्दै छौ निर्मल?\n", "events": []}
-{"sentence": 438, "language": "ne", "input": "तिमी म संग नबोल ।\n", "output": "तिमी म संग नबोल ।\n", "events": [{"rule": "KP-R12", "page": 29, "action": "suggest", "before": "संग", "after": "सँग", "note": "R12.d: only the chandrabindu form is a headword", "word": 2, "start": 7, "end": 10, "original": "संग"}]}
+{"sentence": 438, "language": "ne", "input": "तिमी म संग नबोल ।\n", "output": "तिमी म संग नबोल ।\n", "events": []}
 {"sentence": 439, "language": "ne", "input": "तिमी हराएर हो नि भाई ।\n", "output": "तिमी हराएर हो नि भाइ ।\n", "events": [{"rule": "KP-G02", "page": 53, "action": "apply", "before": "भाई", "after": "भाइ", "word": 4, "start": 17, "end": 20, "original": "भाई"}]}
 {"sentence": 440, "language": "ne", "input": "तिमीलाई केही उपाय छ भने भन ।\n", "output": "तिमीलाई केही उपाय छ भने भन ।\n", "events": []}
 {"sentence": 441, "language": "ne", "input": "तिमीहरु अस्ति बौद्द किन गएको?\n", "output": "तिमीहरू अस्ति बौद्द किन गएको?\n", "events": [{"rule": "KP-G15", "page": 56, "action": "apply", "before": "तिमीहरु", "after": "तिमीहरू", "word": 0, "start": 0, "end": 7, "original": "तिमीहरु"}]}
@@ -602,7 +602,7 @@
 {"sentence": 601, "language": "ne", "input": "पोखरातिर त यति धेरै धुलो छैन होला है?\n", "output": "पोखरातिर त यति धेरै धुलो छैन होला है?\n", "events": []}
 {"sentence": 602, "language": "ne", "input": "पौडी खेल तर खुट्टा चै नफर्काउ है ।\n", "output": "पौडी खेल तर खुट्‌टा चै नफर्काउ है ।\n", "events": [{"rule": "KP-R13", "page": 29, "action": "apply", "before": "खुट्टा", "after": "खुट्‌टा", "note": "linear conjunct (decision D3)", "word": 3, "start": 12, "end": 18, "original": "खुट्टा"}]}
 {"sentence": 603, "language": "ne", "input": "प्यारो लाग्छ मलाई ।\n", "output": "प्यारो लाग्छ मलाई ।\n", "events": []}
-{"sentence": 604, "language": "ne", "input": "प्रकृतिका कोटी-कोटी सम्पदाको आंचल\n", "output": "प्रकृतिका कोटी-कोटी सम्पदाको आंचल\n", "events": [{"rule": "KP-R12", "page": 29, "action": "suggest", "before": "आंचल", "after": "आँचल", "note": "R12.d: only the chandrabindu form is a headword", "word": 4, "start": 29, "end": 33, "original": "आंचल"}]}
+{"sentence": 604, "language": "ne", "input": "प्रकृतिका कोटी-कोटी सम्पदाको आंचल\n", "output": "प्रकृतिका कोटी-कोटी सम्पदाको आंचल\n", "events": []}
 {"sentence": 605, "language": "ne", "input": "प्रणय दिवस भर्खरै सकियो ।\n", "output": "प्रणय दिवस भर्खरै सकियो ।\n", "events": []}
 {"sentence": 606, "language": "ne", "input": "प्रतियोगिताका विभिन्न चरणमा टोम्मीको टोलीले चमत्कारपूर्ण कुशलता प्रदर्शन गरेर आखिरमा जिती छाड्छ।\n", "output": "प्रतियोगिताका विभिन्न चरणमा टोम्मीको टोलीले चमत्कारपूर्ण कुशलता प्रदर्शन गरेर आखिरमा जिती छाड्छ।\n", "events": []}
 {"sentence": 607, "language": "ne", "input": "प्रतियोगिताको तुल पढेपछि टोम्मी रिसी रिक्सा अनि टेक टुक् टुक् भेट्न उत्निखेरै हिँड्यो ।\n", "output": "प्रतियोगिताको तुल पढेपछि टोम्मी रिसी रिक्सा अनि टेक टुक् टुक् भेट्न उत्निखेरै हिँड्यो ।\n", "events": []}
@@ -647,7 +647,7 @@
 {"sentence": 646, "language": "ne", "input": "बिहान उठ्ने बित्तिकै हिमाल देख्न पाईयोस्।\n", "output": "बिहान उठ्ने बित्तिकै हिमाल देख्न पाईयोस्।\n", "events": []}
 {"sentence": 647, "language": "ne", "input": "बिहान उठ्ने बित्तिकै झुल्के घाम देख्न पाईयोस्।\n", "output": "बिहान उठ्ने बित्तिकै झुल्के घाम देख्न पाईयोस्।\n", "events": []}
 {"sentence": 648, "language": "ne", "input": "बिहान बिहान भोक लाग्यो ।\n", "output": "बिहान बिहान भोक लाग्यो ।\n", "events": []}
-{"sentence": 649, "language": "ne", "input": "बिहानै यति गर्मी छ ।\n", "output": "बिहानै यति गर्मी छ ।\n", "events": [{"rule": "KP-G19", "page": 58, "action": "apply", "before": "गर्मी", "after": "गर्मी", "word": 2, "start": 11, "end": 16, "original": "गर्मी"}]}
+{"sentence": 649, "language": "ne", "input": "बिहानै यति गर्मी छ ।\n", "output": "बिहानै यति गर्मी छ ।\n", "events": []}
 {"sentence": 650, "language": "ne", "input": "बिहे गर्नुपर्छ कि के हो केटा?\n", "output": "बिहे गर्नु पर्छ कि के हो केटा?\n", "events": [{"rule": "KP-R17", "page": 52, "action": "apply", "before": "गर्नुपर्छ", "after": "गर्नु पर्छ", "word": 1, "start": 5, "end": 14, "original": "गर्नुपर्छ"}]}
 {"sentence": 651, "language": "ne", "input": "बिहेको साइत कैले छ?\n", "output": "बिहेको साइत कैले छ?\n", "events": []}
 {"sentence": 652, "language": "ne", "input": "बीचमा सोमप्रसाद पाण्डेको नेतृत्वमा सरकारले वार्ता टोली गठन गरेको थियो ।\n", "output": "बीचमा सोमप्रसाद पाण्डेको नेतृत्वमा सरकारले वार्ता टोली गठन गरेको थियो ।\n", "events": []}
@@ -656,7 +656,7 @@
 {"sentence": 655, "language": "ne", "input": "बुद्ध नेपालमै जन्मेका हुन्।\n", "output": "बुद्ध नेपालमै जन्मेका हुन्।\n", "events": []}
 {"sentence": 656, "language": "ne", "input": "बुबु खान्छ रमाई ।\n", "output": "बुबु खान्छ रमाई ।\n", "events": []}
 {"sentence": 657, "language": "ne", "input": "बेनीको बजार पनि तेति धुलो चै छैन ।\n", "output": "बेनीको बजार पनि तेति धुलो चै छैन ।\n", "events": []}
-{"sentence": 658, "language": "ne", "input": "बैंक ५ बजे बन्द हुन्छ ।\n", "output": "बैंक ५ बजे बन्द हुन्छ ।\n", "events": [{"rule": "KP-R12", "page": 29, "action": "suggest", "before": "बैंक", "after": "बैँक", "note": "R12.d: only the chandrabindu form is a headword", "word": 0, "start": 0, "end": 4, "original": "बैंक"}]}
+{"sentence": 658, "language": "ne", "input": "बैंक ५ बजे बन्द हुन्छ ।\n", "output": "बैंक ५ बजे बन्द हुन्छ ।\n", "events": []}
 {"sentence": 659, "language": "ne", "input": "बोटलाई नि भिडियो देखाइदिनु भाको?\n", "output": "बोटलाई नि भिडियो देखाइदिनु भाको?\n", "events": []}
 {"sentence": 660, "language": "ne", "input": "बोर्ड को नै आको हो र ब्रो?\n", "output": "बोर्ड को नै आको हो र ब्रो?\n", "events": [{"rule": "KP-R14", "page": 50, "action": "suggest", "before": "बोर्ड को", "after": "बोर्डको", "note": "may be a separate word", "word": 0, "start": 0, "end": 8, "original": "बोर्ड को"}]}
 {"sentence": 661, "language": "ne", "input": "बोलाउनु भो मामाले, जाउँ भन्नु भो आमाले ।\n", "output": "बोलाउनु भो मामाले, जाउँ भन्नु भो आमाले ।\n", "events": []}
@@ -713,7 +713,7 @@
 {"sentence": 712, "language": "ne", "input": "म त भर नभएको मान्छे, आस गर्दै बस्दा पछि रुन पर्ला नि ।\n", "output": "म त भर नभएको मान्छे, आस गर्दै बस्दा पछि रुन पर्ला नि ।\n", "events": []}
 {"sentence": 713, "language": "ne", "input": "म त भर्खर जिम गएर आएँ।\n", "output": "म त भर्खर जिम गएर आएँ।\n", "events": []}
 {"sentence": 714, "language": "ne", "input": "म त मक्ख परे ।\n", "output": "म त मक्ख परे ।\n", "events": []}
-{"sentence": 715, "language": "ne", "input": "म तपाईंको कार्यको लागि सक्षम छु कि छैन?\n", "output": "म तपाईँको कार्यको लागि सक्षम छु कि छैन?\n", "events": [{"rule": "KP-R12", "page": 47, "action": "apply", "before": "तपाईंको", "after": "तपाईँको", "word": 1, "start": 2, "end": 9, "original": "तपाईंको"}, {"rule": "KP-R17", "page": 51, "action": "suggest", "before": "लागि सक्षम", "after": "लागिसक्षम", "note": "join if this is one compound verb", "word": 3, "start": 18, "end": 28, "original": "लागि सक्षम"}]}
+{"sentence": 715, "language": "ne", "input": "म तपाईंको कार्यको लागि सक्षम छु कि छैन?\n", "output": "म तपाईँको कार्यको लागि सक्षम छु कि छैन?\n", "events": [{"rule": "KP-R12", "page": 47, "action": "apply", "before": "तपाईंको", "after": "तपाईँको", "word": 1, "start": 2, "end": 9, "original": "तपाईंको"}]}
 {"sentence": 716, "language": "ne", "input": "म पनि केटाहरूलाई त्यहीँ छाडेर फर्केँ ।\n", "output": "म पनि केटाहरूलाई त्यहीँ छाडेर फर्केँ ।\n", "events": []}
 {"sentence": 717, "language": "ne", "input": "म पनि जान्छु है त अहिले लाई ।\n", "output": "म पनि जान्छु है त अहिलेलाई ।\n", "events": [{"rule": "KP-R14", "page": 50, "action": "apply", "before": "अहिले लाई", "after": "अहिलेलाई", "word": 5, "start": 18, "end": 27, "original": "अहिले लाई"}]}
 {"sentence": 718, "language": "ne", "input": "म पनि ठिकै छु दाई ।\n", "output": "म पनि ठिकै छु दाई ।\n", "events": []}
@@ -731,7 +731,7 @@
 {"sentence": 730, "language": "ne", "input": "मञ्चमा नभई खेल मैदानबाट सन्यास लिने सोचेको थिएँ ।\n", "output": "मञ्चमा नभई खेल मैदानबाट सन्यास लिने सोचेको थिएँ ।\n", "events": []}
 {"sentence": 731, "language": "ne", "input": "मदिरा विदेशी ब्राण्ड को पर्यो जस्तो छ।\n", "output": "मदिरा विदेशी ब्राण्ड को पर्यो जस्तो छ।\n", "events": [{"rule": "KP-R14", "page": 50, "action": "suggest", "before": "ब्राण्ड को", "after": "ब्राण्डको", "note": "may be a separate word", "word": 2, "start": 13, "end": 23, "original": "ब्राण्ड को"}]}
 {"sentence": 732, "language": "ne", "input": "मध्य रात देखि लगातार देशभरि पानी परिरहेको छ ।\n", "output": "मध्य रातदेखि लगातार देशभरि पानी परिरहेको छ ।\n", "events": [{"rule": "KP-R14", "page": 50, "action": "apply", "before": "रात देखि", "after": "रातदेखि", "word": 1, "start": 5, "end": 13, "original": "रात देखि"}]}
-{"sentence": 733, "language": "ne", "input": "मनको लड्डु घ्यू संग\n", "output": "मनको लड्डु घ्यू संग\n", "events": [{"rule": "KP-R12", "page": 29, "action": "suggest", "before": "संग", "after": "सँग", "note": "R12.d: only the chandrabindu form is a headword", "word": 3, "start": 16, "end": 19, "original": "संग"}]}
+{"sentence": 733, "language": "ne", "input": "मनको लड्डु घ्यू संग\n", "output": "मनको लड्डु घ्यू संग\n", "events": []}
 {"sentence": 734, "language": "ne", "input": "मनलाइ छोयो यी शब्दहरुले।\n", "output": "मनलाइ छोयो यी शब्दहरूले।\n", "events": [{"rule": "KP-G15", "page": 56, "action": "apply", "before": "शब्दहरुले", "after": "शब्दहरूले", "word": 3, "start": 14, "end": 23, "original": "शब्दहरुले"}]}
 {"sentence": 735, "language": "ne", "input": "मलाइ एउटा राम्रो फोन किन्नुपरेको छ ।\n", "output": "मलाइ एउटा राम्रो फोन किन्नुपरेको छ ।\n", "events": []}
 {"sentence": 736, "language": "ne", "input": "मलाई अंग्रेजी फिलिमहरु हेर्ने सलाह दिनु परो।\n", "output": "मलाई अंग्रेजी फिलिमहरू हेर्ने सलाह दिनु परो।\n", "events": [{"rule": "KP-G15", "page": 56, "action": "apply", "before": "फिलिमहरु", "after": "फिलिमहरू", "word": 2, "start": 14, "end": 22, "original": "फिलिमहरु"}]}
@@ -835,7 +835,7 @@
 {"sentence": 834, "language": "ne", "input": "मोबाइल को सहि सदुपयोग हुनुपर्छ ।\n", "output": "मोबाइल को सहि सदुपयोग हुनु पर्छ ।\n", "events": [{"rule": "KP-R14", "page": 50, "action": "suggest", "before": "मोबाइल को", "after": "मोबाइलको", "note": "may be a separate word", "word": 0, "start": 0, "end": 9, "original": "मोबाइल को"}, {"rule": "KP-R17", "page": 52, "action": "apply", "before": "हुनुपर्छ", "after": "हुनु पर्छ", "word": 4, "start": 22, "end": 30, "original": "हुनुपर्छ"}]}
 {"sentence": 835, "language": "ne", "input": "मौसम परिवर्तन सङ्गै, स्वास्थमा असर पर्ने देखियो ।\n", "output": "मौसम परिवर्तन सङ्‌गै, स्वास्थमा असर पर्ने देखियो ।\n", "events": [{"rule": "KP-R13", "page": 29, "action": "apply", "before": "सङ्गै", "after": "सङ्‌गै", "note": "linear conjunct (decision D3)", "word": 2, "start": 14, "end": 19, "original": "सङ्गै"}]}
 {"sentence": 836, "language": "ne", "input": "मौसम विभागमा कति पहिलेसम्मको तथ्यांक हुन्छ?\n", "output": "मौसम विभागमा कति पहिलेसम्मको तथ्यांक हुन्छ?\n", "events": []}
-{"sentence": 837, "language": "ne", "input": "यता त असाध्यै गर्मी छ।\n", "output": "यता त असाध्यै गर्मी छ।\n", "events": [{"rule": "KP-G19", "page": 58, "action": "apply", "before": "गर्मी", "after": "गर्मी", "word": 3, "start": 14, "end": 19, "original": "गर्मी"}]}
+{"sentence": 837, "language": "ne", "input": "यता त असाध्यै गर्मी छ।\n", "output": "यता त असाध्यै गर्मी छ।\n", "events": []}
 {"sentence": 838, "language": "ne", "input": "यता नजिक कुनै जुत्ता पसल छ त?\n", "output": "यता नजिक कुनै जुत्ता पसल छ त?\n", "events": []}
 {"sentence": 839, "language": "ne", "input": "यता नजिकै मीठो खाजा पाइने रेस्टुरा कता छ ।\n", "output": "यता नजिकै मिठो खाजा पाइने रेस्टुरा कता छ ।\n", "events": [{"rule": "KP-R07", "page": 28, "action": "apply", "before": "मीठो", "after": "मिठो", "word": 2, "start": 10, "end": 14, "original": "मीठो"}]}
 {"sentence": 840, "language": "ne", "input": "यता सिड्नीमा पनि परिरहेको छ पानी ।\n", "output": "यता सिड्‌नीमा पनि परिरहेको छ पानी ।\n", "events": [{"rule": "KP-R13", "page": 29, "action": "apply", "before": "सिड्नीमा", "after": "सिड्‌नीमा", "note": "linear conjunct (decision D3)", "word": 1, "start": 4, "end": 12, "original": "सिड्नीमा"}]}
@@ -851,7 +851,7 @@
 {"sentence": 850, "language": "ne", "input": "यसपाली केही सिक्न सक्छु कि।\n", "output": "यसपाली केही सिक्न सक्छु कि।\n", "events": []}
 {"sentence": 851, "language": "ne", "input": "यसमा पुर्णविराम पनि आवश्यक छ?\n", "output": "यसमा पुर्णविराम पनि आवश्यक छ?\n", "events": []}
 {"sentence": 852, "language": "ne", "input": "यसरी आफ्नो शहर राम्रो त सबैले भन्छन् ।\n", "output": "यसरी आफ्नो सहर राम्रो त सबैले भन्छन् ।\n", "events": [{"rule": "KP-R02", "page": 34, "action": "apply", "before": "शहर", "after": "सहर", "note": "mainly a KP-R05 change (श to स)", "word": 2, "start": 11, "end": 14, "original": "शहर"}]}
-{"sentence": 853, "language": "ne", "input": "यसरी पानी परिराख्दा कतै नराम्रो पो हुने हो कि भन्ने डर लागि रहन्छ ।\n", "output": "यसरी पानी परिराख्दा कतै नराम्रो पो हुने हो कि भन्ने डर लागि रहन्छ ।\n", "events": [{"rule": "KP-R17", "page": 51, "action": "suggest", "before": "लागि रहन्छ", "after": "लागिरहन्छ", "note": "join if this is one compound verb", "word": 11, "start": 55, "end": 65, "original": "लागि रहन्छ"}]}
+{"sentence": 853, "language": "ne", "input": "यसरी पानी परिराख्दा कतै नराम्रो पो हुने हो कि भन्ने डर लागि रहन्छ ।\n", "output": "यसरी पानी परिराख्दा कतै नराम्रो पो हुने हो कि भन्ने डर लागि रहन्छ ।\n", "events": []}
 {"sentence": 854, "language": "ne", "input": "यसरी पुरा वाक्य लेख्दा हाम्रो प्रयोजनको लागि अझ बढी राम्रो हुन्छ ।\n", "output": "यसरी पुरा वाक्य लेख्दा हाम्रो प्रयोजनको लागि अझ बढी राम्रो हुन्छ ।\n", "events": []}
 {"sentence": 855, "language": "ne", "input": "यसरी प्रतियोगितामा प्रथम भएको टोम्मीको टोली पुरस्कार स्वरूप पाएको पाराग्लाइडिङको अनुभव गर्न पोखरा पुग्छ।\n", "output": "यसरी प्रतियोगितामा प्रथम भएको टोम्मीको टोली पुरस्कार स्वरूप पाएको पाराग्लाइडिङको अनुभव गर्न पोखरा पुग्छ।\n", "events": []}
 {"sentence": 856, "language": "ne", "input": "यसैले उनलाई बढी चिन्ता लागेको रहेछ ।\n", "output": "यसैले उनलाई बढी चिन्ता लागेको रहेछ ।\n", "events": []}
@@ -869,7 +869,7 @@
 {"sentence": 868, "language": "ne", "input": "यी हातले सधैं सधैं नेपाल लेख्न पाइयोस्।\n", "output": "यी हातले सधैँ सधैँ नेपाल लेख्न पाइयोस्।\n", "events": [{"rule": "KP-R12", "page": 29, "action": "apply", "before": "सधैं", "after": "सधैँ", "word": 2, "start": 9, "end": 13, "original": "सधैं"}, {"rule": "KP-R12", "page": 29, "action": "apply", "before": "सधैं", "after": "सधैँ", "word": 3, "start": 14, "end": 18, "original": "सधैं"}]}
 {"sentence": 869, "language": "ne", "input": "यो आवाज थप मुखरित हुन आवश्यक छ ।\n", "output": "यो आवाज थप मुखरित हुन आवश्यक छ ।\n", "events": []}
 {"sentence": 870, "language": "ne", "input": "यो कस्तो विडम्बना ।\n", "output": "यो कस्तो विडम्बना ।\n", "events": []}
-{"sentence": 871, "language": "ne", "input": "यो गर्मी महिनामा हिड्न चै गारो हुने ।\n", "output": "यो गर्मी महिनामा हिड्‌न चै गारो हुने ।\n", "events": [{"rule": "KP-G19", "page": 58, "action": "apply", "before": "गर्मी", "after": "गर्मी", "word": 1, "start": 3, "end": 8, "original": "गर्मी"}, {"rule": "KP-R13", "page": 29, "action": "apply", "before": "हिड्न", "after": "हिड्‌न", "note": "linear conjunct (decision D3)", "word": 3, "start": 17, "end": 22, "original": "हिड्न"}]}
+{"sentence": 871, "language": "ne", "input": "यो गर्मी महिनामा हिड्न चै गारो हुने ।\n", "output": "यो गर्मी महिनामा हिड्‌न चै गारो हुने ।\n", "events": [{"rule": "KP-R13", "page": 29, "action": "apply", "before": "हिड्न", "after": "हिड्‌न", "note": "linear conjunct (decision D3)", "word": 3, "start": 17, "end": 22, "original": "हिड्न"}]}
 {"sentence": 872, "language": "ne", "input": "यो गोरखधन्दा बिस्तारै बुझेको थिए ।\n", "output": "यो गोरखधन्दा बिस्तारै बुझेको थिए ।\n", "events": []}
 {"sentence": 873, "language": "ne", "input": "यो झरीले पनि दिक्कै बनायो।\n", "output": "यो झरीले पनि दिक्कै बनायो।\n", "events": []}
 {"sentence": 874, "language": "ne", "input": "यो त्यही रिपोर्टको नेपाली अनुवाद हो ।\n", "output": "यो त्यही रिपोर्टको नेपाली अनुवाद हो ।\n", "events": []}
@@ -961,7 +961,7 @@
 {"sentence": 960, "language": "ne", "input": "विवाह पार्टीमा आको छु म त।\n", "output": "विवाह पार्टीमा आको छु म त।\n", "events": []}
 {"sentence": 961, "language": "ne", "input": "विश्वबजारमा नेपाली ब्रान्ड बिरलै छन् ।\n", "output": "विश्वबजारमा नेपाली ब्रान्ड बिरलै छन् ।\n", "events": []}
 {"sentence": 962, "language": "ne", "input": "वीरहरूका रगतले, स्वतन्त्र र अटल।\n", "output": "वीरहरूका रगतले, स्वतन्त्र र अटल।\n", "events": []}
-{"sentence": 963, "language": "ne", "input": "वैदिक सनातन एवं प्राकृतिक धर्ममा विश्वास गर्ने नेपालीहरूले मनाउने प्रमुख पर्व दसैं हो।\n", "output": "वैदिक सनातन एवं प्राकृतिक धर्ममा विश्वास गर्ने नेपालीहरूले मनाउने प्रमुख पर्व दसैं हो।\n", "events": [{"rule": "KP-G19", "page": 58, "action": "apply", "before": "धर्ममा", "after": "धर्ममा", "word": 4, "start": 26, "end": 32, "original": "धर्ममा"}, {"rule": "KP-R12", "page": 29, "action": "suggest", "before": "दसैं", "after": "दसैँ", "word": 11, "start": 78, "end": 82, "original": "दसैं"}]}
+{"sentence": 963, "language": "ne", "input": "वैदिक सनातन एवं प्राकृतिक धर्ममा विश्वास गर्ने नेपालीहरूले मनाउने प्रमुख पर्व दसैं हो।\n", "output": "वैदिक सनातन एवं प्राकृतिक धर्ममा विश्वास गर्ने नेपालीहरूले मनाउने प्रमुख पर्व दसैं हो।\n", "events": [{"rule": "KP-R12", "page": 29, "action": "suggest", "before": "दसैं", "after": "दसैँ", "word": 11, "start": 78, "end": 82, "original": "दसैं"}]}
 {"sentence": 964, "language": "ne", "input": "शिक्षक तथा विद्यार्थी दुबैको हाजिरी हुन्छ आजकल ।\n", "output": "शिक्षक तथा विद्यार्थी दुवैको हाजिरी हुन्छ आजकल ।\n", "events": [{"rule": "KP-R01", "page": 37, "action": "apply", "before": "दुबैको", "after": "दुवैको", "word": 3, "start": 22, "end": 28, "original": "दुबैको"}]}
 {"sentence": 965, "language": "ne", "input": "शिक्षक साथी, आज शैक्षिक सत्रको पहिलो दिन हो ।\n", "output": "शिक्षक साथी, आज शैक्षिक सत्रको पहिलो दिन हो ।\n", "events": []}
 {"sentence": 966, "language": "ne", "input": "शिवरात्री पनि सकियो ।\n", "output": "शिवरात्री पनि सकियो ।\n", "events": []}
@@ -1012,7 +1012,7 @@
 {"sentence": 1011, "language": "ne", "input": "सयौं थुँगा फूलका हामी, एउटै माला नेपाली\n", "output": "सयौं थुँगा फुलका हामी, एउटै माला नेपाली\n", "events": [{"rule": "KP-R12", "page": 29, "action": "suggest", "before": "सयौं", "after": "सयौँ", "word": 0, "start": 0, "end": 4, "original": "सयौं"}, {"rule": "KP-R07", "page": 44, "action": "apply", "before": "फूलका", "after": "फुलका", "word": 2, "start": 11, "end": 16, "original": "फूलका"}]}
 {"sentence": 1012, "language": "ne", "input": "सरकारले वार्ता चाहिररहेको थियो ।\n", "output": "सरकारले वार्ता चाहिररहेको थियो ।\n", "events": []}
 {"sentence": 1013, "language": "ne", "input": "सरकारी बिदा कति दिन छ?\n", "output": "सरकारी बिदा कति दिन छ?\n", "events": []}
-{"sentence": 1014, "language": "ne", "input": "सर्प पनि मर्ने लाठी पनि नभाचिने\n", "output": "सर्प पनि मर्ने लाठी पनि नभाचिने\n", "events": [{"rule": "KP-G19", "page": 58, "action": "apply", "before": "सर्प", "after": "सर्प", "word": 0, "start": 0, "end": 4, "original": "सर्प"}]}
+{"sentence": 1014, "language": "ne", "input": "सर्प पनि मर्ने लाठी पनि नभाचिने\n", "output": "सर्प पनि मर्ने लाठी पनि नभाचिने\n", "events": []}
 {"sentence": 1015, "language": "ne", "input": "सर्भर बन्द भएको रहेछ ।\n", "output": "सर्भर बन्द भएको रहेछ ।\n", "events": []}
 {"sentence": 1016, "language": "ne", "input": "सस्तो तरकारी कता पाउछ?\n", "output": "सस्तो तरकारी कता पाउछ?\n", "events": []}
 {"sentence": 1017, "language": "ne", "input": "साउथ इन्डियन फिलिम हेर्दै थिए ।\n", "output": "साउथ इन्डियन फिलिम हेर्दै थिए ।\n", "events": []}
@@ -1042,7 +1042,7 @@
 {"sentence": 1041, "language": "ne", "input": "सिमरा तराईमा पर्छ ।\n", "output": "सिमरा तराईमा पर्छ ।\n", "events": []}
 {"sentence": 1042, "language": "ne", "input": "सिमरा बारा जिल्लामा पर्छ ।\n", "output": "सिमरा बारा जिल्लामा पर्छ ।\n", "events": []}
 {"sentence": 1043, "language": "ne", "input": "सिमराबाट भारतको रक्सौल नाका नजिक पर्छ ।\n", "output": "सिमराबाट भारतको रक्सौल नाका नजिक पर्छ ।\n", "events": []}
-{"sentence": 1044, "language": "ne", "input": "सिमरामा निकै गर्मी हुन्छ ।\n", "output": "सिमरामा निकै गर्मी हुन्छ ।\n", "events": [{"rule": "KP-G19", "page": 58, "action": "apply", "before": "गर्मी", "after": "गर्मी", "word": 2, "start": 13, "end": 18, "original": "गर्मी"}]}
+{"sentence": 1044, "language": "ne", "input": "सिमरामा निकै गर्मी हुन्छ ।\n", "output": "सिमरामा निकै गर्मी हुन्छ ।\n", "events": []}
 {"sentence": 1045, "language": "ne", "input": "सिमरामा विमानस्थल पनि छ ।\n", "output": "सिमरामा विमानस्थल पनि छ ।\n", "events": []}
 {"sentence": 1046, "language": "ne", "input": "सुनको भाउ कति छ?\n", "output": "सुनको भाउ कति छ?\n", "events": []}
 {"sentence": 1047, "language": "ne", "input": "सुपारी आप ककस्ले खानु भाछ त?\n", "output": "सुपारी आप ककस्ले खानु भाछ त?\n", "events": []}
@@ -1133,8 +1133,8 @@
 {"sentence": 1132, "language": "ne", "input": "हुन्छ भाइ, राम्रो सँग पढ ।\n", "output": "हुन्छ भाइ, राम्रो सँग पढ ।\n", "events": [{"rule": "KP-R14", "page": 50, "action": "suggest", "before": "राम्रो सँग", "after": "राम्रोसँग", "note": "may be a separate word", "word": 2, "start": 11, "end": 21, "original": "राम्रो सँग"}]}
 {"sentence": 1133, "language": "ne", "input": "हुन्छ यो त एकदमै राम्रो काम हो ।\n", "output": "हुन्छ यो त एकदमै राम्रो काम हो ।\n", "events": []}
 {"sentence": 1134, "language": "ne", "input": "हुन्छ रबिन, बिस्तारै बिस्तारै यो समुह बढाउन पर्छ ।\n", "output": "हुन्छ रबिन, बिस्तारै बिस्तारै यो समुह बढाउन पर्छ ।\n", "events": []}
-{"sentence": 1135, "language": "ne", "input": "हेटौंडा को वडा कार्यलय जादा,म धेरै पल्ट चडेको छु मयुरी ।\n", "output": "हेटौंडा को वडा कार्यलय जादा,म धेरै पल्ट चडेको छु मयुरी ।\n", "events": [{"rule": "KP-R12", "page": 29, "action": "suggest", "before": "हेटौंडा", "after": "हेटौँडा", "note": "R12.d: only the chandrabindu form is a headword", "word": 0, "start": 0, "end": 7, "original": "हेटौंडा"}, {"rule": "KP-R14", "page": 50, "action": "suggest", "before": "हेटौंडा को", "after": "हेटौंडाको", "note": "may be a separate word", "word": 0, "start": 0, "end": 10, "original": "हेटौंडा को"}]}
-{"sentence": 1136, "language": "ne", "input": "हेटौंडा सफा हुनुको कारण मयुरी हरु धेरै प्रयोग हुनुले पनि होला है क्रीतिका ।\n", "output": "हेटौंडा सफा हुनुको कारण मयुरीहरू धेरै प्रयोग हुनुले पनि होला है क्रीतिका ।\n", "events": [{"rule": "KP-R12", "page": 29, "action": "suggest", "before": "हेटौंडा", "after": "हेटौँडा", "note": "R12.d: only the chandrabindu form is a headword", "word": 0, "start": 0, "end": 7, "original": "हेटौंडा"}, {"rule": "KP-R14", "page": 50, "action": "apply", "before": "मयुरी हरु", "after": "मयुरीहरू", "word": 4, "start": 24, "end": 33, "original": "मयुरी हरु"}]}
+{"sentence": 1135, "language": "ne", "input": "हेटौंडा को वडा कार्यलय जादा,म धेरै पल्ट चडेको छु मयुरी ।\n", "output": "हेटौंडा को वडा कार्यलय जादा,म धेरै पल्ट चडेको छु मयुरी ।\n", "events": [{"rule": "KP-R14", "page": 50, "action": "suggest", "before": "हेटौंडा को", "after": "हेटौंडाको", "note": "may be a separate word", "word": 0, "start": 0, "end": 10, "original": "हेटौंडा को"}]}
+{"sentence": 1136, "language": "ne", "input": "हेटौंडा सफा हुनुको कारण मयुरी हरु धेरै प्रयोग हुनुले पनि होला है क्रीतिका ।\n", "output": "हेटौंडा सफा हुनुको कारण मयुरीहरू धेरै प्रयोग हुनुले पनि होला है क्रीतिका ।\n", "events": [{"rule": "KP-R14", "page": 50, "action": "apply", "before": "मयुरी हरु", "after": "मयुरीहरू", "word": 4, "start": 24, "end": 33, "original": "मयुरी हरु"}]}
 {"sentence": 1137, "language": "ne", "input": "हेटौडा जादासम्मको बाटो चै कस्तो छ?\n", "output": "हेटौडा जादासम्मको बाटो चै कस्तो छ?\n", "events": []}
 {"sentence": 1138, "language": "ne", "input": "हेटौडा प्रदेश नम्बर तिन को अईस्थाई राजधानी पनि हो ।\n", "output": "हेटौडा प्रदेश नम्बर तिन को अईस्थाई राजधानी पनि हो ।\n", "events": [{"rule": "KP-R08", "page": 45, "action": "keep", "before": "तिन", "after": "तिन", "note": "decided from neighbouring words", "word": 3, "start": 20, "end": 23, "original": "तिन"}, {"rule": "KP-R14", "page": 50, "action": "suggest", "before": "तिन को", "after": "तिनको", "note": "may be a separate word", "word": 3, "start": 20, "end": 26, "original": "तिन को"}]}
 {"sentence": 1139, "language": "ne", "input": "हेटौडा हो सबै भन्दा सफा\n", "output": "हेटौडा हो सबै भन्दा सफा\n", "events": []}

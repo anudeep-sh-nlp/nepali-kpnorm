@@ -205,7 +205,7 @@ class Rules:
                     return None, self._event('KP-R14', 50, 'suggest', f'{a} {b}', a + b)
                 return a + b, self._event('KP-R14', 50, 'apply', f'{a} {b}', a + b)
         for s in r14.get('join_suggest', []):
-            if fb == s: return None, self._event('KP-R14', 50, 'suggest', f'{a} {b}', a + b, 'may be a separate word')
+            if fb == s and fa != fb and fa not in r14.get('not_hosts', []): return None, self._event('KP-R14', 50, 'suggest', f'{a} {b}', a + b, 'may be a separate word')
         if fa[-1:] in ('ि', 'इ') and any(fb.startswith(v) for v in r17.get('vectors', [])) and self._absolutive(fa):
             return None, self._event('KP-R17', 51, 'suggest', f'{a} {b}', a + b, 'join if this is one compound verb')
         return None, None
