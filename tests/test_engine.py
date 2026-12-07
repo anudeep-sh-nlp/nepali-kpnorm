@@ -119,6 +119,15 @@ got = sorted((e['word'], e['original']) for e in rec['events'])
 check('positions after joins', got == [(1, 'घर बाट'), (3, 'चार वटा'), (5, 'तिन')], got)
 N = Rules(RULES, use_linear=False)
 check('linear off', normalize(N, 'यो शङ्का हो ।')[0] == 'यो शङ्का हो ।', 'no-linear')
+# 9a. no no-op events: an apply or suggest event never has before == after, and a second pass over the output emits no apply event
+noop, second_apply = [], []
+for s in inputs:
+    s = clean(s)
+    out, recs = normalize(R, s)
+    noop += [e for rec in recs for e in rec['events'] if e['action'] in ('apply', 'suggest') and e['before'] == e['after']]  # 'keep' reports from the context pass are informational
+    second_apply += [e for rec in normalize(R, out)[1] for e in rec['events'] if e['action'] == 'apply']
+check('no-op events', not noop, noop[:3])
+check('second pass emits no apply event', not second_apply, second_apply[:3])
 # 9b. position-dependent rules: a final halant is not carried into suffixed forms (p.59 lists bare forms only)
 for s, want in [('संसदमा बहस भयो ।', 'संसदमा बहस भयो ।'), ('परिषदका सदस्य आए ।', 'परिषदका सदस्य आए ।'),
                 ('विद्वानले भने ।', 'विद्वानले भने ।'), ('यो संसद हो ।', 'यो संसद् हो ।'), ('संसद्मा छ ।', 'संसद्मा छ ।')]:

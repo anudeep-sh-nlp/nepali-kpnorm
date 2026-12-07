@@ -25,6 +25,7 @@ Build `kpnorm` into the most accurate, transparent, rule-traceable, open-source 
 - Every rule file that defines `patterns` must also define `pattern_tests` (in/out pairs, including must-not-change rows). `python3 eval/audit_rules.py rules/kp_rules_*.yaml` must report 0 problems.
 - A `pattern_tests` row may describe a `suggest`-level result; the engine leaves the text unchanged and reports the suggestion. Test with the real engine (`Rules.word`), not the regex alone.
 - Page citations must be checked against the scan (book page p is on PDF page floor(p/2)+2 in `kalebung_prastavana.pdf`; it is image-only, no text layer).
+- An `apply` or `suggest` event must have before != after, and a second pass over any output emits zero `apply` events (tests: "no-op events", "second pass emits no apply event").
 - After any change, `tests/cv_out.txt` must equal the current CV output unless the change is intended and logged.
 
 ## Self-Improvement Protocol (After Every Cycle)

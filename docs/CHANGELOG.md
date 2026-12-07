@@ -1,6 +1,7 @@
 # Change log
 
 ## Unreleased, 7 December 2026
+- Trace: fixed no-op `apply` events (KP-G19 rows that differ from their target only by a ZWNJ fired on already-clean words). Second-run apply events on CV: 11 -> 0.
 - D7 (G20): महान, बलवान, गुणवान now `suggest`; आशावान, आस्थावान, आयुष्मान added as `suggest`; सम्राट and new rows भगवत, उपनिषद, पार्षद, संवत are `apply`.
 - Engine: rule field `suffix_policy: suggest` (used by KP-G20) so a final halant is not applied to suffixed forms (संसदमा was becoming संसद्मा).
 - eval/audit_rules.py: citation and example audit for all rule files.

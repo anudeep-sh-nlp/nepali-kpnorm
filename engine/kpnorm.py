@@ -169,6 +169,7 @@ class Rules:
         if end and action == 'apply' and r.get('suffix_policy') == 'suggest':
             action = 'suggest'                                   # position-dependent rule (word-final halant): the book gives bare forms only
         after = r['right'][0] + end
+        if len(r['right']) == 1 and after == tok: return tok, ev  # row differs from the word only by a joiner it already lacks: no event
         ev.append(self._event(r['rule'], r['page'], action, tok, after if len(r['right']) == 1 else ' | '.join(x + end for x in r['right']), r['note']))
         return (after if action == 'apply' else tok), ev
 
