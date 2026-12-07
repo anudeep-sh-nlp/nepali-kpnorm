@@ -1375,6 +1375,7 @@ rules:
     - सर्प
 - id: KP-G20
   title: Halant on listed verb forms and tatsama words
+  suffix_policy: suggest   # p.59 lists bare forms only; with a case ending (संसदमा) the engine only suggests
   pages:
   - 59
   patterns:
@@ -1417,12 +1418,14 @@ rules:
     right: बलवान्
     evidence: derived
     page: 59
-    action: apply
+    action: suggest
+    note: name-capable form; no halant when used as a personal name (p.59); decision D7
   - wrong: गुणवान
     right: गुणवान्
     evidence: derived
     page: 59
-    action: apply
+    action: suggest
+    note: name-capable form; no halant when used as a personal name (p.59); decision D7
   - wrong: अर्थात
     right: अर्थात्
     evidence: derived
@@ -1447,7 +1450,8 @@ rules:
     right: महान्
     evidence: derived
     page: 59
-    action: apply
+    action: suggest
+    note: name-capable form; no halant when used as a personal name (p.59); decision D7
   - wrong: पश्चात
     right: पश्चात्
     evidence: derived
@@ -1509,8 +1513,45 @@ rules:
     right: सम्राट्
     evidence: derived
     page: 59
+    action: apply
+  - wrong: आशावान
+    right: आशावान्
+    evidence: derived
+    page: 59
     action: suggest
-    note: no halant when used as a personal name
+    note: name-capable form; no halant when used as a personal name (p.59); decision D7
+  - wrong: आस्थावान
+    right: आस्थावान्
+    evidence: derived
+    page: 59
+    action: suggest
+    note: name-capable form; no halant when used as a personal name (p.59); decision D7
+  - wrong: आयुष्मान
+    right: आयुष्मान्
+    evidence: derived
+    page: 59
+    action: suggest
+    note: name-capable form; no halant when used as a personal name (p.59); decision D7
+  - wrong: भगवत
+    right: भगवत्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: उपनिषद
+    right: उपनिषद्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: पार्षद
+    right: पार्षद्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: संवत
+    right: संवत्
+    evidence: derived
+    page: 59
+    action: apply
   must_not_change:
   - page: 59
     words:

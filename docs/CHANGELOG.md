@@ -1,6 +1,8 @@
 # Change log
 
 ## Unreleased, 7 December 2026
+- D7 (G20): महान, बलवान, गुणवान now `suggest`; आशावान, आस्थावान, आयुष्मान added as `suggest`; सम्राट and new rows भगवत, उपनिषद, पार्षद, संवत are `apply`.
+- Engine: rule field `suffix_policy: suggest` (used by KP-G20) so a final halant is not applied to suffixed forms (संसदमा was becoming संसद्मा).
 - eval/audit_rules.py: citation and example audit for all rule files.
 - Rules: `pattern_tests` added to KP-G10, G11, G15, G19, G20 (pp.55, 56, 58, 59); no engine or rule behaviour changed.
 - tests/test_engine.py: new group "pattern tests" runs every `pattern_tests` row through `Rules.word` (60/60); a row may be met by an applied change or a reported suggestion.

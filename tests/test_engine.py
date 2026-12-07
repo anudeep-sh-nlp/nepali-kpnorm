@@ -119,6 +119,18 @@ got = sorted((e['word'], e['original']) for e in rec['events'])
 check('positions after joins', got == [(1, 'घर बाट'), (3, 'चार वटा'), (5, 'तिन')], got)
 N = Rules(RULES, use_linear=False)
 check('linear off', normalize(N, 'यो शङ्का हो ।')[0] == 'यो शङ्का हो ।', 'no-linear')
+# 9b. position-dependent rules: a final halant is not carried into suffixed forms (p.59 lists bare forms only)
+for s, want in [('संसदमा बहस भयो ।', 'संसदमा बहस भयो ।'), ('परिषदका सदस्य आए ।', 'परिषदका सदस्य आए ।'),
+                ('विद्वानले भने ।', 'विद्वानले भने ।'), ('यो संसद हो ।', 'यो संसद् हो ।'), ('संसद्मा छ ।', 'संसद्मा छ ।')]:
+    check('suffix policy', run(s) == nfc(want), (s, want, run(s)))
+# 9c. D7: name-capable forms are suggestions only; unambiguous tatsama words take the final halant (p.59)
+for s, want in [('बुद्धिमान प्रधान आए ।', 'बुद्धिमान प्रधान आए ।'), ('जगत छेत्री आए ।', 'जगत छेत्री आए ।'), ('शरद छेत्री आए ।', 'शरद छेत्री आए ।'),
+                ('महान नेता हुन् ।', 'महान नेता हुन् ।'), ('बलवान मान्छे हो ।', 'बलवान मान्छे हो ।'), ('श्रीमान आए ।', 'श्रीमान आए ।'),
+                ('आयुष्मान भव ।', 'आयुष्मान भव ।'), ('सम्राट अशोक आए ।', 'सम्राट् अशोक आए ।'), ('यथावत राख ।', 'यथावत् राख ।'),
+                ('अर्थात तिमी ।', 'अर्थात् तिमी ।'), ('संवत २०८२ ।', 'संवत् २०८२ ।'), ('पार्षद आए ।', 'पार्षद् आए ।'),
+                ('उपनिषद पढ ।', 'उपनिषद् पढ ।'), ('भगवत गीता ।', 'भगवत् गीता ।')]:
+    check('D7 name policy', run(s) == nfc(want), (s, want, run(s)))
+    check('second run changes nothing', run(run(s)) == run(s), s)
 # 10. pattern_tests in the rule files, run through the real engine word by word (adversarial: includes must-not-change rows)
 for r in rules:
     for t in r.get('pattern_tests', []):

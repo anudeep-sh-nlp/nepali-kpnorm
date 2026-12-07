@@ -95,7 +95,7 @@ class Rules:
             action = c.get('action', rule.get('action', 'suggest'))
             row = {'rule': rule['id'], 'page': c.get('page', rule.get('page')), 'right': right,
                    'action': 'suggest' if len(right) > 1 and action == 'apply' else action,
-                   'evidence': c.get('evidence'), 'note': c.get('note')}
+                   'evidence': c.get('evidence'), 'note': c.get('note'), 'suffix_policy': rule.get('suffix_policy')}
             wrong = nfc(c['wrong'])
             if rule['id'] == 'KP-R13': continue                  # handled by clusters
             key = tuple(strip(wrong).split(' '))
@@ -166,6 +166,8 @@ class Rules:
             return tok, ev
         action = r['action']
         if action == 'context': return tok, ev                   # decided by the context pass
+        if end and action == 'apply' and r.get('suffix_policy') == 'suggest':
+            action = 'suggest'                                   # position-dependent rule (word-final halant): the book gives bare forms only
         after = r['right'][0] + end
         ev.append(self._event(r['rule'], r['page'], action, tok, after if len(r['right']) == 1 else ' | '.join(x + end for x in r['right']), r['note']))
         return (after if action == 'apply' else tok), ev
