@@ -1,6 +1,7 @@
 # Change log
 
 ## Unreleased, 7 December 2026
+- Visual audit complete: 5 page citations corrected, 2 rows demoted to suggest.
 - Gold-sheet audit (docs/EVALUATION.md): eval/audit_gold.py; eval/score.py scores per word and canonicalises ऱ्; id-mapped eval/reader_sheet_completed.csv.
 - D8: R17 honorific `-नु हुन्छ` suggest only; R12 2nd-person cue; rows चाहिँ, तपाईँ, स्रोत. CV: 19 lines change, all intended; cv_out.txt/cv_trace.jsonl regenerated.
 - D7a (G20): भगवान -> भगवान् is `apply`; भाग्यवान stays `apply`; the other name-capable forms stay `suggest`.

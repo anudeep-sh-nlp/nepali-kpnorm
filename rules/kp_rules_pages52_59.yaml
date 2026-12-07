@@ -1212,23 +1212,25 @@ rules:
   - wrong: परिक्षा
     right: परीक्षा
     evidence: derived
-    page: 57
-    action: apply
+    page: 32
+    action: suggest
+    note: no printed example in the book; extends the p.32 -क्षा pattern, so suggest only (visual audit 2026-12-07)
   - wrong: प्रतिक्षा
     right: प्रतीक्षा
     evidence: derived
-    page: 57
+    page: 32
     action: apply
   - wrong: समिक्षा
     right: समीक्षा
     evidence: derived
-    page: 57
+    page: 32
     action: apply
   - wrong: निरिक्षा
     right: निरीक्षा
     evidence: derived
-    page: 57
-    action: apply
+    page: 32
+    action: suggest
+    note: no printed example in the book; extends the p.32 -क्षा pattern, so suggest only (visual audit 2026-12-07)
   - wrong: मानविय
     right: मानवीय
     evidence: derived
@@ -1258,7 +1260,7 @@ rules:
   - wrong: राष्ट्रीय
     right: राष्ट्रिय
     evidence: derived
-    page: 57
+    page: 58
     action: apply
   must_not_change:
   - page: 57

@@ -16,3 +16,4 @@
 - **2026-12-07, `दाई` vs `दाइ`.** Reader changes दाई → दाइ (8 rows); दाई is also a word (nurse). No rule until a context cue exists.
 - **2026-12-07, subject-less `भन्छौं` / `गर्छौं` / `सुन्छौं`.** p.47 lists the 1st-person form; with no pronoun the person is unknown (Nepali drops the subject), so the engine applies. Only an explicit 2nd-person pronoun now blocks it.
 - **2026-12-07, `काठमाडौं` / `काठमाडौँ`** (R12 suggest, reader writes ौँ). Tatsama-vs-Nepali call for a proper name; stays a suggestion.
+- **2026-12-07, visual audit.** परिक्षा→परीक्षा and निरिक्षा→निरीक्षा have no printed example (p.32 has प्रतीक्षा, समीक्षा only); now suggest. राष्ट्रीय→राष्ट्रिय is the p.58 exception to the -ईय rule (p.57); p.37 also prints अन्ताराष्ट्रिय. ZWNJ in linear-conjunct rows (p.29, 48, 49) is not visible in print; kept as rendering of the printed linear form.

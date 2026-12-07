@@ -206,13 +206,13 @@ rules:
   - wrong: शहर
     right: सहर
     evidence: derived
-    page: 34
+    page: 27
     action: apply
     note: mainly a KP-R05 change (श to स)
   - wrong: शहीद
     right: सहिद
     evidence: derived
-    page: 34
+    page: 27
     action: apply
     note: mainly a KP-R05 change (श to स)
   - wrong: कानून

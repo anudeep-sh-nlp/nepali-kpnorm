@@ -4,7 +4,7 @@ Work from top to bottom. Pick ONE bounded task per autonomous run, verify agains
 
 ## Phase 1: Rule Audit & Edge-Case Hardening
 - [x] Mechanical audit: every rule has id, page citation (25-59), a page per correction, examples; every `patterns` rule has `pattern_tests` (`eval/audit_rules.py`, 2026-12-07).
-- [ ] Visual page audit (partial, 2026-12-07). OCR-located on the cited page: 224/282 `derived` apply rows and 27/37 `stated` apply rows (`eval/locate_rules_in_scan.py`); that is a locator, not a reading. Read by eye and confirmed: pp.32, 35, 41, 44-47, 50, 54-56, 58, 59 (all `stated` rows that OCR missed, the 6 `other_page` and 33 `not_found` derived rows). Found and fixed: G19 pages (58 -> 59). Remaining: read the remaining `on_page` rows' pages (pp.26-31, 36-40, 42-43, 48-49, 51-53, 57) against their rows.
+- [x] (2026-12-07) Visual page audit: every cited page read by eye against its rows (pp.26-59). Fixed: शहर/शहीद p.34→27, राष्ट्रीय p.57→58 (explicit exception), प्रतिक्षा/समिक्षा p.57→32, परिक्षा/निरिक्षा demoted to suggest (no printed example). ZWNJ in सङ्‌का-type rows cannot be seen in print; they follow p.29 item 13 (linear form).
 - [x] KP-G20 `-वान्` split resolved by D7 (2026-12-07); open: भाग्यवान, suffixed forms (AMBIGUITIES.md).
 - [x] (2026-12-07) Expand `tests/test_engine.py` with adversarial Devanagari Unicode tests (NFC/NFD, ZWJ/ZWNJ in conjuncts, split matras, chandrabindu vs. shirbindu, punctuation/numerals).
 - [x] (2026-12-07) Audit `rules/kp_context.yaml` for high-frequency Nepali homographs and postposition/verb-splitting boundaries; add 20+ sentence-level disambiguation tests.
