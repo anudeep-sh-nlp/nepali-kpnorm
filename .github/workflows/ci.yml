@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install --upgrade pip pyyaml
+      - name: Green gate (test_engine, kp_context, audit_rules, metrics/idempotency, cv_out)
+        run: PYTHON=python bash eval/green_gate.sh
+      - name: Packaging smoke test
+        run: |
+          python -m pip install .
+          cd "$RUNNER_TEMP"
+          echo 'यो शहर बाट हामि जान्छौं ।' | kpnorm | head -1 | grep -q 'सहरबाट'
+          kpnorm --version

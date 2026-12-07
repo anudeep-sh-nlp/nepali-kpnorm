@@ -1,6 +1,9 @@
 # Change log
 
 ## Unreleased, 7 December 2026
+- Packaging: pyproject.toml (Python >= 3.9, only dependency pyyaml, `kpnorm` console script, rules installed under share/kpnorm/rules). CLI finds its rules next to the source or in the installed copy; `--version` added. No license field yet: rights are open (DECISIONS item 4).
+- CI: .github/workflows/ci.yml (Python 3.9-3.13) runs eval/green_gate.sh and an install smoke test.
+- eval/green_gate.sh: single entry point for the whole gate.
 - kp_context.yaml: 25 new sentence-level tests (41 total); engine test now also checks the reported status.
 - Engine: Markdown code spans and Windows paths are protected from respelling.
 - Tests: 38 adversarial Unicode cases and 149 property checks (NFC/NFD, ZWJ/ZWNJ, split matras, debris, protected spans, numerals, punctuation, other scripts).

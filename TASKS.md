@@ -15,6 +15,6 @@ Work from top to bottom. Pick ONE bounded task per autonomous run, verify agains
 - [x] (2026-12-07) Add automated telemetry script (`eval/metrics.py`) computing change rate per 1,000 words, rule-coverage distribution, and idempotency verification.
 
 ## Phase 3: Open-Source Packaging & Community Release
-- [ ] Add `pyproject.toml` with clean CLI entry point (`kpnorm`), Python 3.9+ typing, and zero external runtime dependencies beyond `pyyaml`.
-- [ ] Add `eval/audit_rules.py` to CI.
-- [ ] Add GitHub Actions CI (`.github/workflows/ci.yml`) running `test_engine.py`, `kp_context.py`, and `cv_ne.txt` idempotency on every push/PR.
+- [x] (2026-12-07) Add `pyproject.toml` with clean CLI entry point (`kpnorm`), Python 3.9+ typing, and zero external runtime dependencies beyond `pyyaml`.
+- [x] (2026-12-07) Add `eval/audit_rules.py` to CI (via `eval/green_gate.sh`).
+- [x] (2026-12-07; written and mutation-tested locally, not yet run on GitHub) Add GitHub Actions CI (`.github/workflows/ci.yml`) running `test_engine.py`, `kp_context.py`, and `cv_ne.txt` idempotency on every push/PR.

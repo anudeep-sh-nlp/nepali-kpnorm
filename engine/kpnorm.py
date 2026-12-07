@@ -393,17 +393,30 @@ def normalize(rules, text, from_html=False):
     return ''.join(out), records
 
 
-def main(argv=None):
+__version__ = '0.2.0'
+
+
+def default_rules_dir():
+    """Rules next to a source checkout, else the copy installed under <prefix>/share/kpnorm/rules."""
     here = os.path.dirname(os.path.abspath(__file__))
+    for d in (os.path.join(here, '..', 'rules'), os.path.join(sys.prefix, 'share', 'kpnorm', 'rules'),
+              os.path.join(getattr(sys, 'base_prefix', sys.prefix), 'share', 'kpnorm', 'rules'),
+              os.path.join(os.path.expanduser('~'), '.local', 'share', 'kpnorm', 'rules')):
+        if os.path.isfile(os.path.join(d, 'kp_context.yaml')): return os.path.normpath(d)
+    raise SystemExit('kpnorm: rules directory not found; pass --rules DIR')
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('input', nargs='?')
-    ap.add_argument('--rules', default=os.path.join(here, '..', 'rules'))
+    ap.add_argument('--rules', default=None, help='rules directory (default: the copy next to the source or installed with the package)')
+    ap.add_argument('--version', action='version', version='kpnorm ' + __version__)
     ap.add_argument('--lexicon')
     ap.add_argument('--trace')
     ap.add_argument('--html', action='store_true')
     ap.add_argument('--no-linear', action='store_true', help='do not rewrite conjuncts in linear form (KP-R13)')
     a = ap.parse_args(argv)
-    rules = Rules(a.rules, a.lexicon, not a.no_linear)
+    rules = Rules(a.rules or default_rules_dir(), a.lexicon, not a.no_linear)
     text = open(a.input, encoding='utf-8').read() if a.input else sys.stdin.read()
     out, records = normalize(rules, text, a.html)
     sys.stdout.write(out)

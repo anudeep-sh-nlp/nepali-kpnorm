@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kpnorm"
+version = "0.2.0"
+description = "Rule-traceable Nepali orthography normalizer grounded in Kalebung Prastavana"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pyyaml>=5.4"]
+keywords = ["nepali", "devanagari", "normalization", "orthography", "nlp"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Natural Language :: Nepali",
+    "Topic :: Text Processing :: Linguistic",
+]
+# No license field on purpose: rights for the book, dictionary and dissertation are still open (docs/DECISIONS.md, item 4).
+
+[project.scripts]
+kpnorm = "kpnorm:main"
+
+[tool.setuptools]
+package-dir = {"" = "engine"}
+py-modules = ["kpnorm"]
+
+[tool.setuptools.data-files]
+"share/kpnorm/rules" = ["rules/kp_rules_*.yaml", "rules/kp_context.yaml"]

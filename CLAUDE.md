@@ -16,7 +16,7 @@ Build `kpnorm` into the most accurate, transparent, rule-traceable, open-source 
 - **Zero Silent Guesswork on Ambiguity:** Homographs and context-dependent forms (`बिस`, `को`, `पछि`, etc.) must use `kp_context.yaml` or emit `suggest`/`abstain`—never silently overwrite when context is undecidable.
 - **Unicode & Script Discipline:** Normalize broken two-piece vowels and invisible debris, preserve meaningful ZWJ/ZWNJ, never corrupt URLs, emails, hashtags, or non-Nepali sentences.
 - **Rights Hygiene:** Keep `tests/cv_ne.txt` (CC0) and open-source code strictly separated from copyrighted dictionary/book assets.
-- **Deterministic Green Gate:** Never commit or open a PR unless ALL checks pass:
+- **Deterministic Green Gate:** `bash eval/green_gate.sh` runs everything below (CI runs the same script). Never commit or open a PR unless ALL checks pass:
   - `python3 tests/test_engine.py` (0 failures)
   - `python3 rules/kp_context.py rules/kp_context.yaml` (all pass)
   - Idempotency & trace-offset integrity on `tests/cv_ne.txt`
