@@ -196,8 +196,9 @@ class Rules:
         return e
 
     # ---- two words ---------------------------------------------------------
-    def pair(self, a, b):
-        """Decide whether two neighbouring words should be written together. -> (joined or None, event)"""
+    def pair(self, a, b, left='', gap='', nxt=''):
+        """Decide whether two neighbouring words should be written together. -> (joined or None, event)
+        left = word before a, gap = text between them, nxt = word after b ('' when punctuation lies between)."""
         fa, fb = strip(a), strip(b)
         rows = self.phrase.get((fa, fb))
         if rows and len({tuple(r['right']) for r in rows}) == 1:
@@ -214,10 +215,21 @@ class Rules:
                     return None, self._event('KP-R14', 50, 'suggest', f'{a} {b}', a + b)
                 return a + b, self._event('KP-R14', 50, 'apply', f'{a} {b}', a + b)
         for s in r14.get('join_suggest', []):
-            if fb == s and fa != fb and fa not in r14.get('not_hosts', []): return None, self._event('KP-R14', 50, 'suggest', f'{a} {b}', a + b, 'may be a separate word')
+            if fb == s and fa != fb and fa not in r14.get('not_hosts', []):
+                if self._no_join_cue(fa, fb, left, gap, nxt): return None, None
+                return None, self._event('KP-R14', 50, 'suggest', f'{a} {b}', a + b, 'may be a separate word')
         if fa[-1:] in ('ि', 'इ') and any(fb.startswith(v) for v in r17.get('vectors', [])) and self._absolutive(fa):
             return None, self._event('KP-R17', 51, 'suggest', f'{a} {b}', a + b, 'join if this is one compound verb')
         return None, None
+
+    def _no_join_cue(self, fa, fb, left, gap, nxt):
+        """kp_context.yaml join_cues: contexts where a suggested join is wrong. They only silence a suggestion."""
+        c = self.context.get('join_cues') or {}
+        if c.get('host_after_dot') and gap.strip() == '.': return True                       # कि.मी मा: tail of an abbreviation
+        u = c.get('unit_host_after_digit')
+        if u and re.search(r'[०-९0-9]\s*$', gap) and len(fa) <= u['max_len']: return True   # १७ बी मा, ५ मी मा
+        if fb == 'को' and nxt and (nxt in c.get('question_ko_next', []) or any(nxt.endswith(e) for e in c.get('question_ko_next_ending', []))): return True   # को = who
+        return False
 
     def _absolutive(self, w):
         if w.endswith('ि'): return (w[:-1] + VIRAMA + 'नु') in self.heads or (w[:-1] + 'नु') in self.heads
@@ -354,7 +366,7 @@ def normalize_sentence(rules, sentence, rounds=3):
         k = 0
         while k < len(words) - 1:                                # spacing: join
             if near[k]:
-                joined, ev = rules.pair(words[k], words[k + 1])
+                joined, ev = rules.pair(words[k], words[k + 1], words[k - 1] if k else '', gaps[k], words[k + 2] if k + 2 < len(words) and near[k + 1] else '')
                 if ev: log(ev, k, r, k + 1)
                 if joined and ' ' not in joined:
                     joined, more = rules.word(joined)            # the joined word may need spelling rules
@@ -406,7 +418,7 @@ def normalize(rules, text, from_html=False):
     return ''.join(out), records
 
 
-__version__ = '0.2.0'
+__version__ = '0.3.0'
 
 
 def default_rules_dir():

@@ -36,3 +36,6 @@ Build `kpnorm` into the most accurate, transparent, rule-traceable, open-source 
 3. Log genuine cross-authority conflicts or undecidable linguistic cases in `AMBIGUITIES.md` (do NOT guess).
 4. Add regression test cases to `tests/` for every bug fixed or edge case discovered.
 5. Update `TASKS.md` checkboxes accurately before exiting.
+
+- BIS data (bis_pos_tagged_addn.xlsx): derived sentences only in tests/bis_cases.jsonl; never commit or package the .xlsx (checked by `unzip -l` on the wheel). BIS tags are automatic and noisy: read the sentence before trusting a tag.
+- A cue in kp_context.yaml may only silence or downgrade; it never creates an apply.

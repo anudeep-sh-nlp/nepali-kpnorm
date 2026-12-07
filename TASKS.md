@@ -18,3 +18,6 @@ Work from top to bottom. Pick ONE bounded task per autonomous run, verify agains
 - [x] (2026-12-07) Add `pyproject.toml` with clean CLI entry point (`kpnorm`), Python 3.9+ typing, and zero external runtime dependencies beyond `pyyaml`.
 - [x] (2026-12-07) Add `eval/audit_rules.py` to CI (via `eval/green_gate.sh`).
 - [x] (2026-12-07; written and mutation-tested locally, not yet run on GitHub) Add GitHub Actions CI (`.github/workflows/ci.yml`) running `test_engine.py`, `kp_context.py`, and `cv_ne.txt` idempotency on every push/PR.
+
+- [x] (2026-12-07) Class C context cues + BIS stress test: join_cues in kp_context.yaml, tests/test_bis.py (80 sentences), eval/stress_bis.py; metrics in LEARNINGS.
+- [x] (2026-12-07) Gold-sheet audit (docs/EVALUATION.md), D7a/license, visual audit.

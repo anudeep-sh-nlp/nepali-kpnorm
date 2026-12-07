@@ -1,6 +1,8 @@
 # Change log
 
-## Unreleased, 7 December 2026
+## 0.3.0, 7 December 2026
+- BIS stress test (6,170 sentences, all green) and 80 derived sentence tests (tests/test_bis.py, tests/bis_cases.jsonl); the BIS .xlsx stays out of the repo and wheel.
+- kp_context.yaml `join_cues`: abbreviation tail, unit after a number and को "who" silence R14 join suggestions.
 - Visual audit complete: 5 page citations corrected, 2 rows demoted to suggest.
 - Gold-sheet audit (docs/EVALUATION.md): eval/audit_gold.py; eval/score.py scores per word and canonicalises ऱ्; id-mapped eval/reader_sheet_completed.csv.
 - D8: R17 honorific `-नु हुन्छ` suggest only; R12 2nd-person cue; rows चाहिँ, तपाईँ, स्रोत. CV: 19 lines change, all intended; cv_out.txt/cv_trace.jsonl regenerated.

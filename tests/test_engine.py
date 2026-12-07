@@ -184,6 +184,10 @@ for s, want in [('उसले गर्नुहुन्छ ।', 'उसल�
                 ('म तपाई जस्तो ।', 'म तपाईँ जस्तो ।'), ('तपाईहरुको घर ।', 'तपाईँहरूको घर ।'), ('श्रोतहरु ।', 'स्रोतहरू ।'), ('स्रोत हो ।', 'स्रोत हो ।')]:
     check('D8 cues', run(s) == nfc(want), (s, want, run(s)))
     check('D8 cues', run(run(s)) == run(s), s)
+# 9h. join cues (kp_context.yaml join_cues), constructed from BIS contexts
+for s, want in [('२१ कि.मी मा रहेको ।', '२१ कि.मी मा रहेको ।'), ('सेक्टर १७ बी मा अवस्थित ।', 'सेक्टर १७ बी मा अवस्थित ।'), ('यो को हो ?', 'यो को हो ?'),
+                ('गर्न को नआउलान् ?', 'गर्न को नआउलान् ?'), ('१९७० को चुनाउमा ।', '१९७० को चुनाउमा ।'), ('घर बाट आयो ।', 'घरबाट आयो ।'), ('राम की पैदी ।', 'राम की पैदी ।')]:
+    check('join cues', run(s) == nfc(want), (s, want, run(s)))
 # 9d. R14 precision: a copula, particle, postposition or the same word is not a host for a joined postposition (p.50)
 def r14_suggestions(s): return [e for rec in normalize(R, s)[1] for e in rec['events'] if e['rule'] == 'KP-R14' and e['action'] == 'suggest']
 for s in ['को को आए ।', 'यो हो की त्यो ।', 'यो पनि को हो ?', 'राम छ की छैन ?']:

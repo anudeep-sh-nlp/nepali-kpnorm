@@ -8,6 +8,12 @@ endings: [मा, को, का, की, ले, लाई, बाट, दे�
 cue_sets:
   counted: [वटा, वटै, जना, जनै, वर्ष, महिना, दिन, घण्टा, पटक, सय, हजार, लाख, करोड, रुपियाँ, मिनट, किलो]
 
+join_cues:   # R14 host cues mined from the BIS sentences (7 Dec). They only silence a join suggestion; they never make a change.
+  host_after_dot: true                 # कि.मी मा, से.मी मा: the host is the tail of an abbreviation
+  unit_host_after_digit: {max_len: 2}  # १७ बी मा, ५ मी मा: a unit or letter after a number
+  question_ko_next: [हो, हुन्, हुन, छ, छन्, थियो, थिए, हुनुहुन्छ, हुन्छ]   # को हो ? / को छ ? : को is "who", not the case marker
+  question_ko_next_ending: [लान्, ला, यो, एन, छु, छन्]                    # को आउँछ-type verb after को (nearly always "who")
+
 words:
 - word: तिन
   max_action: suggest     # review 5 Dec: the book does not reject the short numeral (p.45)
