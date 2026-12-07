@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,5 +22,5 @@ jobs:
         run: |
           python -m pip install .
           cd "$RUNNER_TEMP"
-          echo 'यो शहर बाट हामि जान्छौं ।' | kpnorm | head -1 | grep -q 'सहरबाट'
+          echo 'यो शहर बाट हामि जान्छौं ।' | kpnorm | head -1 | grep -q 'यो सहरबाट हामी जान्छौँ ।'
           kpnorm --version
