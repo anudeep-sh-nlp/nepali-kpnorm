@@ -1,5 +1,11 @@
 # Change log
 
+## Unreleased, 7 December 2026
+- eval/audit_rules.py: citation and example audit for all rule files.
+- Rules: `pattern_tests` added to KP-G10, G11, G15, G19, G20 (pp.55, 56, 58, 59); no engine or rule behaviour changed.
+- tests/test_engine.py: new group "pattern tests" runs every `pattern_tests` row through `Rules.word` (60/60); a row may be met by an applied change or a reported suggestion.
+- Docs: stability set is 2,287 inputs of which 1,146 are `cv_ne.txt` lines.
+
 ## 0.2, 5 December 2026
 Prompted by checking suggestions from Gemini that Anudip passed on.
 - Trace: word numbers stay correct through joins and splits; each event now has character positions and the original text.

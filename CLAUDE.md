@@ -12,7 +12,7 @@ Build `kpnorm` into the most accurate, transparent, rule-traceable, open-source 
 
 ## Hard Linguistic & Engineering Invariants
 - **100% Rule Traceability:** Every `apply` or `suggest` event must cite a rule ID and page number. Zero un-cited heuristic respellings.
-- **100% Idempotency:** `kpnorm(kpnorm(x)) == kpnorm(x)` on all texts, including all 2,287 sentences in `tests/cv_ne.txt`.
+- **100% Idempotency:** `kpnorm(kpnorm(x)) == kpnorm(x)` on all texts. The stability set is 2,287 inputs = 1,146 Common Voice lines in `tests/cv_ne.txt` + 1,141 rule-derived/constructed inputs built in `tests/test_engine.py`. Never describe `cv_ne.txt` as having 2,287 lines.
 - **Zero Silent Guesswork on Ambiguity:** Homographs and context-dependent forms (`बिस`, `को`, `पछि`, etc.) must use `kp_context.yaml` or emit `suggest`/`abstain`—never silently overwrite when context is undecidable.
 - **Unicode & Script Discipline:** Normalize broken two-piece vowels and invisible debris, preserve meaningful ZWJ/ZWNJ, never corrupt URLs, emails, hashtags, or non-Nepali sentences.
 - **Rights Hygiene:** Keep `tests/cv_ne.txt` (CC0) and open-source code strictly separated from copyrighted dictionary/book assets.
@@ -20,6 +20,12 @@ Build `kpnorm` into the most accurate, transparent, rule-traceable, open-source 
   - `python3 tests/test_engine.py` (0 failures)
   - `python3 rules/kp_context.py rules/kp_context.yaml` (all pass)
   - Idempotency & trace-offset integrity on `tests/cv_ne.txt`
+
+## Engineering Invariants Learned
+- Every rule file that defines `patterns` must also define `pattern_tests` (in/out pairs, including must-not-change rows). `python3 eval/audit_rules.py rules/kp_rules_*.yaml` must report 0 problems.
+- A `pattern_tests` row may describe a `suggest`-level result; the engine leaves the text unchanged and reports the suggestion. Test with the real engine (`Rules.word`), not the regex alone.
+- Page citations must be checked against the scan (book page p is on PDF page floor(p/2)+2 in `kalebung_prastavana.pdf`; it is image-only, no text layer).
+- After any change, `tests/cv_out.txt` must equal the current CV output unless the change is intended and logged.
 
 ## Self-Improvement Protocol (After Every Cycle)
 1. Inspect what failed, what edge cases surfaced, and what assumptions were wrong.

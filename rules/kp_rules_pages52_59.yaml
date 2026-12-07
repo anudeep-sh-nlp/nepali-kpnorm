@@ -697,6 +697,15 @@ rules:
     replace: ज्यू
     action: apply
     page: 55
+  pattern_tests:
+  - in: गुरुज्यु
+    out: गुरुज्यू
+  - in: माइज्यु
+    out: माइज्यू
+  - in: गुरुज्यू
+    out: गुरुज्यू
+  - in: ज्यूज्यू
+    out: ज्यूज्यू
   corrections:
   - wrong: गुरुज्यु
     right: गुरुज्यू
@@ -735,6 +744,15 @@ rules:
     replace: थिन्
     action: apply
     page: 55
+  pattern_tests:
+  - in: सुन्थीन्
+    out: सुन्थिन्
+  - in: गर्थीन्
+    out: गर्थिन्
+  - in: सुन्थिन्
+    out: सुन्थिन्
+  - in: मीन्
+    out: मीन्
   corrections:
   - wrong: सुन्थीन्
     right: सुन्थिन्
@@ -1016,6 +1034,17 @@ rules:
     replace: हरू
     action: apply
     page: 56
+  pattern_tests:
+  - in: भाइहरु
+    out: भाइहरू
+  - in: साथीहरुले
+    out: साथीहरूले
+  - in: तिमीहरुलाई
+    out: तिमीहरूलाई
+  - in: भाइहरू
+    out: भाइहरू
+  - in: हरु
+    out: हरु
   corrections:
   - wrong: भाइहरु
     right: भाइहरू
@@ -1291,6 +1320,15 @@ rules:
     action: apply
     page: 58
     on_raw: true
+  pattern_tests:
+  - in: "कर्\u200cम"
+    out: कर्म
+  - in: "धर्\u200cम"
+    out: धर्म
+  - in: कर्म
+    out: कर्म
+  - in: "शङ्\u200cका"
+    out: "शङ्\u200cका"
   corrections:
   - wrong: कर्‌म
     right: कर्म
@@ -1345,6 +1383,15 @@ rules:
     replace: \1न्
     action: apply
     page: 59
+  pattern_tests:
+  - in: जान्छन
+    out: जान्छन्
+  - in: गर्छन
+    out: गर्छन्
+  - in: जान्छन्
+    out: जान्छन्
+  - in: लाञ्छन
+    out: लाञ्छन
   corrections:
   - wrong: जान्छन
     right: जान्छन्

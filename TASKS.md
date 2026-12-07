@@ -3,7 +3,9 @@
 Work from top to bottom. Pick ONE bounded task per autonomous run, verify against the green gate, update `LEARNINGS.md`, and check off the box only when tests pass.
 
 ## Phase 1: Rule Audit & Edge-Case Hardening
-- [ ] Audit `rules/kp_rules_*.yaml` against `kalebung prastavana.pdf` (pp. 25–59) to verify every rule has an exact page citation and zero missing examples.
+- [x] Mechanical audit: every rule has id, page citation (25-59), a page per correction, examples; every `patterns` rule has `pattern_tests` (`eval/audit_rules.py`, 2026-12-07).
+- [ ] Visual page audit: check each correction's cited page against the scan. Done so far: pp.55, 56, 58, 59 (G10, G11, G15, G19, G20). Remaining: R1-R17 batches and the other pp.52-59 rules; start with the 280 `derived` apply rows.
+- [ ] Resolve the KP-G20 apply/suggest split on `-वान्` words (see AMBIGUITIES.md).
 - [ ] Expand `tests/test_engine.py` with adversarial Devanagari Unicode tests (NFC/NFD, ZWJ/ZWNJ in conjuncts, split matras, chandrabindu vs. shirbindu, punctuation/numerals).
 - [ ] Audit `rules/kp_context.yaml` for high-frequency Nepali homographs and postposition/verb-splitting boundaries; add 20+ sentence-level disambiguation tests.
 
@@ -14,4 +16,5 @@ Work from top to bottom. Pick ONE bounded task per autonomous run, verify agains
 
 ## Phase 3: Open-Source Packaging & Community Release
 - [ ] Add `pyproject.toml` with clean CLI entry point (`kpnorm`), Python 3.9+ typing, and zero external runtime dependencies beyond `pyyaml`.
+- [ ] Add `eval/audit_rules.py` to CI.
 - [ ] Add GitHub Actions CI (`.github/workflows/ci.yml`) running `test_engine.py`, `kp_context.py`, and `cv_ne.txt` idempotency on every push/PR.
