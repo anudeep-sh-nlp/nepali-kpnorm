@@ -181,6 +181,10 @@ rules:
   pattern_tests:
   - in: भन्छौं
     out: भन्छौँ
+  - in: गर्छौं
+    out: गर्छौँ
+  - in: सुन्छौं
+    out: सुन्छौँ
   - in: खान्छौं
     out: खान्छौँ
   - in: गर्थ्यौं
@@ -266,24 +270,6 @@ rules:
     evidence: derived
     page: 47
     action: apply
-  - wrong: भन्छौं
-    right: भन्छौँ
-    evidence: derived
-    page: 47
-    action: apply
-    person_sensitive: true
-  - wrong: गर्छौं
-    right: गर्छौँ
-    evidence: derived
-    page: 47
-    action: apply
-    person_sensitive: true
-  - wrong: सुन्छौं
-    right: सुन्छौँ
-    evidence: derived
-    page: 47
-    action: apply
-    person_sensitive: true
   - wrong: झैं
     right: झैँ
     evidence: derived
