@@ -7,7 +7,7 @@ Work from top to bottom. Pick ONE bounded task per autonomous run, verify agains
 - [ ] Visual page audit: check each correction's cited page against the scan. Done so far: pp.55, 56, 58, 59 (G10, G11, G15, G19, G20). Remaining: R1-R17 batches and the other pp.52-59 rules; start with the 280 `derived` apply rows.
 - [x] KP-G20 `-वान्` split resolved by D7 (2026-12-07); open: भाग्यवान, suffixed forms (AMBIGUITIES.md).
 - [x] (2026-12-07) Expand `tests/test_engine.py` with adversarial Devanagari Unicode tests (NFC/NFD, ZWJ/ZWNJ in conjuncts, split matras, chandrabindu vs. shirbindu, punctuation/numerals).
-- [ ] Audit `rules/kp_context.yaml` for high-frequency Nepali homographs and postposition/verb-splitting boundaries; add 20+ sentence-level disambiguation tests.
+- [x] (2026-12-07) Audit `rules/kp_context.yaml` for high-frequency Nepali homographs and postposition/verb-splitting boundaries; add 20+ sentence-level disambiguation tests.
 
 ## Phase 2: Computational Linguistics & Morphology Depth
 - [x] (2026-12-07, see LEARNINGS) Profile `tests/cv_ne.txt` (1,146 Common Voice lines) trace output (`tests/cv_trace.jsonl`) to identify false positives, abstentions, and uncategorized inflections; document findings in `LEARNINGS.md`.

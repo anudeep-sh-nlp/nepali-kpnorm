@@ -41,6 +41,9 @@ for r in rules:
 for t in yaml.safe_load(open(os.path.join(RULES, 'kp_context.yaml'), encoding='utf-8'))['tests']:
     out = run(t['s']); want = t['out'].replace('तिन वटा', 'तिनवटा').replace('तिस जना', 'तिसजना')   # R14 also joins the classifier
     check('context cases', out == want, (t['s'], want, out))
+    if 'status' in t:                                                  # the engine reports the same decision as the reference evaluator
+        acts = {e['action'] for rec in normalize(R, t['s'])[1] for e in rec['events'] if e['rule'] in ('KP-R08', 'KP-R12')}
+        check('context status', t['status'] in acts, (t['s'], t['status'], acts))
 # 4. other-language and web text must pass through
 for s in ['वह घर में नहीं है ।', 'हम आज बाजार जा रहे हैं ।', 'उन्होंने कहा कि यह अच्छा है ।', 'ती घरमा राहतात आणि ते चांगले आहे ।',
           'This is an English sentence.', 'https://example.com/शहर?q=1', 'बी. डी. ओ. आए ।']:

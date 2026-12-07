@@ -53,3 +53,29 @@ tests:     # constructed by me to exercise the logic; they are not evaluation da
   - {s: "तिस जना विद्यार्थी", out: "तिस जना विद्यार्थी", status: suggest}
   - {s: "हंसी उठ्यो", out: "हंसी उठ्यो", status: suggest}
   - {s: "पोखरीमा हंसी बसेकी छे",          out: "पोखरीमा हंसी बसेकी छे", status: suggest}
+  # added 2026-12-07: cue types, boundaries and joined forms (constructed; not evaluation data)
+  - {s: "तिन दिनपछि आउँछु ।", out: "तिन दिनपछि आउँछु ।", status: suggest}      # counted word with a stacked ending
+  - {s: "तिन किलो चामल किन्यो ।", out: "तिन किलो चामल किन्यो ।", status: suggest}
+  - {s: "तिन सय रुपियाँ दिनू ।", out: "तिन सय रुपियाँ दिनू ।", status: suggest}
+  - {s: "तिन मा भर पर ।", out: "तिन मा भर पर ।", status: keep}                 # pronoun apart from its marker (लाई is joined by R14 afterwards, so it is not used here)
+  - {s: "तिन सँग गएँ ।", out: "तिन सँग गएँ ।", status: keep}
+  - {s: "तिन, किलो चामल ।", out: "तिन, किलो चामल ।", status: suggest}          # a cue never crosses punctuation
+  - {s: "तिनजनाको घर ।", out: "तिनजनाको घर ।", status: suggest}                  # joined classifier plus ending
+  - {s: "तिनवटैले खाए ।", out: "तिनवटैले खाए ।", status: suggest}
+  - {s: "तिनले भने ।", out: "तिनले भने ।"}                                         # pronoun plus ले is not a numeral cue: no event
+  - {s: "बिस पिउँदा मरिन्छ ।", out: "बिस पिउँदा मरिन्छ ।", status: keep}          # poison
+  - {s: "उसलाई बिस लाग्यो ।", out: "उसलाई बिस लाग्यो ।", status: keep}
+  - {s: "बिस दिन सक्छ ।", out: "बिस दिन सक्छ ।", status: suggest}               # दिन may be "to give"
+  - {s: "बिस दिन पर्छ ।", out: "बिस दिन पर्छ ।", status: suggest}
+  - {s: "बिस दिन । अर्को कुरा ।", out: "बिस दिन । अर्को कुरा ।", status: suggest}
+  - {s: "बिसजना आए ।", out: "बिसजना आए ।", status: suggest}
+  - {s: "बिस महिनापछि फर्कियो ।", out: "बिस महिनापछि फर्कियो ।", status: suggest}
+  - {s: "तिस हजार रुपियाँ पर्छ ।", out: "तिस हजार रुपियाँ पर्छ ।", status: suggest}
+  - {s: "तिसवटा घर ।", out: "तिसवटा घर ।", status: suggest}
+  - {s: "हंसी लागेर हाँसे ।", out: "हंसी लागेर हाँसे ।", status: suggest}
+  - {s: "हंसी खुसी बसे ।", out: "हंसी खुसी बसे ।", status: suggest}
+  - {s: "हंसी मजाक गरे ।", out: "हंसी मजाक गरे ।", status: suggest}
+  - {s: "हंसी उड्यो ।", out: "हंसी उड्यो ।", status: suggest}                      # no cue: report only
+  - {s: "हंसीले घाँटी बाँध्यो ।", out: "हंसीले घाँटी बाँध्यो ।"}                     # joined with an ending but no joined cue: no event
+  - {s: "यो तिनै हो ।", out: "यो तिनै हो ।"}                                       # a longer word that merely starts with तिन
+  - {s: "बिसेक जना आए ।", out: "बिसेक जना आए ।"}

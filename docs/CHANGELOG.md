@@ -1,6 +1,7 @@
 # Change log
 
 ## Unreleased, 7 December 2026
+- kp_context.yaml: 25 new sentence-level tests (41 total); engine test now also checks the reported status.
 - Engine: Markdown code spans and Windows paths are protected from respelling.
 - Tests: 38 adversarial Unicode cases and 149 property checks (NFC/NFD, ZWJ/ZWNJ, split matras, debris, protected spans, numerals, punctuation, other scripts).
 - eval/metrics.py: change rate per 1,000 words, rule-coverage distribution, idempotency / no-op / offset gate.
