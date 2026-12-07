@@ -13,7 +13,7 @@ nfc = lambda s: unicodedata.normalize('NFC', s)
 strip = lambda s: s.replace(ZWNJ, '')
 DEV = '[ऀ-ॿ\u200d]'                                       # Devanagari, including the joiner in पुर्‍याउ
 WORD = re.compile('[ऀ-ॣॱ-ॿ‌‍]+')
-PROTECTED_SPAN = re.compile(r'(?:https?://|www\.)\S+|\S+@\S+\.\S+|[#@][^\s।,]+')
+PROTECTED_SPAN = re.compile(r'(?:https?://|www\.)\S+|\S+@\S+\.\S+|[#@][^\s।,]+|`[^`\n]*`|\b[A-Za-z]:\\\S+')   # URLs, emails, #tags, @names, `code`, C:\paths
 # Dotted abbreviations (p.54) are kept exactly as written (default D2).
 ABBREV = re.compile('(?:(?<![ऀ-ॿ])[ऀ-ॣ]{1,3}\\.\\s?){2,}')
 

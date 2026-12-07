@@ -6,7 +6,7 @@ Work from top to bottom. Pick ONE bounded task per autonomous run, verify agains
 - [x] Mechanical audit: every rule has id, page citation (25-59), a page per correction, examples; every `patterns` rule has `pattern_tests` (`eval/audit_rules.py`, 2026-12-07).
 - [ ] Visual page audit: check each correction's cited page against the scan. Done so far: pp.55, 56, 58, 59 (G10, G11, G15, G19, G20). Remaining: R1-R17 batches and the other pp.52-59 rules; start with the 280 `derived` apply rows.
 - [x] KP-G20 `-वान्` split resolved by D7 (2026-12-07); open: भाग्यवान, suffixed forms (AMBIGUITIES.md).
-- [ ] Expand `tests/test_engine.py` with adversarial Devanagari Unicode tests (NFC/NFD, ZWJ/ZWNJ in conjuncts, split matras, chandrabindu vs. shirbindu, punctuation/numerals).
+- [x] (2026-12-07) Expand `tests/test_engine.py` with adversarial Devanagari Unicode tests (NFC/NFD, ZWJ/ZWNJ in conjuncts, split matras, chandrabindu vs. shirbindu, punctuation/numerals).
 - [ ] Audit `rules/kp_context.yaml` for high-frequency Nepali homographs and postposition/verb-splitting boundaries; add 20+ sentence-level disambiguation tests.
 
 ## Phase 2: Computational Linguistics & Morphology Depth

@@ -119,6 +119,36 @@ got = sorted((e['word'], e['original']) for e in rec['events'])
 check('positions after joins', got == [(1, 'घर बाट'), (3, 'चार वटा'), (5, 'तिन')], got)
 N = Rules(RULES, use_linear=False)
 check('linear off', normalize(N, 'यो शङ्का हो ।')[0] == 'यो शङ्का हो ।', 'no-linear')
+# 11. adversarial Unicode: split matras, joiners, nukta in NFD, debris, protected spans, other scripts, numerals, punctuation
+import unicodedata, re as _re
+Z, J = '\u200c', '\u200d'
+UNI = [  # (input, expected output)
+  ('अाज', 'आज'), ('आे', 'ओ'), ('एे', 'ऐ'), ('अो', 'ओ'), ('अौ', 'औ'),                        # split two-piece vowels
+  (Z, ''), (J, ''), ('क' + Z + 'ख', 'कख'), ('त्रि' + J + 'म', 'त्रिम'), ('शङ्' + Z, 'शङ्'),      # joiners with no job are dropped
+  ('गर्' + J + 'यो', 'गर्' + J + 'यो'), ('क्' + J + 'ष', 'क्' + J + 'ष'), ('शङ्' + Z + 'का', 'शङ्' + Z + 'का'),  # joiners with a job are kept
+  ('र्' + Z + 'म', 'र्म'),                                                                       # G19, reph followed by ZWNJ
+  ('ने\u200bपाल', 'नेपाल'), ('ने\ufeffपाल', 'नेपाल'), ('ने\u00adपाल', 'नेपाल'), ('ने\u2060पाल', 'नेपाल'),   # zero-width debris
+  ('२०८२ साल', '२०८२ साल'), ('2082 साल', '2082 साल'), ('१२,३४५ रुपियाँ', '१२,३४५ रुपियाँ'),      # numerals, both scripts
+  ('यहाँ ।। वहाँ', 'यहाँ ।। वहाँ'), ('वहाँ॥ यहाँ', 'वहाँ॥ यहाँ'), ('ॐ ॰ ऽ', 'ॐ ॰ ऽ'),           # punctuation and signs
+  ('हांस्छ', 'हांस्छ'), ('हँसिलो', 'हँसिलो'), ('अंश', 'अंश'),                                  # no chandrabindu/anusvara change inside a word
+  ('सँग सँग', 'सँग सँग'),
+  ('https://ne.wikipedia.org/wiki/शहर_पोखरा', 'https://ne.wikipedia.org/wiki/शहर_पोखरा'),   # protected spans
+  ('शहर@example.com', 'शहर@example.com'), ('#शहर #पर्यटन', '#शहर #पर्यटन'), ('@बिस_जना', '@बिस_जना'),
+  ('`शहर` शहर', '`शहर` सहर'), ('C:\\शहर\\x शहर', 'C:\\शहर\\x सहर'), ('www.शहर.com/हामि', 'www.शहर.com/हामि'),
+  ('वह हंस रही है ।', 'वह हंस रही है ।'), ('This is शहर in English text.', 'This is शहर in English text.'),   # other languages and scripts
+  (unicodedata.normalize('NFD', 'क़ाफ़ी ढ़ाल'), unicodedata.normalize('NFD', 'क़ाफ़ी ढ़ाल')),   # nukta consonants stay decomposed; no crash
+]
+for s, want in UNI:
+    out = run(s)
+    check('unicode traps', out == nfc(want) or out == want, (s, want, out))
+bad_joiner = lambda x: _re.search('(?<!्)[\u200c\u200d]', x)
+for s, _ in UNI + [(s, 0) for s in ['', ' ', '\n', '।', 'a', '\u0900\u0901', 'ं', 'ा', '्', 'क्' * 40, 'ङ्' + Z + 'ग' * 3]]:
+    out = run(s)
+    check('unicode properties', run(out) == out, ('not idempotent', s, out))
+    check('unicode properties', nfc(out) == out, ('not NFC-stable', s, out))
+    check('unicode properties', not bad_joiner(out), ('joiner without virama', s, out))
+check('unicode properties', clean('घर\u00a0मा') == 'घर मा', 'NBSP to space')
+check('unicode properties', clean('घर\u2009मा') == 'घर मा', 'thin space to space')
 # 9a. no no-op events: an apply or suggest event never has before == after, and a second pass over the output emits no apply event
 noop, second_apply = [], []
 for s in inputs:

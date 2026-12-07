@@ -1,6 +1,8 @@
 # Change log
 
 ## Unreleased, 7 December 2026
+- Engine: Markdown code spans and Windows paths are protected from respelling.
+- Tests: 38 adversarial Unicode cases and 149 property checks (NFC/NFD, ZWJ/ZWNJ, split matras, debris, protected spans, numerals, punctuation, other scripts).
 - eval/metrics.py: change rate per 1,000 words, rule-coverage distribution, idempotency / no-op / offset gate.
 - KP-R14: `not_hosts` list stops join suggestions after copulas, particles and postpositions (suggestions on CV 105 -> 98).
 - tests/cv_trace.jsonl and cv_out.txt regenerated (cv_out.txt text identical).
