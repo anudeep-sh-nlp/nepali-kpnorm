@@ -165,6 +165,16 @@ check('second pass emits no apply event', not second_apply, second_apply[:3])
 for s, want in [('संसदमा बहस भयो ।', 'संसदमा बहस भयो ।'), ('परिषदका सदस्य आए ।', 'परिषदका सदस्य आए ।'),
                 ('विद्वानले भने ।', 'विद्वानले भने ।'), ('यो संसद हो ।', 'यो संसद् हो ।'), ('संसद्मा छ ।', 'संसद्मा छ ।')]:
     check('suffix policy', run(s) == nfc(want), (s, want, run(s)))
+# 9e. stems keep their respelling when a joined p.50 ending follows (position-independent rules only); also stable on a second run
+for s, want in [('शहरपर्तिर घर ।', 'सहरपर्तिर घर ।'), ('शहरबमोजिम काम ।', 'सहरबमोजिम काम ।'), ('शहरअनुसार काम ।', 'सहरअनुसार काम ।'),
+                ('शहरहरूअनुसार काम ।', 'सहरहरूअनुसार काम ।'), ('सहरअनुसार काम ।', 'सहरअनुसार काम ।'),
+                ('कानुनबमोजिम काम ।', 'कानुनबमोजिम काम ।'), ('नियमअनुसार काम ।', 'नियमअनुसार काम ।')]:
+    check('joined endings', run(s) == nfc(want), (s, want, run(s)))
+    check('joined endings', run(run(s)) == run(s), s)
+# 9f. regression: stacked plural + postposition reached the stem only after the two-ending peel (found on CV line 265)
+for s, want in [('के तपाईंहरुसँग जान्छु ?', 'के तपाईँहरूसँग जान्छु ?'), ('तपाईंलाई भन्छु ।', 'तपाईँलाई भन्छु ।'), ('तपाईंहरूसँग छु ।', 'तपाईँहरूसँग छु ।')]:
+    check('stacked endings', run(s) == nfc(want), (s, want, run(s)))
+    check('stacked endings', run(run(s)) == run(s), s)
 # 9d. R14 precision: a copula, particle, postposition or the same word is not a host for a joined postposition (p.50)
 def r14_suggestions(s): return [e for rec in normalize(R, s)[1] for e in rec['events'] if e['rule'] == 'KP-R14' and e['action'] == 'suggest']
 for s in ['को को आए ।', 'यो हो की त्यो ।', 'यो पनि को हो ?', 'राम छ की छैन ?']:

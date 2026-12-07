@@ -26,6 +26,8 @@ Build `kpnorm` into the most accurate, transparent, rule-traceable, open-source 
 - A `pattern_tests` row may describe a `suggest`-level result; the engine leaves the text unchanged and reports the suggestion. Test with the real engine (`Rules.word`), not the regex alone.
 - Page citations must be checked against the scan (for book pages 25 and up, page p is on PDF page floor(p/2)+1 in `kalebung_prastavana.pdf` (checked at pp.50, 55, 59; the PDF is image-only, no text layer; the earlier "+2" formula was wrong)).
 - An `apply` or `suggest` event must have before != after, and a second pass over any output emits zero `apply` events (tests: "no-op events", "second pass emits no apply event").
+- Never commit the scan, its page images or OCR text of it (derived from the copyrighted book). OCR is only a locator; confirm a spelling or page by eye at >= 300 dpi before logging a discrepancy (a 120 dpi misread of `घैयाबारी` was caught this way).
+- A stem respelling may be propagated through endings only if the rule is position-independent; position-dependent rules (final halant, G20) use `suffix_policy: suggest`.
 - After any change, `tests/cv_out.txt` must equal the current CV output unless the change is intended and logged.
 
 ## Self-Improvement Protocol (After Every Cycle)

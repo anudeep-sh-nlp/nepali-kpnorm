@@ -1343,17 +1343,17 @@ rules:
   - wrong: गर्‌मी
     right: गर्मी
     evidence: stated
-    page: 58
+    page: 59
     action: apply
   - wrong: तर्‌क
     right: तर्क
     evidence: stated
-    page: 58
+    page: 59
     action: apply
   - wrong: सर्‌प
     right: सर्प
     evidence: stated
-    page: 58
+    page: 59
     action: apply
   must_not_change:
   - page: 58

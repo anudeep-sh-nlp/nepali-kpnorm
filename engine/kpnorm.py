@@ -26,7 +26,8 @@ NEPALI = set('छ छन् छु छौ छौँ छौं हो थिय�
 NEPALI_ENDING = re.compile('(?:हरू|हरु|लाई|देखि|्छ|्छन्|ेको|नुभयो|एका|िन्छ|्यो)$')
 
 INFLECT = ['हरूलाई', 'हरूको', 'हरूका', 'हरूकी', 'हरूले', 'हरूमा', 'हरू', 'लाई', 'बाट', 'देखि', 'सम्म', 'सँग',
-           'को', 'का', 'की', 'ले', 'मा', 'मै']
+           'को', 'का', 'की', 'ले', 'मा', 'मै',
+           'पर्तिर', 'बमोजिम', 'अनुसार']                   # printed joined on p.50 (घरपर्तिर, कानुनबमोजिम, नियमअनुसार); a stem respelling does not depend on position
 
 
 def clean(text, from_html=False):
@@ -130,13 +131,17 @@ class Rules:
         if rows:
             return self._listed(tok, form, rows, '', ev)
         if form in self.protected: return tok, ev
-        for end in INFLECT:                                      # listed word carrying case or plural endings
-            stem = form[:-len(end)]
-            if len(stem) >= 3 and form.endswith(end) and stem in self.single and form not in self.heads:
-                rows = [r for r in self.single[stem] if ' ' not in r['right'][0]]
-                if rows: return self._listed(tok, stem, rows, end, ev)
-            if len(stem) >= 2 and form.endswith(end) and stem in self.protected:
-                return tok, ev
+        for end in INFLECT:                                      # listed word carrying case or plural endings, up to two (हरू + अनुसार)
+            if not form.endswith(end): continue
+            rest = form[:-len(end)]
+            for end2 in ('',) + tuple(INFLECT):
+                if end2 and not rest.endswith(end2): continue
+                stem, suffix = rest[:len(rest) - len(end2)], end2 + end
+                if len(stem) >= 3 and stem in self.single and form not in self.heads:
+                    rows = [r for r in self.single[stem] if ' ' not in r['right'][0]]
+                    if rows: return self._listed(tok, stem, rows, suffix, ev)
+                if len(stem) >= 2 and stem in self.protected:
+                    return tok, ev
         new = self._verb_stem(form)
         if new:
             rule, page, out = new
