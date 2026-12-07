@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kpnorm"
-version = "0.3.0"
+version = "0.3.1"
 description = "Rule-traceable Nepali orthography normalizer grounded in Kalebung Prastavana"
 readme = "README.md"
 license = {text = "Apache-2.0"}

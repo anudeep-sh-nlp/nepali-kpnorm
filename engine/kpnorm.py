@@ -126,8 +126,9 @@ class Rules:
         for p in self.patterns:                                  # patterns that work on the raw form
             if p.get('on_raw') and p['re'].search(tok) and not any(strip(tok).startswith(w) for w in p['prot']):
                 new = p['re'].sub(p['replace'], tok)
-                ev.append(self._event(p['rule'], p.get('page'), p['action'], tok, new))
-                if p['action'] == 'apply': tok = new
+                act = 'suggest' if self.person2 and p.get('person_sensitive') and p['action'] == 'apply' else p['action']
+                ev.append(self._event(p['rule'], p.get('page'), act, tok, new, 'person-dependent: 2nd person is written without chandrabindu' if act != p['action'] else None))
+                if act == 'apply': tok = new
         form = strip(tok)
         rows = self.single.get(form)
         if rows:
@@ -419,7 +420,7 @@ def normalize(rules, text, from_html=False):
     return ''.join(out), records
 
 
-__version__ = '0.3.0'
+__version__ = '0.3.1'
 
 
 def default_rules_dir():

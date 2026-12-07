@@ -47,6 +47,6 @@ Actions: `apply` changed; `suggest` reported only; `abstain` rules disagree; `ke
 
 ## Rights
 
-The rule files quote example words from the book (ed. Sanjay Bista, Upma Prakashan, 2017). Permission is needed before public release.
+kpnorm implements the orthographic rules of *Kalebung Prastavana ra yasaka adharaharu* (ed. Sanjay Bista, Upma Prakashan, 2017) with full academic attribution and page citations for every rule. It reproduces no prose, sentences or artwork from the book. The र्+य eyelash-ra rules cite Rai, Sharma & Sinha (2026) and Muller (2005). See NOTICE.
 `tests/cv_ne.txt` is the Nepali sentence file of Mozilla Common Voice (`server/data/ne-NP/sentence-collector.txt`, commit dd43130),
 whose contributed sentences the project releases as CC0.

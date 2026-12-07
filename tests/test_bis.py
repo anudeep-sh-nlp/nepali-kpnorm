@@ -32,5 +32,7 @@ for line in open(os.path.join(here, 'bis_cases.jsonl'), encoding='utf-8'):
         check('repha kept ' + c['id'], all(w in out for w in s.split() if 'र्य' in w and '\u0931' not in w and not w.endswith('र्यो')) , s)
     if any(k in why for k in ('ra_normalize', 'ra_verb')):
         check('no U+0931 ' + c['id'], '\u0931' not in out)
+    if 'r17_honorific' in why:
+        check('honorific split applied ' + c['id'], any(e['rule'] == 'KP-R17' and e['action'] == 'apply' and 'नुहुन्छ' in e['original'] for e in ev) and 'नुहुन्छ' not in out)
 print(f'{n - bad}/{n} BIS sentence checks pass, {bad} failures')
 sys.exit(1 if bad else 0)

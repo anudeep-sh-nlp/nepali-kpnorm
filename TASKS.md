@@ -24,3 +24,4 @@ Work from top to bottom. Pick ONE bounded task per autonomous run, verify agains
 - [x] (2026-12-07) तमिलनाडु demoted to suggest; BIS test + stress re-run.
 - [x] (2026-12-07) R12: redundant -छौं word rows removed in favour of R12.a + 2nd-person guard.
 - [x] (2026-12-07) KP-RA module: ऱ canonicalization, word-initial र्य, morphological eyelash-ra with tatsama protection; tests in test_engine, test_bis.
+- [x] (2026-12-07) D9: R17 -नु + हुन्छ/हुन्थ्यो back to apply; KP-RA -यौ/-यौँ; NOTICE/README attribution; version 0.3.1.

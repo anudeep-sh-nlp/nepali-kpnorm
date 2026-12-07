@@ -24,12 +24,19 @@ rules:
     on_raw: true
     note: a reph cannot start a word; loanword-onset eyelash-ra, e.g. र्‍याक (Rai et al. 2026, section 3)
   - id: RA.c
-    regex: "(?<!्)र्(?=य(?:ो$|ा(?:उ|ऊ|ए|इ)))"
+    regex: "(?<!्)र्(?=य(?:[ोौ][ँं]?$|ा(?:उ|ऊ|ए|इ)))"
     replace: "र्‍"
     action: apply
     on_raw: true
     protect_prefix: true
-    note: (Rai et al. 2026, sections 3 and 4.3) after a vowel-bearing syllable only (never after C + virama, as in टक्र्याएको), and only before verb-final -यो or causative -याउ/-याऊ/-याए/-याइ
+    note: (Rai et al. 2026, sections 3 and 4.3) after a vowel-bearing syllable only (never after C + virama, as in टक्र्याएको), and only before verb-final -यो, -यौ, -यौँ, -यौं or causative -याउ/-याऊ/-याए/-याइ
+  - id: RA.d
+    regex: "यौं$"
+    replace: "यौँ"
+    action: apply
+    on_raw: true
+    person_sensitive: true
+    note: past 1st person plural -यौं is written -यौँ, like -छौँ (book p.29 item 12 prints -छौँ); only suggested when a 2nd-person pronoun is in the sentence (D8)
   pattern_tests:
   - {in: "गऱ्यो", out: "गर्‍यो"}
   - {in: "पुऱ्याएर", out: "पुर्‍याएर"}
@@ -42,7 +49,14 @@ rules:
   - {in: "पुर्याऊ", out: "पुर्‍याऊ"}
   - {in: "पुर्याइयो", out: "पुर्‍याइयो"}
   - {in: "पुर्याउँछ", out: "पुर्‍याउँछ"}
+  - {in: "गर्यौ", out: "गर्\u200Dयौ"}
+  - {in: "गर्यौं", out: "गर्\u200Dयौँ"}
+  - {in: "गर्यौँ", out: "गर्\u200Dयौँ"}
+  - {in: "पर्यौ", out: "पर्\u200Dयौ"}
+  - {in: "हेर्यौ", out: "हेर्\u200Dयौ"}
+  - {in: "गऱ्यौं", out: "गर्\u200Dयौँ"}
   - {in: "टक्र्याएको", out: "टक्र्याएको"}
+  - {in: "फक्र्यौ", out: "फक्र्यौ"}
   - {in: "कार्य", out: "कार्य"}
   - {in: "सूर्य", out: "सूर्य"}
   - {in: "पर्यावरण", out: "पर्यावरण"}

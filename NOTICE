@@ -13,10 +13,15 @@ Bhashini, bis_pos_tagged_addn.xlsx (6,170 Nepali sentences with English glosses 
 
 Kalebung Prastavana ra yasaka adharaharu (ed. Sanjay Bista, first edition, February 2017;
 Upama Prakashan, Kalebung)
-  The rules in rules/ implement the orthographic resolutions and examples of this book and cite its pages.
-  Permission to reproduce the book's examples is PENDING; until it is granted, treat the example
-  words in rules/ and tests/ as quoted for the purpose of rule citation only.
+  kpnorm implements the orthographic rules of this book, with full academic attribution: every rule
+  cites the resolution and book page it comes from. It reproduces no prose, sentences or artwork from
+  the book; the rule files contain only the single words and word pairs needed to state each rule,
+  cited to their pages.
   The scanned book, page images and any OCR text of it are NOT distributed with this project.
+
+Rai, Sharma & Sinha (2026), "Resolving the र्+य Conjunct in Nepali" (University of North Bengal), and
+Muller (2005), "Eyelash-ra in Marathi and Nepali", Unicode L2/05-147
+  Source of the KP-RA rules (rules/kp_rules_RA.yaml), cited there by section.
 
 Nepali Brihat Shabdakosh and the Prasain (2011/2012) dissertation
   Not distributed. The engine can read a headword list supplied by the user through --lexicon.

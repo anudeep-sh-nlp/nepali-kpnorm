@@ -1,5 +1,10 @@
 # Change log
 
+## 0.3.1, 7 December 2026
+- D9: KP-R17 `-नु + हुन्छ/हुन्थ्यो` applies again (professor's ruling).
+- KP-RA: -यौ, -यौँ; RA.d (-यौं → -यौँ, person-guarded). on_raw patterns honour person_sensitive.
+- NOTICE and README: attribution wording, no "permission pending".
+
 ## 0.3.0, 7 December 2026
 - New rule file kp_rules_RA.yaml (KP-RA, Rai, Sharma & Sinha 2026; Muller 2005): ऱ् to र्+ZWJ, word-initial र्य, verb-final eyelash-ra with morphology guards. audit_rules accepts an external source for non-book rules.
 - KP-R12: three redundant -छौं rows removed; R12.a with the 2nd-person guard covers them.

@@ -176,7 +176,8 @@ for s, want in [('के तपाईंहरुसँग जान्छु ?'
     check('stacked endings', run(s) == nfc(want), (s, want, run(s)))
     check('stacked endings', run(run(s)) == run(s), s)
 # 9g. D8: homograph and person cues, rows added from the gold-sheet audit
-for s, want in [('उसले गर्नुहुन्छ ।', 'उसले गर्नुहुन्छ ।'), ('तपाईं भन्नुहुन्छ ।', 'तपाईँ भन्नुहुन्छ ।'), ('सक्नुहुन्छ ।', 'सक्नुहुन्छ ।'),   # honorific tail: suggest only
+for s, want in [('उसले गर्नुहुन्छ ।', 'उसले गर्नु हुन्छ ।'), ('तपाईं भन्नुहुन्छ ।', 'तपाईँ भन्नु हुन्छ ।'), ('सक्नुहुन्छ ।', 'सक्नु हुन्छ ।'), ('हुनुहुन्थ्यो ।', 'हुनु हुन्थ्यो ।'),   # D9: p.52 split applies to the honorific too
+                ('गरि दियो ।', 'गरिदियो ।'), ('खाइ सक्यो ।', 'खाइसक्यो ।'), ('चल्नु पर्थ्यो ।', 'चल्नु पर्थ्यो ।'), ('छुट्ने छ ।', 'छुट्ने छ ।'),
                 ('उसले काम गर्नुपर्छ ।', 'उसले काम गर्नु पर्छ ।'), ('हुनुथियो ।', 'हुनु थियो ।'), ('घर बनाउनुपर्नेछ ।', 'घर बनाउनु पर्ने छ ।'),        # book p.52: still split
                 ('रामलाई चिन्छौं तिमीले ?', 'रामलाई चिन्छौं तिमीले ?'), ('तिमी भन्छौं ।', 'तिमी भन्छौं ।'), ('तिमी गर्थ्यौं ।', 'तिमी गर्थ्यौं ।'),   # 2nd person: no chandrabindu
                 ('हामी भन्छौं ।', 'हामी भन्छौँ ।'), ('हामी चिन्छौं ।', 'हामी चिन्छौँ ।'), ('हामी भन्छौं र तिमी ?', 'हामी भन्छौं र तिमी ?'),
@@ -196,6 +197,11 @@ for s, want in [('उसले गऱ्यो ।', 'उसले गर्\u20
     check('KP-RA', run(s) == nfc(want), (s, want, run(s)))
     check('KP-RA', run(run(s)) == run(s), s)
     check('KP-RA', '\u0931' not in run(s), s)
+# 9j. KP-RA -यौ / -यौँ (D9 extension)
+for s, want in [('हामीले गर्यौं ।', 'हामीले गर्\u200dयौँ ।'), ('तिमीले गर्यौ ।', 'तिमीले गर्\u200dयौ ।'), ('हामी पर्यौ ।', 'हामी पर्\u200dयौ ।'), ('हामीले हेर्यौ ।', 'हामीले हेर्\u200dयौ ।'),
+                ('तिमीले गर्यौं ।', 'तिमीले गर्\u200dयौं ।'), ('फक्र्यौ ।', 'फक्र्यौ ।'), ('टक्र्याएको ।', 'टक्र्याएको ।'), ('कार्य सूर्य पर्यावरण ।', 'कार्य सूर्य पर्यावरण ।')]:
+    check('KP-RA yau', run(s) == nfc(want), (s, want, run(s)))
+    check('KP-RA yau', run(run(s)) == run(s), s)
 # 9d. R14 precision: a copula, particle, postposition or the same word is not a host for a joined postposition (p.50)
 def r14_suggestions(s): return [e for rec in normalize(R, s)[1] for e in rec['events'] if e['rule'] == 'KP-R14' and e['action'] == 'suggest']
 for s in ['को को आए ।', 'यो हो की त्यो ।', 'यो पनि को हो ?', 'राम छ की छैन ?']:
