@@ -35,6 +35,11 @@ rules:
     '
   default_action: abstain
   corrections:
+  - wrong: श्रोत
+    right: स्रोत
+    evidence: derived
+    page: 33
+    action: apply
   - wrong: श्रृंखला
     right: शृङ्खला
     evidence: stated

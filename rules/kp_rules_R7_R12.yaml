@@ -159,16 +159,19 @@ rules:
     '
   default_action: abstain
   never: change an anusvara in the middle of a word by pattern (it may stand for ङ् न् म्, see KP-R06.3)
+  second_person_cues: [तिमी, तिम्र, तँ]   # D8: with a 2nd-person subject -छौं is -छौ (चिन्छौ तिमीले), so R12.a/b only suggest
   patterns:
   - id: R12.a
     regex: छौं$
     replace: छौँ
     action: apply
+    person_sensitive: true
     page: 29
   - id: R12.b
     regex: थ्यौं$
     replace: थ्यौँ
     action: apply
+    person_sensitive: true
     page: 29
   - id: R12.c
     regex: (?<=[ा-ौआईऊएऐओऔ])ं$
@@ -203,6 +206,21 @@ rules:
       '
     caution: measure on the gold set before release
   corrections:
+  - wrong: चाहीं
+    right: चाहिँ
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: चाहीँ
+    right: चाहिँ
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: तपाई
+    right: तपाईँ
+    evidence: derived
+    page: 56
+    action: apply
   - wrong: औंला
     right: औँला
     evidence: derived
@@ -253,16 +271,19 @@ rules:
     evidence: derived
     page: 47
     action: apply
+    person_sensitive: true
   - wrong: गर्छौं
     right: गर्छौँ
     evidence: derived
     page: 47
     action: apply
+    person_sensitive: true
   - wrong: सुन्छौं
     right: सुन्छौँ
     evidence: derived
     page: 47
     action: apply
+    person_sensitive: true
   - wrong: झैं
     right: झैँ
     evidence: derived

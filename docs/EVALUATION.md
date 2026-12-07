@@ -53,3 +53,54 @@ The first three show that book-derived tests miss errors that ordinary text expo
 
 Give `eval/reader_sheet.csv` (200 sentences) to two Nepali readers with `eval/READER_GUIDE.md`, then run `eval/score.py`.
 The scorer was checked by feeding it the system's own output (scores 1.0) and the unchanged originals (no change counted right).
+
+## Gold-sheet audit: one reader, 140 of 200 sentences (7 December 2026)
+
+Method: `eval/audit_gold.py reader_sheet_completed.csv OUT` matches the 200 sheet rows to `eval/system_key.jsonl` by `original`
+(200/200 matched, no duplicates; the sheet has no id column, so an id-mapped copy is kept as `eval/reader_sheet_completed.csv`),
+re-runs the current engine and writes a per-sentence diff. `eval/score.py` now (a) scores one edit per word when a replaced block
+has equal length (merging neighbouring edits understated both precision and recall; `--blocks` restores the old method) and
+(b) treats `ऱ्` (U+0931) and `र्` + ZWJ as one glyph. The reader wrote `ऱ्` in 7 of 7 cases.
+
+**Caution on these numbers.** Several rules below were changed after reading this same sheet (D8). The "after" figures are therefore
+a fit to the sheet, not a held-out measurement. One reader; the sample is stratified (100 changed, 100 unchanged), so none of it is a
+corpus rate.
+
+| | before D8 (engine at 0.2) | after D8 |
+|---|---|---|
+| Old block-merging scorer | precision 0.563, recall 0.251 | not rerun |
+| Per-word scorer, changed stratum | precision 0.711, recall 0.410 | precision 0.798, recall 0.429 |
+| Per-word scorer, all 140 read | precision 0.711, recall 0.279 | precision 0.800, recall 0.297 |
+
+Reader edits, 228 in all: 167 orthographic, 55 lexical, 6 punctuation. Lexical edits (भाको → भएको, रैछ → रहेछ, फिलिम → चलचित्र,
+गल्ती → भूल, सिनेमा clause reordering, पारो/परो colloquial forms) and dropped or added `।` are out of scope and are not counted against the engine.
+The reader's own notes call several of them out of scope.
+
+### Why KP-G15 "disagreed": it did not
+Of 28 applied `हरु → हरू` changes the reader's text has `हरू` in all 28. Five were flagged only because the reader also fixed another part
+of the same word (बैज्ञानिक → वैज्ञानिक, श्रोत → स्रोत, तपाई → तपाईँ, यहा → यहाँ). G15 has 0 false positives on this sheet; the gaps were
+in neighbouring stems. That produced three of the new rows (तपाई, श्रोत; चाहिँ for the same reason from another row).
+
+### KP-R17: book vs reader
+Book, p.52, item 4: "जानु पर्छ, हुनु थियो, सक्नु हुन्छ; जान सक्छ, पर्न सक्छ, हिँड्न लाग्यो; छुट्ने छ, उठ्ने छ, नाच्ने हुँदा" are written apart.
+Of 12 applied splits on the sheet, 1 matches the reader's text word for word.
+
+| Group | Rows | Reader | Book | Decision |
+|---|---|---|---|---|
+| Honorific `-नुहुन्छ` (हुनुहुन्छ x4, भन्नुहुन्छ) | 6 | solid, 6 of 6 | p.52 shows only `सक्नु हुन्छ`; no honorific example | **Conflict.** Not changed to solid; the split becomes `suggest` (D8). The honorific and non-honorific readings are one string, so it is undecidable from the word. |
+| Non-honorific `गर्नुपर्छ`, `बनाउनुपर्नेछ`, `बढ्नुपर्ला`, `गर्नुपऱ्यो` | 4 | solid | p.52 `जानु पर्छ`, `छुट्ने छ` apart | **Book wins, rule unchanged.** The reader is not consistent: the same reader splits `गर्नु पऱ्यो`, `चल्नु पर्थ्यो`, `खोज्नु पऱ्यो`, `हेर्नु पर्ला`. Logged as a book-vs-reader conflict. |
+| `गर्नुपर्यो` → reader `गर्नु पऱ्यो` | 1 | split | split | Agreement on the split; only `पर्यो` vs `पऱ्यो` differs (see below). |
+
+Effect on the Common Voice file: 14 honorific splits (`हुनु हुन्छ`) are now suggestions and the text stays `हुनुहुन्छ`.
+
+### Other confirmed false positives and conflicts
+* **R12, 2nd person.** `रामलाई चिन्छौं तिमीले?` → reader `चिन्छौ`; the engine wrote `चिन्छौँ`. Chandrabindu marks the 1st person plural; a 2nd-person subject takes `-छौ`. Fixed: with a 2nd-person pronoun in the sentence (तिमी, तिम्र-, तँ) R12.a/b and the listed rows भन्छौं, गर्छौं, सुन्छौं only suggest (D8). R12 agreement on the sheet: 14/15 → 17/17. A subject-less `भन्छौं` still applies, as p.47 lists it; this is open (Pro-drop).
+* **R12.c suggested a wrong target.** `चाहीं` → suggested `चाहीँ`; the book prints `चाहिँ` (p.47) and the reader wrote `चाहिँ` four times. Rows added: चाहीं, चाहीँ → चाहिँ.
+* **KP-G16 `अरु → अरू`** (book p.56 prints अरू): reader agreed once, left `अरु` twice. Book wins, no change; reader inconsistent.
+* **`तपाई` without any marker** was untouched; the book prints `तपाईँ` (p.56) and the reader wrote it 5 times. Row added. (`तपाईं` was already respelled.)
+* **`श्रोत`** → `स्रोत` (p.33 prints स्रोतबाट; reader agrees). Row added to KP-R01.
+* **Not changed, logged:** `दाई → दाइ` (reader, 8 rows) is a homograph (दाई "nurse", दाइ "elder brother"), so a context cue is needed first.
+  `काठमाडौं बाट`: the join agrees, the reader also wrote `काठमाडौँ`; this stays a suggestion.
+* **`पर्यो` vs `पऱ्यो`.** The reader writes `ऱ्` for the r-with-y conjunct (7 of 7); the engine and rule files leave `र्य`, `र्‍य` and `ऱ्य` untouched. Whether to add the ZWJ/`ऱ` form after verbs is open (AMBIGUITIES.md).
+* **Remaining recall gap (not rule errors):** 161 reader edits are not made by the engine, of which 111 orthographic (e.g. नानिले → नानीले, सम्पुर्ण → सम्पूर्ण, अत्याधिक → अत्यधिक, शिवरात्री → शिवरात्रि, सन्यास → संन्यास). These are words the rule files do not list and no pattern covers;
+  each needs a book page before it becomes a row. They are candidates, not findings.

@@ -1,12 +1,20 @@
 """Score the engine against readers' corrections, at word-edit level.
-usage: python3 score.py system_key.jsonl reader1.csv [reader2.csv]
+usage: python3 score.py [--blocks] system_key.jsonl reader1.csv [reader2.csv]
 An empty 'corrected_by_reader' cell counts as NOT READ. Write = in the cell for 'already correct'."""
 import csv, difflib, json, sys, unicodedata
-clean = lambda s: ' '.join(unicodedata.normalize('NFC', s).replace('‌', '').split())  # joiners scored separately
+clean = lambda s: ' '.join(unicodedata.normalize('NFC', s).replace('ऱ्', 'र्‍').replace('‌', '').split())  # ZWNJ scored separately; ऱ् (U+0931) and र्+ZWJ are one glyph
+
+BLOCKS = False   # --blocks restores the first method: adjacent edits merged into one block (understates both precision and recall)
 
 def edits(src, tgt):
     a, b = clean(src).split(), clean(tgt).split()
-    return {(i1, i2, ' '.join(b[j1:j2])) for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if op != 'equal'}
+    out = set()
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == 'equal': continue
+        if op == 'replace' and i2 - i1 == j2 - j1 and not BLOCKS:      # one edit per word when the counts match
+            out |= {(i1 + n, i1 + n + 1, b[j1 + n]) for n in range(i2 - i1)}
+        else: out.add((i1, i2, ' '.join(b[j1:j2])))
+    return out
 
 def prf(tp, fp, fn):
     p = tp / (tp + fp) if tp + fp else float('nan')
@@ -22,6 +30,8 @@ def read(path):
     return out
 
 def main():
+    global BLOCKS
+    if '--blocks' in sys.argv: BLOCKS = True; sys.argv.remove('--blocks')
     key = {r['id']: r for r in map(json.loads, open(sys.argv[1], encoding='utf-8'))}
     readers = [read(p) for p in sys.argv[2:]]
     if not readers: sys.exit(__doc__)

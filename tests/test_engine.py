@@ -175,6 +175,15 @@ for s, want in [('शहरपर्तिर घर ।', 'सहरपर्�
 for s, want in [('के तपाईंहरुसँग जान्छु ?', 'के तपाईँहरूसँग जान्छु ?'), ('तपाईंलाई भन्छु ।', 'तपाईँलाई भन्छु ।'), ('तपाईंहरूसँग छु ।', 'तपाईँहरूसँग छु ।')]:
     check('stacked endings', run(s) == nfc(want), (s, want, run(s)))
     check('stacked endings', run(run(s)) == run(s), s)
+# 9g. D8: homograph and person cues, rows added from the gold-sheet audit
+for s, want in [('उसले गर्नुहुन्छ ।', 'उसले गर्नुहुन्छ ।'), ('तपाईं भन्नुहुन्छ ।', 'तपाईँ भन्नुहुन्छ ।'), ('सक्नुहुन्छ ।', 'सक्नुहुन्छ ।'),   # honorific tail: suggest only
+                ('उसले काम गर्नुपर्छ ।', 'उसले काम गर्नु पर्छ ।'), ('हुनुथियो ।', 'हुनु थियो ।'), ('घर बनाउनुपर्नेछ ।', 'घर बनाउनु पर्ने छ ।'),        # book p.52: still split
+                ('रामलाई चिन्छौं तिमीले ?', 'रामलाई चिन्छौं तिमीले ?'), ('तिमी भन्छौं ।', 'तिमी भन्छौं ।'), ('तिमी गर्थ्यौं ।', 'तिमी गर्थ्यौं ।'),   # 2nd person: no chandrabindu
+                ('हामी भन्छौं ।', 'हामी भन्छौँ ।'), ('हामी चिन्छौं ।', 'हामी चिन्छौँ ।'), ('हामी भन्छौं र तिमी ?', 'हामी भन्छौं र तिमी ?'),
+                ('आज चाहीं ।', 'आज चाहिँ ।'), ('आज चाहीँ ।', 'आज चाहिँ ।'), ('आज चाहिँ ।', 'आज चाहिँ ।'),
+                ('म तपाई जस्तो ।', 'म तपाईँ जस्तो ।'), ('तपाईहरुको घर ।', 'तपाईँहरूको घर ।'), ('श्रोतहरु ।', 'स्रोतहरू ।'), ('स्रोत हो ।', 'स्रोत हो ।')]:
+    check('D8 cues', run(s) == nfc(want), (s, want, run(s)))
+    check('D8 cues', run(run(s)) == run(s), s)
 # 9d. R14 precision: a copula, particle, postposition or the same word is not a host for a joined postposition (p.50)
 def r14_suggestions(s): return [e for rec in normalize(R, s)[1] for e in rec['events'] if e['rule'] == 'KP-R14' and e['action'] == 'suggest']
 for s in ['को को आए ।', 'यो हो की त्यो ।', 'यो पनि को हो ?', 'राम छ की छैन ?']:

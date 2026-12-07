@@ -203,6 +203,9 @@ rules:
   - 50
   - 51
   - 52
+  homograph_tails:   # D8 (7 Dec): -नु + हुन्छ is also the honorific (गर्नुहुन्छ), which native readers write solid (6 of 6 on the gold sheet);
+  - हुन्छ            # p.52 gives only the non-honorific सक्नु हुन्छ. The split is therefore a suggestion, never applied.
+  - हुन्थ्यो
   vectors:
   - सक्
   - दिय
@@ -276,7 +279,8 @@ rules:
     right: सक्नु हुन्छ
     evidence: derived
     page: 52
-    action: apply
+    action: suggest
+    note: honorific सक्नुहुन्छ is written solid by native readers; the book's सक्नु हुन्छ is the non-honorific sense (D8)
   - wrong: जानसक्छ
     right: जान सक्छ
     evidence: derived

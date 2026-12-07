@@ -66,6 +66,7 @@ class Rules:
     def __init__(self, rules_dir, lexicon=None, use_linear=True):
         self.use_linear = use_linear
         self.single, self.phrase, self.protected, self.patterns = {}, {}, set(), []
+        self.person2 = False                                     # set per sentence by normalize_sentence: a 2nd-person pronoun is present
         self.by_id, self.lexicon_rule = {}, None
         for path in sorted(glob.glob(os.path.join(rules_dir, 'kp_rules_*.yaml'))):
             for rule in yaml.safe_load(open(path, encoding='utf-8'))['rules']: self._add(rule)
@@ -96,7 +97,7 @@ class Rules:
             action = c.get('action', rule.get('action', 'suggest'))
             row = {'rule': rule['id'], 'page': c.get('page', rule.get('page')), 'right': right,
                    'action': 'suggest' if len(right) > 1 and action == 'apply' else action,
-                   'evidence': c.get('evidence'), 'note': c.get('note'), 'suffix_policy': rule.get('suffix_policy')}
+                   'evidence': c.get('evidence'), 'note': c.get('note'), 'suffix_policy': rule.get('suffix_policy'), 'person_sensitive': c.get('person_sensitive')}
             wrong = nfc(c['wrong'])
             if rule['id'] == 'KP-R13': continue                  # handled by clusters
             key = tuple(strip(wrong).split(' '))
@@ -150,8 +151,9 @@ class Rules:
         for p in self.patterns:
             if p.get('on_raw') or not p['re'].search(form): continue
             out = p['re'].sub(p['replace'], form)
-            ev.append(self._event(p['rule'], p['page'], p['action'], tok, out))
-            if p['action'] == 'apply': tok, form = out, out
+            act = 'suggest' if self.person2 and p.get('person_sensitive') and p['action'] == 'apply' else p['action']
+            ev.append(self._event(p['rule'], p['page'], act, tok, out, 'person-dependent: 2nd person is written without chandrabindu' if act != p['action'] else None))
+            if act == 'apply': tok, form = out, out
             else: break
         if 'ं' in form and self.heads and form not in self.heads and not any(e['rule'] == 'KP-R12' for e in ev):
             variants = {form[:i] + 'ँ' + form[i + 1:] for i, c in enumerate(form) if c == 'ं'}
@@ -171,6 +173,8 @@ class Rules:
             return tok, ev
         action = r['action']
         if action == 'context': return tok, ev                   # decided by the context pass
+        if self.person2 and action == 'apply' and r.get('person_sensitive'):
+            action = 'suggest'                                   # 2nd-person subject: the verb takes no chandrabindu (D8)
         if end and action == 'apply' and r.get('suffix_policy') == 'suggest':
             action = 'suggest'                                   # position-dependent rule (word-final halant): the book gives bare forms only
         after = r['right'][0] + end
@@ -230,6 +234,8 @@ class Rules:
             if not more: break
             done.append(more[0]); tail = more[1]
         out = ' '.join(done + [tail])
+        if head.endswith('नु') and parts[1] in self.by_id.get('KP-R17', {}).get('homograph_tails', []):
+            return tok, self._event('KP-R17', page, 'suggest', tok, out, 'honorific or not: undecidable, left as written')
         return out, self._event('KP-R17', page, 'apply', tok, out)
 
     def _split_once(self, form):
@@ -324,6 +330,8 @@ def normalize_sentence(rules, sentence, rounds=3):
              if not any(m.start() < b and a < m.end() for a, b in frozen)]
     if not spans: return sentence, []
     words = [sentence[a:b] for a, b in spans]
+    cues = rules.by_id.get('KP-R12', {}).get('second_person_cues', [])
+    rules.person2 = any(strip(w).startswith(c) for w in words for c in cues)   # 2nd-person subject: -छौं is -छौ, not -छौँ
     gaps = [sentence[:spans[0][0]]] + [sentence[spans[i][1]:spans[i + 1][0]] for i in range(len(spans) - 1)] + [sentence[spans[-1][1]:]]
     near = [gaps[i + 1] == ' ' for i in range(len(words) - 1)] + [False]
     org = [(a, b, n) for n, (a, b) in enumerate(spans)]          # where each current word came from
@@ -359,8 +367,8 @@ def normalize_sentence(rules, sentence, rounds=3):
         k = 0
         while k < len(words):                                    # spacing: split
             out, ev = rules.split(words[k])
-            if ev:
-                log(ev, k, r)
+            if ev: log(ev, k, r)
+            if ev and ev['action'] == 'apply':
                 pieces = out.split(' ')
                 extra = len(pieces) - 1
                 words[k:k + 1] = pieces
