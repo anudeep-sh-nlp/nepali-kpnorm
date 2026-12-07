@@ -23,3 +23,4 @@ Work from top to bottom. Pick ONE bounded task per autonomous run, verify agains
 - [x] (2026-12-07) Gold-sheet audit (docs/EVALUATION.md), D7a/license, visual audit.
 - [x] (2026-12-07) तमिलनाडु demoted to suggest; BIS test + stress re-run.
 - [x] (2026-12-07) R12: redundant -छौं word rows removed in favour of R12.a + 2nd-person guard.
+- [x] (2026-12-07) KP-RA module: ऱ canonicalization, word-initial र्य, morphological eyelash-ra with tatsama protection; tests in test_engine, test_bis.

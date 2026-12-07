@@ -1,6 +1,7 @@
 # Change log
 
 ## 0.3.0, 7 December 2026
+- New rule file kp_rules_RA.yaml (KP-RA, Rai, Sharma & Sinha 2026; Muller 2005): ऱ् to र्+ZWJ, word-initial र्य, verb-final eyelash-ra with morphology guards. audit_rules accepts an external source for non-book rules.
 - KP-R12: three redundant -छौं rows removed; R12.a with the 2nd-person guard covers them.
 - तमिलनाडु (foreign place name) is suggest only.
 - BIS stress test (6,170 sentences, all green) and 80 derived sentence tests (tests/test_bis.py, tests/bis_cases.jsonl); the BIS .xlsx stays out of the repo and wheel.

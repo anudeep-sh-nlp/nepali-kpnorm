@@ -26,7 +26,8 @@ def audit(path: str) -> Tuple[List[str], collections.Counter]:
             own = pages_of(r.get('resolution_pages')) + pages_of(r.get('basis_pages')) + pages_of(r.get('pages')) + pages_of(r.get('page'))
             has_children = bool(r.get('parts'))
             if rid == '<NO-ID>': probs.append(f'{path}: rule without id: {r.get("title")}')
-            if not own and not has_children: probs.append(f'{rid}: no page citation on rule')
+            external = r.get('authority') == 'external' and r.get('source')      # not from the book: must name its source instead of a page
+            if not own and not has_children and not external: probs.append(f'{rid}: no page citation on rule')
             for p in own:
                 if not PAGE_RANGE[0] <= p <= PAGE_RANGE[1]: probs.append(f'{rid}: page {p} outside {PAGE_RANGE}')
             for c in r.get('corrections', []) or []:

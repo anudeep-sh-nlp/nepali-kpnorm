@@ -1,0 +1,56 @@
+# र्+य: repha (reph over य, tatsama: कार्य) versus eyelash-ra (र्‍य, Nepali verbs: गर्‍यो, पुर्‍याउन).
+# Source: Rai, Sharma & Sinha (2026), "Resolving the र्+य Conjunct in Nepali: Modeling Systematic Repha-Eyelash-ra Pronunciation
+# Distinction", University of North Bengal (RA module, 15 Sep 2026): section 3 (tatsama repha vs verb-final and loanword-onset
+# eyelash-ra; three-consonant cluster excluded), section 4.2 (U+0931 normalized to the ZWJ form U+0930 U+094D U+200D),
+# section 4.3 (verb morphology -यो, -एको, -ने, -एर); and Muller (2005), "Eyelash-ra in Marathi and Nepali", Unicode L2/05-147.
+# Not from the book, so the authority is external (CLAUDE.md hierarchy) and rules cite sections, not book pages.
+# Written as rules with morphological guards, not as a word list. Tatsama stems are protected.
+rules:
+- id: KP-RA
+  title: Eyelash-ra (र्‍) in Nepali verb morphology; no reph at the start of a word
+  authority: external
+  source: Rai, Sharma & Sinha (2026) sections 3, 4.2, 4.3; Muller (2005) L2/05-147
+  patterns:
+  - id: RA.a
+    regex: "ऱ्"
+    replace: "र्‍"
+    action: apply
+    on_raw: true
+    note: ऱ् (U+0931 + virama) is the same glyph as र् + ZWJ; the ZWJ form is canonical (Rai et al. 2026, section 4.2)
+  - id: RA.b
+    regex: "^र्(?!‍)(?=य)"
+    replace: "र्‍"
+    action: apply
+    on_raw: true
+    note: a reph cannot start a word; loanword-onset eyelash-ra, e.g. र्‍याक (Rai et al. 2026, section 3)
+  - id: RA.c
+    regex: "(?<!्)र्(?=य(?:ो$|ा(?:उ|ऊ|ए|इ)))"
+    replace: "र्‍"
+    action: apply
+    on_raw: true
+    protect_prefix: true
+    note: (Rai et al. 2026, sections 3 and 4.3) after a vowel-bearing syllable only (never after C + virama, as in टक्र्याएको), and only before verb-final -यो or causative -याउ/-याऊ/-याए/-याइ
+  pattern_tests:
+  - {in: "गऱ्यो", out: "गर्‍यो"}
+  - {in: "पुऱ्याएर", out: "पुर्‍याएर"}
+  - {in: "र्याक", out: "र्‍याक"}
+  - {in: "गर्यो", out: "गर्‍यो"}
+  - {in: "पर्यो", out: "पर्‍यो"}
+  - {in: "हेर्यो", out: "हेर्‍यो"}
+  - {in: "पुर्याउन", out: "पुर्‍याउन"}
+  - {in: "पुर्याएको", out: "पुर्‍याएको"}
+  - {in: "पुर्याऊ", out: "पुर्‍याऊ"}
+  - {in: "पुर्याइयो", out: "पुर्‍याइयो"}
+  - {in: "पुर्याउँछ", out: "पुर्‍याउँछ"}
+  - {in: "टक्र्याएको", out: "टक्र्याएको"}
+  - {in: "कार्य", out: "कार्य"}
+  - {in: "सूर्य", out: "सूर्य"}
+  - {in: "पर्यावरण", out: "पर्यावरण"}
+  - {in: "पर्यटन", out: "पर्यटन"}
+  - {in: "पर्याप्त", out: "पर्याप्त"}
+  - {in: "कार्यक्रम", out: "कार्यक्रम"}
+  - {in: "कार्यालय", out: "कार्यालय"}
+  - {in: "मर्यादा", out: "मर्यादा"}
+  - {in: "आश्चर्य", out: "आश्चर्य"}
+  must_not_change:
+  - words: [कार्य, कार्यक्रम, कार्यालय, कार्यकर्ता, कार्यकारी, पर्यावरण, पर्यटन, पर्यटक, पर्याप्त, पर्याय, पर्यन्त, सूर्य, मर्यादा, आश्चर्य, आचार्य, वीर्य, शौर्य, धैर्य, ऐश्वर्य, सौन्दर्य, वर्यो, पर्यवेक्षण, पर्यवसान, पर्यालोचन, कर्याल]

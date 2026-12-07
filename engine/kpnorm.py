@@ -104,8 +104,9 @@ class Rules:
             if len(key) == 1: self.single.setdefault(key[0], []).append(row)
             else: self.phrase.setdefault(key, []).append(row)
             if len(right) == 1 and ' ' not in right[0]: self.protected.add(strip(right[0]))
+        prot = tuple(strip(nfc(w)) for g in rule.get('must_not_change', []) for w in g['words'])
         for p in rule.get('patterns', []):
-            self.patterns.append(dict(p, rule=rule['id'], re=re.compile(p['regex'])))
+            self.patterns.append(dict(p, rule=rule['id'], re=re.compile(p['regex']), prot=prot if p.get('protect_prefix') else ()))
 
     # ---- one word ---------------------------------------------------------
     def word(self, tok):
@@ -123,9 +124,9 @@ class Rules:
         """One round. Events have rule, page, action, before, after."""
         ev, raw = [], tok
         for p in self.patterns:                                  # patterns that work on the raw form
-            if p.get('on_raw') and p['re'].search(tok):
+            if p.get('on_raw') and p['re'].search(tok) and not any(strip(tok).startswith(w) for w in p['prot']):
                 new = p['re'].sub(p['replace'], tok)
-                ev.append(self._event(p['rule'], p['page'], p['action'], tok, new))
+                ev.append(self._event(p['rule'], p.get('page'), p['action'], tok, new))
                 if p['action'] == 'apply': tok = new
         form = strip(tok)
         rows = self.single.get(form)
@@ -152,7 +153,7 @@ class Rules:
             if p.get('on_raw') or not p['re'].search(form): continue
             out = p['re'].sub(p['replace'], form)
             act = 'suggest' if self.person2 and p.get('person_sensitive') and p['action'] == 'apply' else p['action']
-            ev.append(self._event(p['rule'], p['page'], act, tok, out, 'person-dependent: 2nd person is written without chandrabindu' if act != p['action'] else None))
+            ev.append(self._event(p['rule'], p.get('page'), act, tok, out, 'person-dependent: 2nd person is written without chandrabindu' if act != p['action'] else None))
             if act == 'apply': tok, form = out, out
             else: break
         if 'ं' in form and self.heads and form not in self.heads and not any(e['rule'] == 'KP-R12' for e in ev):
