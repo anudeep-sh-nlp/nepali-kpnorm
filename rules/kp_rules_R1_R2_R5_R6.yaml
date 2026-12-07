@@ -1,0 +1,873 @@
+meta:
+  batch: 1
+  resolutions:
+  - 1
+  - 2
+  - 5
+  - 6
+  verified_by: Claude second reading at higher resolution, 2026-12-03, delegated by Anudip; no independent
+    human check
+common:
+  origin_classes:
+  - tatsama
+  - non_tatsama
+  - unknown
+  non_tatsama_covers:
+  - tadbhava
+  - deshaj
+  - videshaj
+  - jharra
+  unknown_origin: abstain
+rules:
+- id: KP-R01
+  title: Tatsama words keep their Sanskrit spelling
+  resolution_pages:
+  - 26
+  - 27
+  basis_pages:
+  - 31
+  - 32
+  - 37
+  precondition: word (stem) is listed as tatsama
+  requirement: 'Keep long vowels (initial and medial), ऋ, ऐ, औ, anusvara, visarga, ञ ण श ष, क्ष, ज्ञ and
+    व as the tatsama form has them.
+
+    '
+  default_action: abstain
+  corrections:
+  - wrong: श्रृंखला
+    right: शृङ्खला
+    evidence: stated
+    page: 32
+    action: apply
+  - wrong: श्रृङ्खला
+    right: शृङ्खला
+    evidence: stated
+    page: 32
+    action: apply
+  - wrong: दुबै
+    right: दुवै
+    evidence: stated
+    page: 37
+    action: apply
+  - wrong: निबेदन
+    right: निवेदन
+    evidence: stated
+    page: 37
+    action: apply
+  - wrong: सुझाब
+    right:
+    - सुझाउ
+    - सुझाव
+    evidence: stated
+    page: 37
+    action: suggest
+    note: two accepted forms; p.37 calls सुझाउ better still
+  - wrong: सम्बाद
+    right: संवाद
+    evidence: stated
+    page: 37
+    action: apply
+    note: p.37 names the wrong form; right form as listed on p.41
+  - wrong: चुनाब
+    right: चुनाव
+    evidence: stated
+    page: 37
+    action: suggest
+  - wrong: दबाब
+    right: दबाव
+    evidence: stated
+    page: 37
+    action: suggest
+  - wrong: आबाज
+    right: आवाज
+    evidence: stated
+    page: 37
+    action: suggest
+    note: p.37 groups this with tatsama errors; I understand आवाज to be a Persian loan (not verified)
+  - wrong: निबास
+    right: निवास
+    evidence: stated
+    page: 37
+    action: apply
+  must_not_change:
+  - page: 27
+    words:
+    - ईश्वर
+    - कीटाणु
+    - जीवन
+    - आकाश
+    - आषाढ
+    - समीक्षा
+    - प्राचीन
+    - नवीन
+    - मूर्ख
+    - चञ्चल
+    - पञ्चायत
+    - दण्ड
+    - ऋषि
+  - page: 31
+    words:
+    - ईशान
+    - ईश
+    - ईर्ष्या
+    - ऊर्जा
+    - चीर
+    - लीला
+    - वीणा
+    - सीमा
+    - चीत्कार
+    - स्वीकार
+    - भूमि
+    - पूजा
+    - तीर्थ
+  - page: 32
+    words:
+    - अतीत
+    - पूर्वीय
+    - निरीह
+    - प्रतीक्षा
+    - समीर
+    - समकालीन
+    - कुटीर
+    - प्रसूति
+    - मयूर
+    - मुहूर्त
+    - समूह
+    - सिन्दूर
+    - कृपा
+    - दृश्य
+    - कृषक
+    - तृष्णा
+    - वृक्ष
+    - शृगाल
+    - हृदय
+    - आश्रम
+    - आश्रय
+  - page: 37
+    words:
+    - कवि
+    - वचन
+    - वर्ष
+    - वर्ण
+    - वसन्त
+    - विश्व
+    - विनाश
+    - विभाग
+    - विधान
+    - विषय
+    - विजय
+    - वियोग
+    - विचरण
+    - विष्णु
+    - विद्यालय
+    - वाद
+    - विभिन्न
+    - विशाल
+    - विशेष
+    - व्रत
+    - वैराग्य
+    - वैज्ञानिक
+    - वैद्य
+  review_2026-12-05: Some p.37 words are not tatsama; their basis is also resolution 4 (KP-R04). Corrections
+    are exact listed words.
+- id: KP-R02
+  title: Non-tatsama words are spelled with the Nepali alphabet
+  resolution_pages:
+  - 27
+  basis_pages:
+  - 33
+  - 34
+  - 35
+  precondition: word (stem) is listed as non_tatsama
+  requirement: 'Use only the Nepali inventory: six vowels, chandrabindu and 29 consonants. Write short
+    इ and उ at the start and in the middle of the word.
+
+    '
+  default_action: abstain
+  apply_only_if: the exact long-vowel form is mapped to a listed short form
+  never: shorten vowels by pattern alone (final vowels and homographs differ)
+  corrections:
+  - wrong: ठूलो
+    right: ठुलो
+    evidence: derived
+    page: 33
+    action: apply
+  - wrong: बूढी
+    right: बुढी
+    evidence: derived
+    page: 33
+    action: apply
+  - wrong: शहर
+    right: सहर
+    evidence: derived
+    page: 34
+    action: apply
+    note: mainly a KP-R05 change (श to स)
+  - wrong: शहीद
+    right: सहिद
+    evidence: derived
+    page: 34
+    action: apply
+    note: mainly a KP-R05 change (श to स)
+  - wrong: कानून
+    right: कानुन
+    evidence: derived
+    page: 27
+    action: apply
+  - wrong: जमीन
+    right: जमिन
+    evidence: derived
+    page: 27
+    action: apply
+  - wrong: महीना
+    right: महिना
+    evidence: derived
+    page: 27
+    action: apply
+  - wrong: स्कूल
+    right: स्कुल
+    evidence: derived
+    page: 27
+    action: apply
+  - wrong: पूरा
+    right: पुरा
+    evidence: derived
+    page: 27
+    action: suggest
+    note: homograph risk, see Q3
+  must_not_change:
+  - page: 27
+    words:
+    - ठुलो
+    - बुढी
+    - महिना
+    - सुन
+    - नुन
+    - जुन
+    - पुरा
+    - खिर
+    - जमिन
+    - सहर
+    - सहिद
+    - कानुन
+    - स्कुल
+    - अन्डा
+    - झन्डा
+    - गोर्खाल्यान्ड
+  book_lexicon:
+  - page: 33
+    origin: tadbhava
+    words:
+    - असार
+  - page: 34
+    origin: tadbhava
+    position: initial
+    words:
+    - सुन
+    - नुन
+    - जुन
+    - मित
+    - सिप
+    - तितो
+    - मिठो
+    - दुध
+    - छिटो
+    - चिसो
+    - मुसो
+    - बिउ
+  - page: 34
+    origin: tadbhava
+    position: medial
+    words:
+    - उत्तिस
+    - मानिस
+    - भानिज
+    - बिजुली
+    - मुजुर
+    - उत्ताउलो
+  - page: 34
+    origin: english
+    position: initial
+    words:
+    - इन्ची
+    - टिकट
+    - भिटामिन
+    - बुट
+    - सिनेमा
+  - page: 34
+    origin: persian
+    position: initial
+    words:
+    - दुरुस्त
+    - जिन्दगी
+    - गुलाफ
+    - जागिर
+  - page: 34
+    origin: arabic
+    position: initial
+    words:
+    - इज्जत
+    - इलम
+    - किल्ला
+    - जुलुस
+    - जिल्ला
+    - फिक्री
+    - मुद्दा
+    - मुस्किल
+  - page: 34
+    origin: hindi
+    position: initial
+    words:
+    - जुलेबी
+    - धुर्की
+  - page: 34
+    origin: french
+    position: initial
+    words:
+    - पुलिस
+    - इन्जिनियर
+    - टुरिस्ट
+    - कुपन
+    - डिलक्स
+    - बिगुल
+  - page: 34
+    origin: portuguese
+    position: initial
+    words:
+    - लिलाम
+    - पिपा
+    - इस्त्री
+    - गिर्जा
+    - बुजो
+    - मिस्त्री
+  - page: 34
+    origin: latin
+    position: initial
+    words:
+    - मिसन
+    - भिसा
+  - page: 34
+    origin: chinese
+    position: initial
+    words:
+    - तुफान
+    - टुनी
+    - लिची
+  - page: 34
+    origin: japanese
+    position: initial
+    words:
+    - जुडो
+    - रिक्सा
+    - सुनामी
+  - page: 34
+    origin: italian
+    position: initial
+    words:
+    - पिजा
+    - स्टुडियो
+  - page: 34
+    origin: newari
+    position: initial
+    words:
+    - चुकुल
+    - सिकर्मी
+    - सुकुल
+    - बुइँगल
+    - सिन्की
+    - गुन्द्रुक
+    - टुकी
+  - page: 34
+    origin: kirati
+    position: initial
+    words:
+    - पिखुवा
+    - मुन्धुम
+    - किनामा
+    - किपट
+  - page: 34
+    origin: gurung
+    position: initial
+    words:
+    - खुर्पा
+    - थुन्से
+    - थुम
+  - page: 34
+    origin: magar
+    position: initial
+    words:
+    - मिजार
+    - चुँदी
+    - रिडी
+  - page: 34
+    origin: persian
+    position: medial
+    words:
+    - कोसिस
+    - जमिन
+  - page: 34
+    origin: arabic
+    position: medial
+    words:
+    - हाजिर
+  - page: 34
+    origin: turkish
+    position: medial
+    words:
+    - कालिन
+    - बहादुर
+  - page: 34
+    origin: portuguese
+    position: medial
+    words:
+    - आलपिन
+    - पाउरोटी
+    - तौलिया
+    - बिस्कुट
+    - साबुन
+  - page: 34
+    origin: french
+    position: medial
+    words:
+    - पुलिस
+  - page: 34
+    origin: japanese
+    position: medial
+    words:
+    - सुजुकी
+    - मित्सुबिसी
+    - हाइकु
+  - page: 34
+    origin: chinese
+    position: medial
+    words:
+    - चाउमिन
+    - अरनिको
+  - page: 35
+    origin: hindi
+    position: medial
+    words:
+    - अगुवा
+    - कन्जुस
+  - page: 35
+    origin: newari
+    position: medial
+    words:
+    - दलिन
+    - गजुर
+    - कुसुले
+  - page: 35
+    origin: kirati
+    position: medial
+    words:
+    - चाम्लिङ
+    - मुन्धुम
+    - याकथुम्बा
+  - page: 35
+    origin: magar
+    position: medial
+    words:
+    - बाउसे
+    - पटुका
+    - गुनिउँ
+  - page: 33
+    origin: non_tatsama
+    words:
+    - मङ्सिर
+- id: KP-R05
+  title: Non-tatsama words do not use ञ ण श ष क्ष ज्ञ
+  resolution_pages:
+  - 27
+  basis_pages:
+  - 37
+  - 38
+  precondition: word (stem) is listed as non_tatsama
+  requirement: 'Replace these letters with the spelling of Nepali pronunciation (dental स, alveolar न,
+    छ or च्छ, ग्य).
+
+    '
+  letter_guide:
+    श:
+    - स
+    ष:
+    - स
+    ण:
+    - न
+    ञ:
+    - न
+    क्ष:
+    - छ्य
+    - च्छ
+    - छ
+    ज्ञ:
+    - ग्य
+  default_action: suggest
+  apply_only_if: the corrected form is listed for that word
+  corrections:
+  - wrong: कोशिश
+    right: कोसिस
+    evidence: stated
+    page: 38
+    action: apply
+  - wrong: शायद
+    right: सायद
+    evidence: stated
+    page: 38
+    action: apply
+  - wrong: पोष्ट
+    right: पोस्ट
+    evidence: derived
+    page: 37
+    action: apply
+  - wrong: शिकार
+    right: सिकार
+    evidence: derived
+    page: 37
+    action: apply
+  - wrong: शेक्सपियर
+    right: सेक्सपियर
+    evidence: derived
+    page: 37
+    action: apply
+  must_not_change:
+  - page: 37
+    words:
+    - पुस
+    - असोज
+    - सिकार
+    - कोसिस
+    - पोस्ट
+    - सायद
+    - सहर
+    - सेक्सपियर
+    - गरुन्जेल
+    - डन्ठा
+    - लन्ठा
+    - छ्यामा
+    - ग्याँचे
+    - रच्छे
+    - पुर्पुच्छे
+    - गच्छे
+    - दुर्भिच्छे
+    - अगच्छे
+  - page: 37
+    words:
+    - छयामा
+    note: printed without a visible conjunct on pp.27 and 37
+- id: KP-R06
+  title: Nasals before consonants
+  resolution_pages:
+  - 27
+  - 28
+  basis_pages:
+  - 38
+  - 39
+  - 40
+  - 41
+  parts:
+  - id: KP-R06.1
+    title: Tatsama before a class consonant takes that class's fifth letter
+    precondition: word is tatsama and anusvara stands before a class consonant
+    class_map:
+      ङ्:
+      - क
+      - ख
+      - ग
+      - घ
+      ञ्:
+      - च
+      - छ
+      - ज
+      - झ
+      ण्:
+      - ट
+      - ठ
+      - ड
+      - ढ
+      न्:
+      - त
+      - थ
+      - द
+      - ध
+      म्:
+      - प
+      - फ
+      - ब
+      - भ
+    page:
+    - 39
+    - 41
+    action: apply
+    corrections:
+    - wrong: गंगा
+      right: गङ्गा
+      evidence: derived
+      page: 39
+    - wrong: संख्या
+      right: सङ्ख्या
+      evidence: derived
+      page: 39
+    - wrong: पंचायत
+      right: पञ्चायत
+      evidence: derived
+      page: 39
+    - wrong: पंडित
+      right: पण्डित
+      evidence: derived
+      page: 39
+    - wrong: सिंधु
+      right: सिन्धु
+      evidence: derived
+      page: 39
+    - wrong: संबन्ध
+      right: सम्बन्ध
+      evidence: derived
+      page: 40
+    must_not_change:
+    - page: 39
+      words:
+      - गङ्गा
+      - सङ्ख्या
+      - सङ्गत
+      - सङ्कलन
+      - सञ्जय
+      - पञ्चायत
+      - लाञ्छना
+      - चञ्चल
+      - कण्ठ
+      - पण्डित
+      - दण्ड
+      - चण्डी
+      - सन्त
+      - पन्त
+      - मन्द
+      - सिन्धु
+      - दन्त
+      - चन्द्रमा
+    - page: 40
+      words:
+      - कम्प
+      - सम्बन्ध
+      - शम्भु
+      - सम्पत्ति
+    - page: 44
+      words:
+      - अण्ड
+  - id: KP-R06.2
+    title: Tatsama keeps anusvara before य and the letters after it
+    precondition: word is tatsama and anusvara stands before य र ल व श ष स ह
+    page:
+    - 41
+    action: abstain
+    must_not_change:
+    - page: 41
+      words:
+      - संवाद
+      - संयम
+      - संरचना
+      - संलग्न
+      - संवत्
+      - संसद्
+      - संसार
+      - संविधान
+      - संहार
+      - सिंह
+      - वंश
+      - हंस
+      - अंश
+  - id: KP-R06.3
+    title: Non-tatsama writes only ङ् न् म्, never anusvara
+    precondition: word is non_tatsama
+    page:
+    - 38
+    - 39
+    - 40
+    - 41
+    general_pattern:
+      ङ्:
+      - क
+      - ख
+      - ग
+      - घ
+      न्:
+      - च
+      - छ
+      - ज
+      - झ
+      - ट
+      - ठ
+      - ड
+      - ढ
+      - त
+      - थ
+      - द
+      - ध
+      म्:
+      - प
+      - फ
+      - ब
+      - भ
+    warning: 'Pronunciation decides. अन्कनाउनु, भन्किनु, सिन्का, ठुन्को have न् before क, चम्कनु, चम्ची,
+      थुम्को have म् before क or च, and नाम्लो / नाङ्लो differ before ल.
+
+      '
+    default_action: suggest
+    apply_only_if: the word is listed with its nasal
+    corrections:
+    - wrong: सिंका
+      right: सिन्का
+      evidence: stated
+      page: 40
+      action: apply
+    - wrong: चंची
+      right: चम्ची
+      evidence: stated
+      page: 40
+      action: apply
+    - wrong: भंकिनु
+      right: भन्किनु
+      evidence: stated
+      page: 40
+      action: apply
+    - wrong: अंकनाउनु
+      right: अन्कनाउनु
+      evidence: stated
+      page: 40
+      action: apply
+    - wrong: चंकनु
+      right: चम्कनु
+      evidence: stated
+      page: 40
+      action: apply
+    - wrong: थुंको
+      right: थुम्को
+      evidence: stated
+      page: 40
+      action: apply
+    - wrong: ठुंको
+      right: ठुन्को
+      evidence: stated
+      page: 40
+      action: apply
+    - wrong: नांलो
+      right:
+      - नाम्लो
+      - नाङ्लो
+      evidence: stated
+      page: 40
+      action: suggest
+    - wrong: सञ्चै
+      right: सन्चै
+      evidence: stated
+      page: 41
+      action: apply
+    - wrong: बसुञ्जेल
+      right: बसुन्जेल
+      evidence: stated
+      page: 41
+      action: apply
+    - wrong: अण्डा
+      right: अन्डा
+      evidence: stated
+      page: 41
+      action: apply
+    - wrong: गोर्खाल्याण्ड
+      right: गोर्खाल्यान्ड
+      evidence: stated
+      page: 41
+      action: apply
+    - wrong: सेण्टर
+      right: सेन्टर
+      evidence: stated
+      page: 41
+      action: apply
+    - wrong: बण्डल
+      right: बन्डल
+      evidence: stated
+      page: 41
+      action: apply
+    - wrong: काञ्छा
+      right: कान्छा
+      evidence: stated
+      page: 41
+      action: apply
+    - wrong: हुञ्छ
+      right: हुन्छ
+      evidence: stated
+      page: 41
+      action: apply
+    - wrong: सुञ्छ
+      right: सुन्छ
+      evidence: stated
+      page: 41
+      action: apply
+    - wrong: माञ्छे
+      right: मान्छे
+      evidence: stated
+      page: 41
+      action: apply
+    must_not_change:
+    - page: 28
+      words:
+      - रङ्गित
+      - चन्चले
+      - बरन्डा
+      - बेन्ची
+      - पम्फा
+      - चम्ची
+      - कान्छो
+      - भन्छ
+      - खान्छ
+    - page: 38
+      words:
+      - सन्च
+      - कान्छो
+      - भन्किनु
+      - अन्कनाउनु
+      - चम्कनु
+      - थुम्को
+      - ठुन्को
+      - सिन्का
+      - नाम्लो
+      - नाङ्लो
+    - page: 41
+      words:
+      - कान्छा
+      - हुन्छ
+      - सुन्छ
+      - मान्छे
+      - सन्चै
+      - अङ्गुर
+      - अन्तरे
+      - अन्डा
+      - इन्जेक्सन
+      - चङ्गा
+      - जन्तरे
+      - झन्डी
+      - भान्जा
+      - डन्डी
+      - फाउन्टेन
+      - एकाउन्टेन्ट
+      - गन्डागोल
+      - बन्डल
+      - बरन्डा
+      - बेन्ची
+      - लन्डन
+      - सेन्टर
+      - सुपरिन्टेन्डेन्ट
+      - कम्पाउन्डर
+order_of_application:
+- look up origin of the stem; unknown means abstain
+- listed corrections (exact word) before any pattern
+- KP-R06 patterns only after origin is known
+- suffixed and inflected forms wait for phase 4
+open_questions:
+- id: Q1
+  text: p.37 groups आबाज with tatsama errors; confirm the wanted treatment of आवाज.
+- id: Q2
+  text: p.34 lists short initial vowels for loanwords that keep a long final vowel (लिची, सुनामी, पाउरोटी).
+    Confirm that finals are left to other rules.
+- id: Q3
+  text: Homographs such as पुरा/पूरा or दिन/दीन need a sense or context check before apply; may पूरा to
+    पुरा become automatic.

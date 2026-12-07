@@ -1,0 +1,335 @@
+meta:
+  batch: 3
+  resolutions:
+  - 7
+  - 12
+  verified_by: Claude reading of pp.28-29, 34, 41-45, 47-48, 2026-12-03; no independent human check
+rules:
+- id: KP-R07
+  title: Short vowel in the first syllable of tadbhava words once lengthened
+  resolution_pages:
+  - 28
+  basis_pages:
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  precondition: stem is listed; the change touches the first syllable only
+  requirement: 'Drop compensatory lengthening (p.42) and the long vowel kept as polite usage. फुल serves
+    both flower and egg (pp.44-45), so फूल needs no sense check.
+
+    '
+  default_action: abstain
+  never: shorten a first-syllable vowel by pattern
+  inflection: 'A listed stem may carry its own endings (ओ, आ, ई), plural हरू and case markers or postpositions.
+    Compounds, personal names and tatsama compounds are separate words.
+
+    '
+  corrections:
+  - wrong: फूल
+    right: फुल
+    evidence: stated
+    page: 44
+    action: apply
+  - wrong: मीठो
+    right: मिठो
+    evidence: derived
+    page: 28
+    action: apply
+  - wrong: तीतो
+    right: तितो
+    evidence: derived
+    page: 28
+    action: apply
+  - wrong: दूध
+    right: दुध
+    evidence: derived
+    page: 28
+    action: apply
+  - wrong: पीरो
+    right: पिरो
+    evidence: derived
+    page: 28
+    action: apply
+  - wrong: कीरो
+    right: किरो
+    evidence: derived
+    page: 28
+    action: apply
+  - wrong: नीलो
+    right: निलो
+    evidence: derived
+    page: 28
+    action: apply
+  - wrong: नून
+    right: नुन
+    evidence: derived
+    page: 34
+    action: apply
+  - wrong: जून
+    right: जुन
+    evidence: derived
+    page: 34
+    action: suggest
+    note: जून is also the month June
+  - wrong: मीत
+    right: मित
+    evidence: derived
+    page: 34
+    action: suggest
+    note: often part of a personal name
+  - wrong: सीप
+    right: सिप
+    evidence: derived
+    page: 34
+    action: suggest
+    note: सीप also names a shell; the book cites only सिप from शिल्प
+  - wrong: छीटो
+    right: छिटो
+    evidence: derived
+    page: 34
+    action: apply
+  - wrong: चीसो
+    right: चिसो
+    evidence: derived
+    page: 34
+    action: apply
+  - wrong: मूसो
+    right: मुसो
+    evidence: derived
+    page: 34
+    action: apply
+  - wrong: बीउ
+    right: बिउ
+    evidence: derived
+    page: 34
+    action: apply
+  must_not_change:
+  - page: 28
+    words:
+    - मिठो
+    - तितो
+    - दुध
+    - फुल
+    - पिरो
+    - किरो
+    - निलो
+  - page: 34
+    words:
+    - सुन
+    - नुन
+    - जुन
+    - मित
+    - सिप
+    - छिटो
+    - चिसो
+    - मुसो
+    - बिउ
+  - page: 45
+    words:
+    - खरी
+    - पाटी
+    - नारी
+    - पुतली
+    - चुक
+    - पेटी
+    - टीका
+    - कोठी
+  - page: 31
+    words:
+    - पूजा
+    - सीमा
+    - लीला
+    - वीणा
+    - भूमि
+    - तीर्थ
+    - मूर्ख
+- id: KP-R12
+  title: Write chandrabindu wherever it is due
+  resolution_pages:
+  - 29
+  basis_pages:
+  - 47
+  - 48
+  precondition: the sentence is Nepali (Hindi में, हैं, नहीं must never reach this rule)
+  requirement: 'Where anusvara has stood in for chandrabindu, write chandrabindu. Tatsama anusvara stays
+    (KP-R06.2).
+
+    '
+  default_action: abstain
+  never: change an anusvara in the middle of a word by pattern (it may stand for ङ् न् म्, see KP-R06.3)
+  patterns:
+  - id: R12.a
+    regex: छौं$
+    replace: छौँ
+    action: apply
+    page: 29
+  - id: R12.b
+    regex: थ्यौं$
+    replace: थ्यौँ
+    action: apply
+    page: 29
+  - id: R12.c
+    regex: (?<=[ा-ौआईऊएऐओऔ])ं$
+    replace: ँ
+    action: suggest
+    page: 29
+  pattern_tests:
+  - in: भन्छौं
+    out: भन्छौँ
+  - in: खान्छौं
+    out: खान्छौँ
+  - in: गर्थ्यौं
+    out: गर्थ्यौँ
+  - in: हजारौं
+    out: हजारौँ
+  - in: एवं
+    out: एवं
+  - in: स्वयं
+    out: स्वयं
+  - in: सिंह
+    out: सिंह
+  - in: संसार
+    out: संसार
+  - in: अंश
+    out: अंश
+  lexicon_rule:
+    id: R12.d
+    action: apply
+    condition: 'The word has anusvara, that form is not a Shabdakosh headword, and the same word with
+      chandrabindu is a headword. Attestation only; the rule is KP-R12.
+
+      '
+    caution: measure on the gold set before release
+  corrections:
+  - wrong: औंला
+    right: औँला
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: झोंक
+    right: झोँक
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: झिंगो
+    right: झिँगो
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: तपाईं
+    right: तपाईँ
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: चुलेंसी
+    right: चुलेँसी
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: पढें
+    right: पढेँ
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: ऐंठन
+    right: ऐँठन
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: कैंडा
+    right: कैँडा
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: गैंडा
+    right: गैँडा
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: भन्छौं
+    right: भन्छौँ
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: गर्छौं
+    right: गर्छौँ
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: सुन्छौं
+    right: सुन्छौँ
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: झैं
+    right: झैँ
+    evidence: derived
+    page: 29
+    action: apply
+  - wrong: चैं
+    right: चैँ
+    evidence: derived
+    page: 29
+    action: apply
+  - wrong: चाहिं
+    right: चाहिँ
+    evidence: derived
+    page: 29
+    action: apply
+  - wrong: सधैं
+    right: सधैँ
+    evidence: derived
+    page: 29
+    action: apply
+  - wrong: हंसी
+    right: हँसी
+    evidence: derived
+    page: 29
+    action: context
+    note: also the female swan; suggestion only
+  must_not_change:
+  - page: 29
+    words:
+    - भन्छौँ
+    - गर्छौँ
+    - सुन्छौँ
+    - झैँ
+    - चैँ
+    - चाहिँ
+    - सधैँ
+  - page: 47
+    words:
+    - औँला
+    - झोँक
+    - झिँगो
+    - तपाईँ
+    - चुलेँसी
+    - पढेँ
+    - ऐँठन
+    - कैँडा
+    - गैँडा
+  - page: 41
+    words:
+    - संवाद
+    - संयम
+    - संरचना
+    - संलग्न
+    - संवत्
+    - संसद्
+    - संसार
+    - संविधान
+    - संहार
+    - सिंह
+    - वंश
+    - हंस
+    - अंश
+open_questions:
+- id: Q5
+  text: p.28 also names words long by polite usage (शिष्ट प्रयोग); pp.41-45 give no separate example.
+    Which words are meant?
+  likely_answer: The semicolon on pp.28 and 42 suggests पिरो किरो निलो are the polite-usage group. This
+    is an inference from punctuation.
+- id: Q6
+  text: Should surnames such as प्रसाईं and गुरागाईं take chandrabindu? Currently suggestion only.

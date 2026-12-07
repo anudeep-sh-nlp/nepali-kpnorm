@@ -1,0 +1,17 @@
+# TASKS.md — Autonomous Roadmap (`kpnorm` 0.2 -> 1.0)
+
+Work from top to bottom. Pick ONE bounded task per autonomous run, verify against the green gate, update `LEARNINGS.md`, and check off the box only when tests pass.
+
+## Phase 1: Rule Audit & Edge-Case Hardening
+- [ ] Audit `rules/kp_rules_*.yaml` against `kalebung prastavana.pdf` (pp. 25–59) to verify every rule has an exact page citation and zero missing examples.
+- [ ] Expand `tests/test_engine.py` with adversarial Devanagari Unicode tests (NFC/NFD, ZWJ/ZWNJ in conjuncts, split matras, chandrabindu vs. shirbindu, punctuation/numerals).
+- [ ] Audit `rules/kp_context.yaml` for high-frequency Nepali homographs and postposition/verb-splitting boundaries; add 20+ sentence-level disambiguation tests.
+
+## Phase 2: Computational Linguistics & Morphology Depth
+- [ ] Profile `tests/cv_ne.txt` (2,287 Common Voice sentences) trace output (`tests/cv_trace.jsonl`) to identify false positives, abstentions, and uncategorized inflections; document findings in `LEARNINGS.md`.
+- [ ] Improve morphological suffix/postposition boundary handling in `engine/kpnorm.py` (Class B/C) while maintaining 100% second-run idempotency.
+- [ ] Add automated telemetry script (`eval/metrics.py`) computing change rate per 1,000 words, rule-coverage distribution, and idempotency verification.
+
+## Phase 3: Open-Source Packaging & Community Release
+- [ ] Add `pyproject.toml` with clean CLI entry point (`kpnorm`), Python 3.9+ typing, and zero external runtime dependencies beyond `pyyaml`.
+- [ ] Add GitHub Actions CI (`.github/workflows/ci.yml`) running `test_engine.py`, `kp_context.py`, and `cv_ne.txt` idempotency on every push/PR.

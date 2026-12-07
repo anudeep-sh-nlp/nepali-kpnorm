@@ -1,0 +1,15 @@
+listed corrections applied: 318/318
+second run changes nothing: 343/343
+protected words unchanged: 732/732
+context cases: 16/16
+left alone: 7/7
+sentence cases: 25/25
+web clean-up: 4/4
+verb splitting: 7/7
+one round is stable: 2287/2287
+full repeat run changes nothing: 2287/2287
+event positions: 793/793
+positions after joins: 1/1
+linear off: 1/1
+rule conflicts: none | dictionary: not loaded
+0 failures

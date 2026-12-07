@@ -1,0 +1,62 @@
+
+== kp_rules_R14_R15_R17.yaml
+corrections 33 | stated 0 | derived 33
+apply 29 | suggest 4 | context 0 | must-not-change 66 | book lexicon 0
+problems: none
+targets not dictionary headwords: ['उठ्ने छ', 'कानुनबमोजिम', 'खाइसक्यो', 'गरिदियो', 'गरिबस्छ', 'गर्दा हुने', 'गाडे घाउ', 'घरपर्तिर', 'घरबाट', 'चारवटा', 'छुट्ने छ', 'जान सक्छ', 'जानु पर्छ', 'दुईजना', 'नाच्ने हुँदा', 'नियमअनुसार', 'पढ्दै थिइन्', 'पर्छ होला', 'पर्न सक्छ', 'बजारदेखि', 'रात्रि सेवा', 'शुभ कामना', 'शुभ रात्रि', 'शुभ विवाह', 'शुभ सन्देश', 'सक्नु हुन्छ', 'सुनाउँदो थियो', 'सुन्दो हो', 'स्कुलमा', 'हिँड्न लाग्यो', 'हिउँदे मकै', 'हुनु थियो', 'हेरिरहन्छु']
+wrong forms that are headwords: ['गाडेघाउ', 'रात्रिसेवा', 'शुभकामना', 'शुभरात्रि']
+old code, apply rows fixed: 16/29
+old code, protected words changed (joiner ignored): 1/66 [('सक्नु हुन्छ', 'सक्नुहुन्छ')]
+
+== kp_rules_R1_R2_R5_R6.yaml
+corrections 48 | stated 30 | derived 18
+apply 42 | suggest 6 | context 0 | must-not-change 176 | book lexicon 103
+problems: none
+targets not dictionary headwords: ['अन्कनाउनु', 'गोर्खाल्यान्ड', 'दबाव', 'बसुन्जेल', 'सिन्का', 'सुझाउ', 'सुझाव', 'सुन्छ', 'सेक्सपियर', 'हुन्छ']
+wrong forms that are headwords: ['अण्डा', 'आबाज', 'ठूलो', 'दबाब', 'दुबै', 'पूरा', 'शहर', 'शहीद', 'शायद', 'शिकार']
+old code, apply rows fixed: 27/42
+old code, protected words changed (joiner ignored): 0/176 []
+
+== kp_rules_R3_R4_R9_R10_R16.yaml
+corrections 52 | stated 0 | derived 52
+apply 47 | suggest 5 | context 0 | must-not-change 77 | book lexicon 0
+problems: none
+targets not dictionary headwords: ['खाउन्', 'खेतीवाला', 'घर घर', 'घैयाबारी', 'जङ्गू', 'जाउन्', 'डाँडा डाँडा', 'तमिलनाडू', 'पढुन्', 'बिदेसियो', 'मङ्पू', 'रम्फू', 'लखनऊ', 'लप्चू', 'वन वन', 'साङ्घाई', 'साना साना', 'सिँहमारी', 'सिप्सू', 'हेरुन्']
+wrong forms that are headwords: ['घरघर', 'डाँडाडाँडा', 'विचार्नु', 'विश्वासिलो']
+old code, apply rows fixed: 20/47
+old code, protected words changed (joiner ignored): 1/77 [('हिब्रू', 'हिब्रु')]
+
+R12.d: chandrabindu headwords 7143, of which the anusvara form is also a headword 4 ['अँ', 'गोसाईँ', 'सँगिना', 'हँसी']
+
+== kp_rules_R7_R12.yaml
+corrections 32 | stated 1 | derived 31
+apply 28 | suggest 3 | context 1 | must-not-change 60 | book lexicon 0
+problems: none
+targets not dictionary headwords: ['गर्छौँ', 'पढेँ', 'भन्छौँ', 'सुन्छौँ']
+wrong forms that are headwords: ['कीरो', 'जून', 'तीतो', 'दूध', 'फूल', 'बीउ', 'मीठो', 'मीत', 'सीप', 'हंसी']
+old code, apply rows fixed: 22/28
+old code, protected words changed (joiner ignored): 1/60 [('टीका', 'टिका')]
+
+== kp_rules_R8_R11_R13.yaml
+corrections 30 | stated 1 | derived 29
+apply 27 | suggest 0 | context 3 | must-not-change 26 | book lexicon 0
+problems: none
+targets not dictionary headwords: ['उन्चालीस', 'उन्तीस', 'कालेबुङ', 'खर्साङ', 'छाङ्गू', 'छुट्ट्याएर', 'बीस']
+wrong forms that are headwords: ['तिन', 'तिस', 'बिस']
+old code, apply rows fixed: 9/27
+old code, linear-conjunct rows produced: 0/17
+old code, other apply rows fixed: 9/10
+old code, protected words changed (joiner ignored): 0/26 []
+
+== kp_rules_pages52_59.yaml
+corrections 187 | stated 5 | derived 182
+apply 145 | suggest 42 | context 0 | must-not-change 315 | book lexicon 0
+problems: none
+targets not dictionary headwords: ['आइन्', 'उर्दू', 'एनबियु', 'एबिएन', 'गइन्', 'गर्छन्', 'गर्थिन्', 'छोटु', 'जान्छन्', 'झिलिमिलि', 'डियु', 'तिमीहरू', 'निरीक्षा', 'बिडिओ', 'बिबिसी', 'भन्छन्', 'भन्थिन्', 'भाइहरू', 'भेनाजु', 'भेनाज्यू', 'रोइन्', 'साथीहरू', 'सिँडी', 'सुन्थिन्', 'हिन्दू']
+wrong forms that are headwords: ['अली', 'उर्दु', 'कुलिन', 'चोटी', 'ति', 'तिमि', 'निरस', 'निरोग', 'पती', 'पाली', 'फुपु', 'फेरी', 'बाजी', 'भरी', 'मुनी', 'यती', 'लिम्बु', 'विराट', 'साहू', 'हिन्दु']
+old code, apply rows fixed: 33/145
+old code, protected words changed (joiner ignored): 2/315 [('भुरुरू', 'भुरुरु'), ('हिब्रू', 'हिब्रु')]
+
+patterns (8) against 705 protected and target words, would change: none
+
+cross-file conflicts (protected in one file, wrong in another): none

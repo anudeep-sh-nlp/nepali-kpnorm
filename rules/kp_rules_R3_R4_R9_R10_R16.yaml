@@ -1,0 +1,431 @@
+meta:
+  batch: 4
+  resolutions:
+  - 3
+  - 4
+  - 9
+  - 10
+  - 16
+  verified_by: Claude reading of the page images, 2026-12-05; no independent human check
+rules:
+- id: KP-R03
+  title: Tatsama stem with a Nepali suffix follows Nepali spelling
+  pages:
+  - 27
+  - 35
+  - 36
+  verb_stems:
+  - wrong: स्वीकार्
+    right: स्विकार्
+    page: 35
+  - wrong: विचार्
+    right: बिचार्
+    page: 35
+  verb_endings:
+  - छ
+  - छु
+  - छन्
+  - छौँ
+  - यो
+  - े
+  - ेको
+  - ेका
+  - ेकी
+  - नुपर्छ
+  - ने
+  - दै
+  - िन्छ
+  corrections:
+  - wrong: पूर्वेली
+    right: पुर्बेली
+    evidence: derived
+    page: 35
+    action: apply
+  - wrong: वर्षेनी
+    right: बर्सेनि
+    evidence: derived
+    page: 35
+    action: apply
+  - wrong: वर्षेनि
+    right: बर्सेनि
+    evidence: derived
+    page: 35
+    action: apply
+  - wrong: दर्शाउनु
+    right: दर्साउनु
+    evidence: derived
+    page: 35
+    action: apply
+  - wrong: विचार्नु
+    right: बिचार्नु
+    evidence: derived
+    page: 35
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: स्वीकार्नु
+    right: स्विकार्नु
+    evidence: derived
+    page: 35
+    action: apply
+  - wrong: दुष्ट्याइँ
+    right: दुस्ट्याइँ
+    evidence: derived
+    page: 35
+    action: apply
+  - wrong: विदेशियो
+    right: बिदेसियो
+    evidence: derived
+    page: 35
+    action: apply
+  - wrong: विश्वासिलो
+    right: बिस्वासिलो
+    evidence: derived
+    page: 35
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: विरक्तिनु
+    right: बिरक्तिनु
+    evidence: derived
+    page: 35
+    action: apply
+  - wrong: व्यक्तिनु
+    right: ब्यक्तिनु
+    evidence: derived
+    page: 35
+    action: apply
+  - wrong: पुष्ट्याइँ
+    right: पुस्ट्याइँ
+    evidence: derived
+    page: 35
+    action: apply
+  - wrong: धूर्त्याइँ
+    right: धुर्त्याइँ
+    evidence: derived
+    page: 35
+    action: apply
+  - wrong: मूर्ख्याइँ
+    right: मुर्ख्याइँ
+    evidence: derived
+    page: 35
+    action: apply
+  must_not_change:
+  - page: 35
+    words:
+    - पुर्बेली
+    - बर्से
+    - बर्सेनि
+    - दर्साउनु
+    - बिचार्नु
+    - स्विकार्नु
+    - दुस्ट्याइँ
+    - बिदेसियो
+    - बिस्वासिलो
+  - page: 36
+    words:
+    - बिरक्तिनु
+    - ब्यक्तिनु
+    - पुस्ट्याइँ
+    - धुर्त्याइँ
+    - मुर्ख्याइँ
+  - page: 35
+    words:
+    - पूर्व
+    - वर्ष
+    - विचार
+    - स्वीकार
+    - दुष्ट
+    - विदेश
+    - विश्वास
+- id: KP-R04
+  title: Outside tatsama, ब and व follow pronunciation
+  pages:
+  - 27
+  - 36
+  never: swap ब and व by pattern; वारि and बारी are different words
+  corrections:
+  - wrong: अखवार
+    right: अखबार
+    evidence: derived
+    page: 36
+    action: apply
+  - wrong: कुबा
+    right: कुवा
+    evidence: derived
+    page: 36
+    action: apply
+  - wrong: बालुबा
+    right: बालुवा
+    evidence: derived
+    page: 36
+    action: apply
+  - wrong: पालुबा
+    right: पालुवा
+    evidence: derived
+    page: 36
+    action: apply
+  - wrong: माबली
+    right: मावली
+    evidence: derived
+    page: 36
+    action: apply
+  - wrong: खेतीबाला
+    right: खेतीवाला
+    evidence: derived
+    page: 36
+    action: apply
+  - wrong: देखाबटी
+    right: देखावटी
+    evidence: derived
+    page: 36
+    action: apply
+  - wrong: देबर
+    right: देवर
+    evidence: derived
+    page: 36
+    action: apply
+  must_not_change:
+  - page: 36
+    words:
+    - अखबार
+    - ब्याङ्क
+    - बित्तिकै
+    - बग्यो
+    - बारी
+    - बनमारा
+    - वारि
+    - कुवा
+    - खेतीवाला
+    - पावर
+    - देखावटी
+    - ग्वाम्म
+    - बालुवा
+    - पालुवा
+    - मावली
+    - देवर
+    - छेवर
+    - पावा
+    - हरुवा
+- id: KP-R09
+  title: Place names ending in इ or उ end long
+  pages:
+  - 28
+  - 46
+  corrections:
+  - wrong: मङ्पु
+    right: मङ्पू
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: जङ्गु
+    right: जङ्गू
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: रम्फु
+    right: रम्फू
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: सिप्सु
+    right: सिप्सू
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: लप्चु
+    right: लप्चू
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: लखनउ
+    right: लखनऊ
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: तमिलनाडु
+    right: तमिलनाडू
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: बम्बइ
+    right: बम्बई
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: साङ्घाइ
+    right: साङ्घाई
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: दिल्लि
+    right: दिल्ली
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: जर्मनि
+    right: जर्मनी
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: इटालि
+    right: इटाली
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: सिलगढि
+    right: सिलगढी
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: सिँहमारि
+    right: सिँहमारी
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: घैयाबारि
+    right: घैयाबारी
+    evidence: derived
+    page: 46
+    action: apply
+  must_not_change:
+  - page: 46
+    words:
+    - मङ्पू
+    - जङ्गू
+    - रम्फू
+    - सिप्सू
+    - लप्चू
+    - लखनऊ
+    - तमिलनाडू
+    - बम्बई
+    - साङ्घाई
+    - दिल्ली
+    - जर्मनी
+    - इटाली
+    - सिलगढी
+    - सिँहमारी
+    - घैयाबारी
+    - पशुपति
+  - page: 28
+    words:
+    - लिम्बू
+    - खम्बू
+    - हिन्दू
+    - हिब्रू
+- id: KP-R10
+  title: Third person wish takes short medial उ; command takes long final ऊ
+  pages:
+  - 28
+  - 46
+  command_note: जानु to जानू depends on meaning (command or infinitive); suggestion only. p.28 prints
+    खानु, p.46 prints खानू; p.46 followed.
+  corrections:
+  - wrong: जाऊन्
+    right: जाउन्
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: खाऊन्
+    right: खाउन्
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: हेरून्
+    right: हेरुन्
+    evidence: derived
+    page: 46
+    action: apply
+  - wrong: पढून्
+    right: पढुन्
+    evidence: derived
+    page: 46
+    action: apply
+  must_not_change:
+  - page: 46
+    words:
+    - जाउन्
+    - खाउन्
+    - हेरुन्
+    - पढुन्
+    - जानू
+    - खानू
+    - हेर्नू
+    - पढ्नू
+- id: KP-R16
+  title: Full reduplication apart; partial and altered reduplication joined
+  pages:
+  - 29
+  - 30
+  - 50
+  corrections:
+  - wrong: घरघर
+    right: घर घर
+    evidence: derived
+    page: 50
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: वनवन
+    right: वन वन
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: डाँडाडाँडा
+    right: डाँडा डाँडा
+    evidence: derived
+    page: 50
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: सानासाना
+    right: साना साना
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: आ आफ्नो
+    right: आआफ्नो
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: ठुल् ठुलो
+    right: ठुल्ठुलो
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: झ झल्को
+    right: झझल्को
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: ठोक ठाक
+    right: ठोकठाक
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: आलो पालो
+    right: आलोपालो
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: तात् तातो
+    right: तात्तातो
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: कुट काट
+    right: कुटकाट
+    evidence: derived
+    page: 50
+    action: suggest
+    note: कुट काट can be two commands
+  must_not_change:
+  - page: 50
+    words:
+    - आआफ्नो
+    - ठुल्ठुलो
+    - तात्तातो
+    - झझल्को
+    - कुटकाट
+    - ठोकठाक
+    - आलोपालो
+  - page: 30
+    words:
+    - तित्तितो
+    - ससाना

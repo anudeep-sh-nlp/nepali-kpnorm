@@ -1,0 +1,126 @@
+"""Engine tests. These check that the engine does what the rule files say and does no harm
+on constructed cases. They are NOT an accuracy measurement.
+usage: python3 test_engine.py [dictionary.json]"""
+import os, sys, glob, yaml
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(here, '..', 'engine'))
+from kpnorm import Rules, normalize, normalize_sentence, sentences, WORD, clean, language, nfc, strip, ZWNJ, ZWJ
+RULES = os.path.join(here, '..', 'rules')
+R = Rules(RULES, sys.argv[1] if len(sys.argv) > 1 else None)
+run = lambda s: normalize(R, s)[0]
+fails, counts = [], {}
+
+def check(group, ok, info):
+    c = counts.setdefault(group, [0, 0]); c[1] += 1; c[0] += bool(ok)
+    if not ok: fails.append((group, info))
+
+def walk(rule):
+    for p in rule.get('parts', []): yield from walk(p)
+    yield rule
+
+rules = [r for f in sorted(glob.glob(os.path.join(RULES, 'kp_rules_*.yaml'))) for top in yaml.safe_load(open(f, encoding='utf-8'))['rules'] for r in walk(top)]
+# 1. listed corrections, each inside a plain Nepali carrier sentence
+frame = lambda w: f'यो {w} हो ।'
+for r in rules:
+    for c in r.get('corrections', []):
+        if c.get('action', r.get('action')) != 'apply': continue
+        right = c['right'] if isinstance(c['right'], list) else [c['right']]
+        if len(right) > 1: continue
+        out = run(frame(nfc(c['wrong'])))
+        check('listed corrections applied', strip(out) == strip(frame(nfc(right[0]))), (r['id'], c['wrong'], right[0], out))
+        check('second run changes nothing', run(out) == out, (r['id'], out, run(out)))
+# 2. every protected word or phrase survives (joiners aside)
+for r in rules:
+    for g in r.get('must_not_change', []):
+        for w in g['words']:
+            s = frame(nfc(w))
+            if w == 'बमोजिम': s = s.replace('यो बमोजिम', 'योबमोजिम')   # R14 joins a postposition
+            out = run(frame(nfc(w)))
+            check('protected words unchanged', strip(out) == strip(s), (r['id'], w, out))
+# 3. context tests from the context file
+for t in yaml.safe_load(open(os.path.join(RULES, 'kp_context.yaml'), encoding='utf-8'))['tests']:
+    out = run(t['s']); want = t['out'].replace('तिन वटा', 'तिनवटा').replace('तिस जना', 'तिसजना')   # R14 also joins the classifier
+    check('context cases', out == want, (t['s'], want, out))
+# 4. other-language and web text must pass through
+for s in ['वह घर में नहीं है ।', 'हम आज बाजार जा रहे हैं ।', 'उन्होंने कहा कि यह अच्छा है ।', 'ती घरमा राहतात आणि ते चांगले आहे ।',
+          'This is an English sentence.', 'https://example.com/शहर?q=1', 'बी. डी. ओ. आए ।']:
+    check('left alone', run(s) == s, (s, run(s)))
+# 5. unit behaviour: (input, expected)
+cases = [
+  # from the independent review
+  ('तिन दिनहरूमा बिजुली थिएन ।', 'तिन दिनहरूमा बिजुली थिएन ।'),
+  ('उसले बिस दिन थाल्यो ।', 'उसले बिस दिन थाल्यो ।'),
+  ('हंसी उठेर उडी ।', 'हंसी उठेर उडी ।'),
+  ('जून पाँचमा वर्षा भयो ।', 'जून पाँचमा वर्षा भयो ।'),
+  ('ऊनासी रुपियाँ भयो ।', 'उनासी रुपियाँ भयो ।'),
+  # found on real sentences, 5 Dec
+  ('उसको समर्थन गर है ।', 'उसको समर्थन गर है ।'),
+  ('अाजभोलि पानी पर्छ है ।', 'आजभोलि पानी पर्छ है ।'),
+  ('त्यो बैंक हो ।', 'त्यो बैंक हो ।'),
+  ('यहाँ लाञ्छन लाग्यो ।', 'यहाँ लाञ्छन लाग्यो ।'),
+  ('उसले काम गर्नुपर्छ ।', 'उसले काम गर्नु पर्छ ।'),
+  ('ऊ भोली आउनेछ ।', 'ऊ भोलि आउने छ ।'),
+  ('म घर जानसक्छु ।', 'म घर जान सक्छु ।'),
+  ('उनीहरु बजार बाट आए ।', 'उनीहरू बजारबाट आए ।'),
+  ('साथी लाई भन ।', 'साथीलाई भन ।'),
+  ('चार वटा आलू ल्याऊ ।', 'चारवटा आलु ल्याऊ ।'),
+  ('उसले भनेकोछ ।', 'उसले भनेको छ ।'),
+  ('त्यो पढ्दैथियो ।', 'त्यो पढ्दै थियो ।'),
+  ('रामले भनेछ ।', 'रामले भनेछ ।'),
+  ('उसले मानेछ ।', 'उसले मानेछ ।'),
+  ('उसले सुनेछ ।', 'उसले सुनेछ ।'),
+  ('त्यो गर्‍यो भने हुन्छ ।', 'त्यो गर्‍यो भने हुन्छ ।'),
+  ('यो शङ्का हो ।', 'यो शङ्‌का हो ।'),
+  ('दिल्लिमा पानी पर्‍यो ।', 'दिल्लीमा पानी पर्‍यो ।'),
+  ('हामि स्कुल जान्छौं ।', 'हामी स्कुल जान्छौँ ।'),
+  ('घर को ढोका खुला छ ।', 'घर को ढोका खुला छ ।'),
+]
+for s, want in cases:
+    out = run(s)
+    check('sentence cases', out == nfc(want), (s, want, out))
+    check('second run changes nothing', run(out) == out, (s, out, run(out)))
+# 6. web clean-up
+check('web clean-up', clean('न​ेपाल﻿') == 'नेपाल', clean('न​ेपाल﻿'))
+check('web clean-up', clean('<p>घर&nbsp;मा</p>', True).strip() == 'घर मा', clean('<p>घर&nbsp;मा</p>', True))
+check('web clean-up', clean('गर्‍यो') == 'गर्‍यो', 'ZWJ kept')
+check('web clean-up', clean('शङ्‌का') == 'शङ्‌का', 'linear ZWNJ kept')
+
+# 7. verb splitting with vowel-final stems (p.52)
+for s, want in [('उसले घर बनाउनुपर्छ ।', 'उसले घर बनाउनु पर्छ ।'),
+                ('उसले घर बनाउनुपर्नेछ ।', 'उसले घर बनाउनु पर्ने छ ।'),
+                ('पत्र पठाउनुपर्‍यो ।', 'पत्र पठाउनु पर्‍यो ।'),
+                ('गीत गाउनेछ ।', 'गीत गाउने छ ।'),
+                ('म यहाँ आउनसक्छु ।', 'म यहाँ आउन सक्छु ।'),
+                ('उनीहरुले काम गर्नुपर्नेछ ।', 'उनीहरूले काम गर्नु पर्ने छ ।'),
+                ('त्यो गाउँको बाटो हो ।', 'त्यो गाउँको बाटो हो ।')]:
+    out = run(s)
+    check('verb splitting', strip(out).replace(ZWJ, '') == nfc(want).replace(ZWJ, ''), (s, want, out))
+# 8. one round is already stable, on rule words, protected words and real sentences
+inputs = [frame(nfc(c['wrong'])) for r in rules for c in r.get('corrections', [])]
+inputs += [frame(nfc(w)) for r in rules for g in r.get('must_not_change', []) for w in g['words']]
+inputs += [s for s, _ in cases] + ['तपाईंहरुलाई कस्तो छ ?', 'शुभ प्रभात दाजु दिदिहरु']
+inputs += open(os.path.join(here, 'cv_ne.txt'), encoding='utf-8').read().splitlines()
+for s in inputs:
+    s = clean(s)
+    once = normalize_sentence(R, s, rounds=1)[0]
+    check('one round is stable', normalize_sentence(R, once, rounds=1)[0] == once, (s, once, normalize_sentence(R, once, rounds=1)[0]))
+    full = run(s)
+    check('full repeat run changes nothing', run(full) == full, (s, full, run(full)))
+    # 9. positions: every event points at whole words of the input
+    for rec in normalize(R, s)[1]:
+        text = rec['input']
+        starts = {m.start() for m in WORD.finditer(text)}; ends = {m.end() for m in WORD.finditer(text)}
+        for e in rec['events']:
+            ok = e['start'] in starts and e['end'] in ends and text[e['start']:e['end']] == e['original']
+            ok = ok and e['word'] == [m.start() for m in WORD.finditer(text)].index(e['start'])
+            check('event positions', ok, (text, e))
+rec = normalize(R, 'यो घर बाट चार वटा तिन किताब आयो ।')[1][0]
+got = sorted((e['word'], e['original']) for e in rec['events'])
+check('positions after joins', got == [(1, 'घर बाट'), (3, 'चार वटा'), (5, 'तिन')], got)
+N = Rules(RULES, use_linear=False)
+check('linear off', normalize(N, 'यो शङ्का हो ।')[0] == 'यो शङ्का हो ।', 'no-linear')
+for g, (ok, n) in counts.items(): print(f'{g}: {ok}/{n}')
+print('rule conflicts:', R.conflicts or 'none', '| dictionary:', 'loaded' if R.heads else 'not loaded')
+for f in fails[:80]: print(' FAIL', f)
+print(len(fails), 'failures')
+sys.exit(1 if fails else 0)

@@ -1,0 +1,21 @@
+# Change log
+
+## 0.2, 5 December 2026
+Prompted by checking suggestions from Gemini that Anudip passed on.
+- Trace: word numbers stay correct through joins and splits; each event now has character positions and the original text.
+- Verb splitting: stems ending in -ाउ (बनाउ, पठाउ, पुर्‍याउ), पि and पिउ are handled; a split-off part that is itself solid is split too (बनाउनुपर्नेछ gives बनाउनु पर्ने छ).
+- Word rules run until the word stops changing, so one round is stable (it was not for तपाईंहरुलाई and दिदिहरु).
+- Tests added: verb splitting, one-round stability and event positions, on 2,287 inputs.
+- research/: Sanskrit headword test and candidate-list builder.
+
+## 0.1, 5 December 2026
+- Rules added: resolutions 3, 4, 9, 10, 14, 15, 16, 17 and the rules of pp.52-59. All 17 resolutions now have a rule file entry.
+- Engine, tests, reader sheet, scorer and local demo added.
+- Independent review of resolutions 1, 2, 5-8, 11-13 by a second Claude model (docs/REVIEW_1.md, 27 findings). Same model family, so it can share my mistakes.
+  - Accepted: numerals (1), context cues (6-8), evidence labels (3, 9, 11, 25), R13 definition (4), notes (10, 12, 14, 17, 26), added words (13, 15, 27), जून (16).
+  - Already covered when the report arrived: resolutions 3, 4, 9, 10 (20-22, 24), joiner-blind protection (5), final-dot limit on the dictionary check (18, partly: no origin check yet).
+  - Not changed: automatic linear conjuncts (2), pending Anudip, because it is his decision D3.
+- Fixes from real sentences: Nepali है, समर्थन, बैंक.
+
+## Before 0.1
+- 1-3 December: audit of the old code, charter, first rule batches, context rules.

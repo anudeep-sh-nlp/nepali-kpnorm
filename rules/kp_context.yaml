@@ -1,0 +1,55 @@
+# Context rules for ambiguous words (decision by Anudip, 2026-12-03).
+# The spelling change comes from the Prastavana; the cues below are project engineering,
+# not the book's, and need checking. When cues do not decide, the word is left as written
+# and reported (suggest). A cue never crosses punctuation.
+
+endings: [मा, को, का, की, ले, लाई, बाट, देखि, सम्म, पछि, अघि, भित्र, हरू, मै, सित, सँग]
+
+cue_sets:
+  counted: [वटा, वटै, जना, जनै, वर्ष, महिना, दिन, घण्टा, पटक, सय, हजार, लाख, करोड, रुपियाँ, मिनट, किलो]
+
+words:
+- word: तिन
+  max_action: suggest     # review 5 Dec: the book does not reject the short numeral (p.45)
+  target: तीन
+  rule: KP-R08
+  keep_if_next: [को, का, की, ले, लाई, मा, बाट, सँग, सित]     # pronoun written apart from its marker
+  change_if_next: counted
+  change_if_joined: [वटा, वटै, जना, जनै]
+- word: बिस
+  max_action: suggest     # review 5 Dec: the book does not reject the short numeral (p.45)
+  target: बीस
+  rule: KP-R08
+  keep_if_next_prefix: [खा, खुवा, पिय, पिउ, लाग]               # poison
+  unsure_if: {next: दिन, after_prefix: [खोज, सक, पर्, हुँदैन, मिल, चाह]}   # दिन may be "to give"
+  change_if_next: counted
+  change_if_joined: [वटा, वटै, जना, जनै]
+- word: तिस
+  max_action: suggest     # review 5 Dec: the book does not reject the short numeral (p.45)
+  target: तीस
+  rule: KP-R08
+  change_if_next: counted
+  change_if_joined: [वटा, वटै, जना, जनै]
+- word: हंसी
+  max_action: suggest     # review 5 Dec: also the female swan
+  target: हँसी
+  rule: KP-R12
+  change_if_next_prefix: [उठ, लाग, मजाक, खुसी]
+
+tests:     # constructed by me to exercise the logic; they are not evaluation data
+  - {s: "तिन दिन भयो ।", out: "तिन दिन भयो ।", status: suggest}
+  - {s: "तिन वटा किताब ल्याऊ", out: "तिन वटा किताब ल्याऊ", status: suggest}
+  - {s: "तिनवटा घर", out: "तिनवटा घर", status: suggest}
+  - {s: "तिनजनाले भने", out: "तिनजनाले भने", status: suggest}
+  - {s: "तिन को घर",                  out: "तिन को घर", status: keep}
+  - {s: "तिनको घर",                   out: "तिनको घर"}
+  - {s: "तिन मान्छे आए",              out: "तिन मान्छे आए", status: suggest}
+  - {s: "उसले बिस खायो",             out: "उसले बिस खायो", status: keep}
+  - {s: "बिस वर्षपछि फर्कियो", out: "बिस वर्षपछि फर्कियो", status: suggest}
+  - {s: "बिस हजार रुपियाँ", out: "बिस हजार रुपियाँ", status: suggest}
+  - {s: "बिस दिन खोज्यो",              out: "बिस दिन खोज्यो", status: suggest}
+  - {s: "बिस दिनमा आयो", out: "बिस दिनमा आयो", status: suggest}
+  - {s: "त्यो बिस, दिन ढल्यो",           out: "त्यो बिस, दिन ढल्यो", status: suggest}
+  - {s: "तिस जना विद्यार्थी", out: "तिस जना विद्यार्थी", status: suggest}
+  - {s: "हंसी उठ्यो", out: "हंसी उठ्यो", status: suggest}
+  - {s: "पोखरीमा हंसी बसेकी छे",          out: "पोखरीमा हंसी बसेकी छे", status: suggest}

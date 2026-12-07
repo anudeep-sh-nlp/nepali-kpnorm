@@ -1,0 +1,1500 @@
+meta:
+  batch: 6
+  pages: 52-59
+  verified_by: Claude reading of the page images, 2026-12-05; no independent human check
+rules:
+- id: KP-G01
+  title: 'Onomatopoeic words: short इ and उ at the start and middle'
+  pages:
+  - 52
+  - 53
+  corrections:
+  - wrong: सूटुक्क
+    right: सुटुक्क
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: मूसुक्क
+    right: मुसुक्क
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: पूलुक्क
+    right: पुलुक्क
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: खूरुखुरु
+    right: खुरुखुरु
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: झीलिमिलि
+    right: झिलिमिलि
+    evidence: derived
+    page: 52
+    action: apply
+  must_not_change:
+  - page: 52
+    words:
+    - सुटुक्क
+    - मुसुक्क
+    - पुलुक्क
+    - सुरुसुरु
+    - खुरुखुरु
+    - टुप्लुक्क
+    - फुत्रुक्क
+  - page: 53
+    words:
+    - झिलिमिलि
+    - टुलुटुलु
+    - सिरिरी
+    - भुरुरू
+- id: KP-G02
+  title: Masculine words end in short इ or उ
+  pages:
+  - 53
+  corrections:
+  - wrong: गुरू
+    right: गुरु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: बाबू
+    right: बाबु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: दाजू
+    right: दाजु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: भाई
+    right: भाइ
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: ज्वाईँ
+    right: ज्वाइँ
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: नाती
+    right: नाति
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: पनाती
+    right: पनाति
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: पती
+    right: पति
+    evidence: derived
+    page: 53
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: जेठाजू
+    right: जेठाजु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: फुपाजू
+    right: फुपाजु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: भेनाजू
+    right: भेनाजु
+    evidence: derived
+    page: 53
+    action: apply
+  must_not_change:
+  - page: 53
+    words:
+    - गुरु
+    - बाबु
+    - दाजु
+    - भाइ
+    - ज्वाइँ
+    - पति
+    - नाति
+    - पनाति
+    - जेठाजु
+    - फुपाजु
+    - भेनाजु
+    - खसी
+    - स्वामी
+    - सम्धी
+    - जोगी
+- id: KP-G03
+  title: Words of quantity end in short इ
+  pages:
+  - 53
+  corrections:
+  - wrong: कती
+    right: कति
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: त्यती
+    right: त्यति
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: अलिकती
+    right: अलिकति
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: जती
+    right: जति
+    evidence: derived
+    page: 53
+    action: suggest
+    note: also a noun or name
+  - wrong: यती
+    right: यति
+    evidence: derived
+    page: 53
+    action: suggest
+    note: also a noun or name
+  - wrong: उती
+    right: उति
+    evidence: derived
+    page: 53
+    action: suggest
+    note: also a noun or name
+  - wrong: अली
+    right: अलि
+    evidence: derived
+    page: 53
+    action: suggest
+    note: also a noun or name
+  must_not_change:
+  - page: 53
+    words:
+    - कति
+    - यति
+    - उति
+    - जति
+    - त्यति
+    - अलि
+    - अलिकति
+- id: KP-G04
+  title: Diminutive final उ is short
+  pages:
+  - 53
+  corrections:
+  - wrong: कालू
+    right: कालु
+    evidence: derived
+    page: 53
+    action: suggest
+    note: often a personal name
+  - wrong: रामू
+    right: रामु
+    evidence: derived
+    page: 53
+    action: suggest
+    note: often a personal name
+  - wrong: बच्चू
+    right: बच्चु
+    evidence: derived
+    page: 53
+    action: suggest
+    note: often a personal name
+  - wrong: सानू
+    right: सानु
+    evidence: derived
+    page: 53
+    action: suggest
+    note: often a personal name
+  - wrong: नानू
+    right: नानु
+    evidence: derived
+    page: 53
+    action: suggest
+    note: often a personal name
+  - wrong: छोटू
+    right: छोटु
+    evidence: derived
+    page: 53
+    action: suggest
+    note: often a personal name
+  must_not_change:
+  - page: 53
+    words:
+    - कालु
+    - रामु
+    - बाबु
+    - बच्चु
+    - सानु
+    - नानु
+    - छोटु
+- id: KP-G05
+  title: उ-final nouns, adjectives and indeclinables take short उ
+  pages:
+  - 53
+  corrections:
+  - wrong: घिऊ
+    right: घिउ
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: आलू
+    right: आलु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: भालू
+    right: भालु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: केराऊ
+    right: केराउ
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: हिऊँ
+    right: हिउँ
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: चालू
+    right: चालु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: उल्लू
+    right: उल्लु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: लागू
+    right: लागु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: सिकारू
+    right: सिकारु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: दुधालू
+    right: दुधालु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: ठालू
+    right: ठालु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: लडाकू
+    right: लडाकु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: बिकाऊ
+    right: बिकाउ
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: सामू
+    right: सामु
+    evidence: derived
+    page: 53
+    action: apply
+  - wrong: साहू
+    right: साहु
+    evidence: derived
+    page: 53
+    action: suggest
+    note: name or verb form possible
+  - wrong: भाऊ
+    right: भाउ
+    evidence: derived
+    page: 53
+    action: suggest
+    note: name or verb form possible
+  - wrong: दाऊ
+    right: दाउ
+    evidence: derived
+    page: 53
+    action: suggest
+    note: name or verb form possible
+  - wrong: जिऊ
+    right: जिउ
+    evidence: derived
+    page: 53
+    action: suggest
+    note: name or verb form possible
+  must_not_change:
+  - page: 53
+    words:
+    - भाउ
+    - दाउ
+    - घिउ
+    - जिउ
+    - आलु
+    - केराउ
+    - बिउ
+    - सिरु
+    - हिउँ
+    - उनिउँ
+    - पनिउँ
+    - साहु
+    - भालु
+    - चालु
+    - उल्लु
+    - छट्टु
+    - लद्दु
+    - पत्रु
+    - दुधालु
+    - सिकारु
+    - बिकाउ
+    - लागु
+    - ठालु
+    - लडाकु
+    - सामु
+    - आच्छु
+    - आत्थु
+    - उहु
+- id: KP-G06
+  title: Indeclinables take short इ and उ everywhere
+  pages:
+  - 53
+  - 54
+  corrections:
+  - wrong: भोली
+    right: भोलि
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: पर्सी
+    right: पर्सि
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: अघी
+    right: अघि
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: पछी
+    right: पछि
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: माथी
+    right: माथि
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: अस्ती
+    right: अस्ति
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: तथापी
+    right: तथापि
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: तापनी
+    right: तापनि
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: नजीक
+    right: नजिक
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: बाहीर
+    right: बाहिर
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: हीजो
+    right: हिजो
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: फेरी
+    right: फेरि
+    evidence: derived
+    page: 54
+    action: suggest
+    note: long form is another word
+  - wrong: चोटी
+    right: चोटि
+    evidence: derived
+    page: 54
+    action: suggest
+    note: long form is another word
+  - wrong: पाली
+    right: पालि
+    evidence: derived
+    page: 54
+    action: suggest
+    note: long form is another word
+  - wrong: भरी
+    right: भरि
+    evidence: derived
+    page: 54
+    action: suggest
+    note: long form is another word
+  - wrong: बाजी
+    right: बाजि
+    evidence: derived
+    page: 54
+    action: suggest
+    note: long form is another word
+  - wrong: मुनी
+    right: मुनि
+    evidence: derived
+    page: 54
+    action: suggest
+    note: long form is another word
+  must_not_change:
+  - page: 53
+    words:
+    - हिजो
+    - भित्र
+    - मुनि
+    - तिर
+    - सुटुक्क
+    - भुतुक्क
+    - नजिक
+    - अलिक
+    - बाहिर
+    - झिलिक्क
+    - मिलिक्क
+    - अनुसार
+  - page: 54
+    words:
+    - बमोजिम
+    - अघिल्तिर
+    - पछिल्तिर
+    - तथापि
+    - तापनि
+    - भोलि
+    - पर्सि
+    - अघि
+    - पछि
+    - भरि
+    - बाजि
+    - चोटि
+    - माथि
+    - पालि
+    - फेरि
+    - अस्ति
+    - बर्सेनि
+- id: KP-G07
+  title: Some indeclinables end in long ई
+  pages:
+  - 54
+  corrections:
+  - wrong: यसरि
+    right: यसरी
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: उसरि
+    right: उसरी
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: जसरि
+    right: जसरी
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: कसरि
+    right: कसरी
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: यस्तरि
+    right: यस्तरी
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: राम्ररि
+    right: राम्ररी
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: बराबरि
+    right: बराबरी
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: फनफन्ति
+    right: फनफन्ती
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: त्यसरि
+    right: त्यसरी
+    evidence: derived
+    page: 54
+    action: apply
+  must_not_change:
+  - page: 54
+    words:
+    - यसरी
+    - उसरी
+    - जसरी
+    - कसरी
+    - यस्तरी
+    - राम्ररी
+    - बराबरी
+    - फनफन्ती
+    - सिरिरी
+    - फिरिरी
+- id: KP-G08
+  title: Acronyms written as one word shorten start and middle vowels; dotted forms are kept
+  pages:
+  - 54
+  corrections:
+  - wrong: बीबीसी
+    right: बिबिसी
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: बीडीओ
+    right: बिडिओ
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: एनबीयु
+    right: एनबियु
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: एबीएन
+    right: एबिएन
+    evidence: derived
+    page: 54
+    action: apply
+  - wrong: डीयु
+    right: डियु
+    evidence: derived
+    page: 54
+    action: apply
+  must_not_change:
+  - page: 54
+    words:
+    - सुधपा
+    - बिडिओ
+    - एनबियु
+    - बिबिसी
+    - एबिएन
+    - बिसिकेबी
+    - डियु
+    - बिसिसिआई
+    - आइबिएन
+    - एनडिटिभी
+- id: KP-G09
+  title: Feminine words end in long ई or ऊ
+  pages:
+  - 55
+  corrections:
+  - wrong: काकि
+    right: काकी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: केटि
+    right: केटी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: सासु
+    right: सासू
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: फुपु
+    right: फुपू
+    evidence: derived
+    page: 55
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: स्वास्नि
+    right: स्वास्नी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: दिदि
+    right: दिदी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: बहिनि
+    right: बहिनी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: माइजु
+    right: माइजू
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: भाउजु
+    right: भाउजू
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: भैँसि
+    right: भैँसी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: गाइ
+    right: गाई
+    evidence: derived
+    page: 55
+    action: suggest
+    note: verb form possible
+  - wrong: रानि
+    right: रानी
+    evidence: derived
+    page: 55
+    action: suggest
+    note: verb form possible
+  must_not_change:
+  - page: 55
+    words:
+    - काकी
+    - केटी
+    - सासू
+    - फुपू
+    - स्वास्नी
+    - बुढी
+    - दिदी
+    - बहिनी
+    - माइजू
+    - भाउजू
+    - गाई
+    - भैँसी
+    - रानी
+    - कुमारी
+    - सम्धिनी
+- id: KP-G10
+  title: Honorific ज्यू ends long
+  pages:
+  - 55
+  patterns:
+  - id: G10.a
+    regex: ज्यु$
+    replace: ज्यू
+    action: apply
+    page: 55
+  corrections:
+  - wrong: गुरुज्यु
+    right: गुरुज्यू
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: जेठाज्यु
+    right: जेठाज्यू
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: भेनाज्यु
+    right: भेनाज्यू
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: माइज्यु
+    right: माइज्यू
+    evidence: derived
+    page: 55
+    action: apply
+  must_not_change:
+  - page: 55
+    words:
+    - गुरुज्यू
+    - जेठाज्यू
+    - भेनाज्यू
+    - माइज्यू
+- id: KP-G11
+  title: Feminine verbs end long; middle honorific shortens the vowel
+  pages:
+  - 55
+  patterns:
+  - id: G11.a
+    regex: थीन्$
+    replace: थिन्
+    action: apply
+    page: 55
+  corrections:
+  - wrong: सुन्थीन्
+    right: सुन्थिन्
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: गर्थीन्
+    right: गर्थिन्
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: भन्थीन्
+    right: भन्थिन्
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: रोईन्
+    right: रोइन्
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: आईन्
+    right: आइन्
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: गईन्
+    right: गइन्
+    evidence: derived
+    page: 55
+    action: apply
+  must_not_change:
+  - page: 55
+    words:
+    - सुन्थी
+    - गर्थी
+    - भन्थी
+    - रुन्थी
+    - हाँसी
+    - रोई
+    - आई
+    - गई
+    - सुन्थिन्
+    - गर्थिन्
+    - भन्थिन्
+    - रुन्थिन्
+    - हाँस्थिन्
+    - रोइन्
+    - आइन्
+    - गइन्
+- id: KP-G12
+  title: Names of inanimate things end in long ई
+  pages:
+  - 55
+  corrections:
+  - wrong: थैलि
+    right: थैली
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: ठेकि
+    right: ठेकी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: हाँडि
+    right: हाँडी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: दहि
+    right: दही
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: कोदालि
+    right: कोदाली
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: टोपि
+    right: टोपी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: गाडि
+    right: गाडी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: सिँडि
+    right: सिँडी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: घडि
+    right: घडी
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: कागति
+    right: कागती
+    evidence: derived
+    page: 55
+    action: apply
+  - wrong: नासपाति
+    right: नासपाती
+    evidence: derived
+    page: 55
+    action: apply
+  must_not_change:
+  - page: 55
+    words:
+    - पेटी
+    - थैली
+    - ठेकी
+    - हाँडी
+    - दही
+    - मही
+    - कोदाली
+    - टोपी
+    - टुकी
+    - धिब्री
+    - गाडी
+    - सिँडी
+    - घडी
+    - मसी
+    - बारी
+    - बाली
+    - कागती
+    - नासपाती
+- id: KP-G13
+  title: Listed suffixes give final long ई
+  pages:
+  - 55
+  - 56
+  corrections:
+  - wrong: खेलाडि
+    right: खेलाडी
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: गोर्खालि
+    right: गोर्खाली
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: हरियालि
+    right: हरियाली
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: एसियालि
+    right: एसियाली
+    evidence: derived
+    page: 56
+    action: apply
+  must_not_change:
+  - page: 55
+    words:
+    - चालनी
+    - सोधनी
+  - page: 56
+    words:
+    - खेलाडी
+    - गफाडी
+    - शास्त्री
+    - शिल्पी
+    - मितेरी
+    - जुनेली
+    - पुर्बेली
+    - गोर्खाली
+    - एसियाली
+    - हरियाली
+    - लेकाली
+    - राम्ररी
+    - त्यसरी
+- id: KP-G14
+  title: Words for communities, surnames, work, rivers, places, languages and religions end long
+  pages:
+  - 56
+  corrections:
+  - wrong: नेपालि
+    right: नेपाली
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: हिन्दि
+    right: हिन्दी
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: अङ्ग्रेजि
+    right: अङ्ग्रेजी
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: हिन्दु
+    right: हिन्दू
+    evidence: derived
+    page: 56
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: उर्दु
+    right: उर्दू
+    evidence: derived
+    page: 56
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: लिम्बु
+    right: लिम्बू
+    evidence: derived
+    page: 56
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: दर्जि
+    right: दर्जी
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: धोबि
+    right: धोबी
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: व्यापारि
+    right: व्यापारी
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: अधिकारि
+    right: अधिकारी
+    evidence: derived
+    page: 56
+    action: apply
+  must_not_change:
+  - page: 56
+    words:
+    - नेपाली
+    - मद्रासी
+    - राजवंशी
+    - सन्थाली
+    - राई
+    - छेत्री
+    - लिम्बू
+    - चक्रवर्ती
+    - गोस्वामी
+    - अधिकारी
+    - कुमाई
+    - रसाइली
+    - बराइली
+    - भट्टराई
+    - धोबी
+    - दर्जी
+    - व्यापारी
+    - मोची
+    - फौजी
+    - सिकर्मी
+    - तेली
+    - कावेरी
+    - गोदावरी
+    - महाकाली
+    - मेची
+    - महानदी
+    - हिब्रू
+    - अङ्ग्रेजी
+    - हिन्दी
+    - उर्दू
+    - इसाई
+    - हिन्दू
+    - जोसमनी
+- id: KP-G15
+  title: Plural हरू takes long ऊ
+  pages:
+  - 56
+  patterns:
+  - id: G15.a
+    regex: (?<=..)हरु(?=$|को$|का$|की$|ले$|लाई$|मा$|बाट$|सँग$|देखि$|मध्ये$|लाईनै$|कै$)
+    replace: हरू
+    action: apply
+    page: 56
+  corrections:
+  - wrong: भाइहरु
+    right: भाइहरू
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: साथीहरु
+    right: साथीहरू
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: तिमीहरु
+    right: तिमीहरू
+    evidence: derived
+    page: 56
+    action: apply
+  must_not_change:
+  - page: 56
+    words:
+    - भाइहरू
+    - साथीहरू
+    - तिमीहरू
+  - page: 36
+    words:
+    - हरुवा
+- id: KP-G16
+  title: Pronouns end in long ई or ऊ
+  pages:
+  - 56
+  corrections:
+  - wrong: तिमि
+    right: तिमी
+    evidence: derived
+    page: 56
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: हामि
+    right: हामी
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: तिनि
+    right: तिनी
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: आफु
+    right: आफू
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: अरु
+    right: अरू
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: तपाइँ
+    right: तपाईँ
+    evidence: derived
+    page: 56
+    action: apply
+  - wrong: यि
+    right: यी
+    evidence: derived
+    page: 56
+    action: suggest
+  - wrong: ति
+    right: ती
+    evidence: derived
+    page: 56
+    action: suggest
+  - wrong: उनि
+    right: उनी
+    evidence: derived
+    page: 56
+    action: suggest
+  must_not_change:
+  - page: 56
+    words:
+    - तिमी
+    - हामी
+    - तिनी
+    - उनी
+    - यी
+    - ती
+    - तपाईँ
+    - आफू
+    - ऊ
+    - अरू
+- id: KP-G18
+  title: Long vowels kept in tatsama words of stated shapes
+  pages:
+  - 57
+  - 58
+  note: 'p.57 prints निहीत; not used, as it looks like a misprint. p.58 heading says long इ before इक
+    इत इका but every example is short (D4: examples followed).'
+  corrections:
+  - wrong: तिर्थ
+    right: तीर्थ
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: जिर्ण
+    right: जीर्ण
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: दिर्घ
+    right: दीर्घ
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: शिर्ष
+    right: शीर्ष
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: किर्तन
+    right: कीर्तन
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: पुर्व
+    right: पूर्व
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: मुर्ख
+    right: मूर्ख
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: शिर्षक
+    right: शीर्षक
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: मुर्ति
+    right: मूर्ति
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: किर्ति
+    right: कीर्ति
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: पुर्ति
+    right: पूर्ति
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: निरस
+    right: नीरस
+    evidence: derived
+    page: 57
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: निरोग
+    right: नीरोग
+    evidence: derived
+    page: 57
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: परिक्षा
+    right: परीक्षा
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: प्रतिक्षा
+    right: प्रतीक्षा
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: समिक्षा
+    right: समीक्षा
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: निरिक्षा
+    right: निरीक्षा
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: मानविय
+    right: मानवीय
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: आत्मिय
+    right: आत्मीय
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: सम्पादकिय
+    right: सम्पादकीय
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: कुलिन
+    right: कुलीन
+    evidence: derived
+    page: 57
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: अतित
+    right: अतीत
+    evidence: derived
+    page: 57
+    action: apply
+  - wrong: राष्ट्रीय
+    right: राष्ट्रिय
+    evidence: derived
+    page: 57
+    action: apply
+  must_not_change:
+  - page: 57
+    words:
+    - तीर्थ
+    - जीर्ण
+    - दीर्घ
+    - शीर्ष
+    - कीर्तन
+    - पूर्व
+    - मूर्ख
+    - शीर्षक
+    - मूर्ति
+    - कीर्ति
+    - पूर्ति
+    - नीरस
+    - नीरव
+    - नीरोग
+    - नीरज
+    - मानवीय
+    - आत्मीय
+    - सम्पादकीय
+    - युगीन
+    - कुलीन
+    - अतीत
+    - प्रतीत
+    - गृहीत
+    - मनोनीत
+    - पुनीत
+  - page: 58
+    words:
+    - राष्ट्रिय
+    - कवीन्द्र
+    - गिरीश
+    - महीन्द्र
+    - पृथ्वीश्वर
+    - परीक्षा
+    - प्रतीक्षा
+    - निरीक्षा
+    - समीक्षा
+    - भौगोलिक
+    - दैनिक
+    - नागरिक
+    - हर्षित
+    - मूर्छित
+    - दुखित
+    - पुस्तिका
+    - पत्रिका
+    - सम्पादिका
+- id: KP-G19
+  title: Reph is written over the following letter
+  pages:
+  - 58
+  - 59
+  patterns:
+  - id: G19.a
+    regex: (?<=र्)‌(?=[क-ह])
+    replace: ''
+    action: apply
+    page: 58
+    on_raw: true
+  corrections:
+  - wrong: कर्‌म
+    right: कर्म
+    evidence: stated
+    page: 58
+    action: apply
+  - wrong: धर्‌म
+    right: धर्म
+    evidence: stated
+    page: 58
+    action: apply
+  - wrong: गर्‌मी
+    right: गर्मी
+    evidence: stated
+    page: 58
+    action: apply
+  - wrong: तर्‌क
+    right: तर्क
+    evidence: stated
+    page: 58
+    action: apply
+  - wrong: सर्‌प
+    right: सर्प
+    evidence: stated
+    page: 58
+    action: apply
+  must_not_change:
+  - page: 58
+    words:
+    - कर्म
+    - धर्म
+    - धर्ती
+    - गर्धन
+    - गर्भ
+  - page: 59
+    words:
+    - गर्मी
+    - जर्जर
+    - जर्नेल
+    - कर्नेल
+    - तर्क
+    - पर्चा
+    - पर्दा
+    - सर्प
+- id: KP-G20
+  title: Halant on listed verb forms and tatsama words
+  pages:
+  - 59
+  patterns:
+  - id: G20.a
+    regex: (?<=..)(?<!ञ)(्छ)न$
+    replace: \1न्
+    action: apply
+    page: 59
+  corrections:
+  - wrong: जान्छन
+    right: जान्छन्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: गर्छन
+    right: गर्छन्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: भन्छन
+    right: भन्छन्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: भाग्यवान
+    right: भाग्यवान्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: बलवान
+    right: बलवान्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: गुणवान
+    right: गुणवान्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: अर्थात
+    right: अर्थात्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: यथावत
+    right: यथावत्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: संसद
+    right: संसद्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: परिषद
+    right: परिषद्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: महान
+    right: महान्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: पश्चात
+    right: पश्चात्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: विद्वान
+    right: विद्वान्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: बृहत
+    right: बृहत्
+    evidence: derived
+    page: 59
+    action: apply
+  - wrong: बुद्धिमान
+    right: बुद्धिमान्
+    evidence: derived
+    page: 59
+    action: suggest
+    note: no halant when used as a personal name
+  - wrong: जगत
+    right: जगत्
+    evidence: derived
+    page: 59
+    action: suggest
+    note: no halant when used as a personal name
+  - wrong: शरद
+    right: शरद्
+    evidence: derived
+    page: 59
+    action: suggest
+    note: no halant when used as a personal name
+  - wrong: विराट
+    right: विराट्
+    evidence: derived
+    page: 59
+    action: suggest
+    note: no halant when used as a personal name
+  - wrong: भगवान
+    right: भगवान्
+    evidence: derived
+    page: 59
+    action: suggest
+    note: no halant when used as a personal name
+  - wrong: श्रीमान
+    right: श्रीमान्
+    evidence: derived
+    page: 59
+    action: suggest
+    note: no halant when used as a personal name
+  - wrong: धनवान
+    right: धनवान्
+    evidence: derived
+    page: 59
+    action: suggest
+    note: no halant when used as a personal name
+  - wrong: सम्राट
+    right: सम्राट्
+    evidence: derived
+    page: 59
+    action: suggest
+    note: no halant when used as a personal name
+  must_not_change:
+  - page: 59
+    words:
+    - लाञ्छन
+    - समर्थन
+    - जान्छन्
+    - गर्छन्
+    - भन्छन्
+    - भाग्यवान्
+    - बलवान्
+    - आशावान्
+    - आस्थावान्
+    - गुणवान्
+    - धनवान्
+    - बुद्धिमान्
+    - आयुष्मान्
+    - श्रीमान्
+    - अर्थात्
+    - यथावत्
+    - शरद्
+    - परिषद्
+    - पार्षद्
+    - संसद्
+    - उपनिषद्
+    - जगत्
+    - भगवत्
+    - महान्
+    - सम्राट्
+    - विराट्
+    - भगवान्
+    - विद्वान्
+    - बृहत्
+    - पश्चात्
+    - संवत्

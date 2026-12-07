@@ -1,0 +1,366 @@
+meta:
+  batch: 5
+  resolutions:
+  - 14
+  - 15
+  - 17
+  verified_by: Claude reading of the page images, 2026-12-05; no independent human check
+rules:
+- id: KP-R14
+  title: Join postpositions, case markers, वटा, जना and second names
+  pages:
+  - 29
+  - 49
+  - 50
+  join_always:
+  - लाई
+  - बाट
+  - देखि
+  - हरू
+  - हरु
+  - बमोजिम
+  - पर्तिर
+  join_suggest:
+  - को
+  - का
+  - की
+  - ले
+  - मा
+  - अनुसार
+  - सँग
+  - सित
+  - सम्म
+  classifiers:
+  - वटा
+  - वटै
+  - जना
+  - जनै
+  number_words:
+  - एक
+  - दुई
+  - तीन
+  - तिन
+  - बिस
+  - तिस
+  - चार
+  - पाँच
+  - छ
+  - सात
+  - आठ
+  - नौ
+  - दस
+  - बीस
+  - तीस
+  - चालीस
+  - पचास
+  - सय
+  - कति
+  - धेरै
+  second_names:
+  - बहादुर
+  - कुमार
+  - कुमारी
+  - प्रसाद
+  caution: को may mean who, ले may mean take, पछि may mean later; these are never joined automatically
+  corrections:
+  - wrong: घर पर्तिर
+    right: घरपर्तिर
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: कानुन बमोजिम
+    right: कानुनबमोजिम
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: नियम अनुसार
+    right: नियमअनुसार
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: बजार देखि
+    right: बजारदेखि
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: घर बाट
+    right: घरबाट
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: स्कुल मा
+    right: स्कुलमा
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: चार वटा
+    right: चारवटा
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: दुई जना
+    right: दुईजना
+    evidence: derived
+    page: 50
+    action: apply
+  must_not_change:
+  - page: 50
+    words:
+    - घरपर्तिर
+    - कानुनबमोजिम
+    - नियमअनुसार
+    - बजारदेखि
+    - घरबाट
+    - स्कुलमा
+    - चारवटा
+    - दुईजना
+    - इन्द्रबहादुर
+    - शिवकुमार
+    - लक्ष्मीप्रसाद
+- id: KP-R15
+  title: Adjective and noun are written apart
+  pages:
+  - 29
+  - 50
+  never: split a compound that is not listed
+  corrections:
+  - wrong: शुभकामना
+    right: शुभ कामना
+    evidence: derived
+    page: 50
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: शुभविवाह
+    right: शुभ विवाह
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: शुभसन्देश
+    right: शुभ सन्देश
+    evidence: derived
+    page: 50
+    action: apply
+  - wrong: शुभरात्रि
+    right: शुभ रात्रि
+    evidence: derived
+    page: 50
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: रात्रिसेवा
+    right: रात्रि सेवा
+    evidence: derived
+    page: 50
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: गाडेघाउ
+    right: गाडे घाउ
+    evidence: derived
+    page: 50
+    action: suggest
+    note: wrong form is also a Shabdakosh headword and may be a different word
+  - wrong: हिउँदेमकै
+    right: हिउँदे मकै
+    evidence: derived
+    page: 50
+    action: apply
+  must_not_change:
+  - page: 50
+    words:
+    - शुभ कामना
+    - शुभ विवाह
+    - शुभ सन्देश
+    - शुभ रात्रि
+    - रात्रि सेवा
+    - गाडे घाउ
+    - हिउँदे मकै
+- id: KP-R17
+  title: Joining and separating verbs
+  pages:
+  - 30
+  - 50
+  - 51
+  - 52
+  vectors:
+  - सक्
+  - दिय
+  - दिइ
+  - दिन्
+  - हाल
+  - रह
+  - बस्
+  aux:
+  - पर्छ
+  - पर्दछ
+  - पर्‍यो
+  - पर्ने
+  - पर्थ्यो
+  - पर्दैन
+  - थियो
+  - हुन्छ
+  - हुन्थ्यो
+  - सक्छ
+  - सक्यो
+  - सक्दैन
+  - सक्ने
+  - लाग्यो
+  - लाग्छ
+  - छ
+  - छु
+  - छन्
+  - छौँ
+  - हुँदा
+  - पाउँछ
+  da_aux:
+  - थियो
+  - थिए
+  - थिइन्
+  - हो
+  - हुने
+  - होला
+  - होलान्
+  corrections:
+  - wrong: खाइ सक्यो
+    right: खाइसक्यो
+    evidence: derived
+    page: 51
+    action: apply
+  - wrong: गरि दियो
+    right: गरिदियो
+    evidence: derived
+    page: 51
+    action: apply
+  - wrong: हेरि रहन्छु
+    right: हेरिरहन्छु
+    evidence: derived
+    page: 51
+    action: apply
+  - wrong: गरि बस्छ
+    right: गरिबस्छ
+    evidence: derived
+    page: 51
+    action: apply
+  - wrong: जानुपर्छ
+    right: जानु पर्छ
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: हुनुथियो
+    right: हुनु थियो
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: सक्नुहुन्छ
+    right: सक्नु हुन्छ
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: जानसक्छ
+    right: जान सक्छ
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: पर्नसक्छ
+    right: पर्न सक्छ
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: हिँड्नलाग्यो
+    right: हिँड्न लाग्यो
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: छुट्नेछ
+    right: छुट्ने छ
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: उठ्नेछ
+    right: उठ्ने छ
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: नाच्नेहुँदा
+    right: नाच्ने हुँदा
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: सुन्दोहो
+    right: सुन्दो हो
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: पर्छहोला
+    right: पर्छ होला
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: सुनाउँदोथियो
+    right: सुनाउँदो थियो
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: गर्दाहुने
+    right: गर्दा हुने
+    evidence: derived
+    page: 52
+    action: apply
+  - wrong: पढ्दैथिइन्
+    right: पढ्दै थिइन्
+    evidence: derived
+    page: 52
+    action: apply
+  must_not_change:
+  - page: 30
+    words:
+    - भनेको छ
+    - लेख्दै थियो
+    - खाएका छौँ
+    - पढ्दै होली
+    - भनी सक्यो
+    - गरी दियो
+    - खाई हेर्छ
+    - खाइसक्यो
+    - ल्याइदिइसक्यो
+    - लेखिदियो
+  - page: 51
+    words:
+    - गरिबस्छ
+    - हेरिरहन्छु
+    - गरिदियो
+    - भनिदिइसकेँ
+    - खाइसकिदिइहाल्नु
+    - रहेछ
+    - गरेछ
+    - हिँडिछ
+    - निदाएछ
+    - भनेछु
+    - मानिछन्
+    - गरिछे
+    - नखाऊ
+    - नआओस्
+    - लडिनछ
+    - पुगिनछ
+    - हुँदैन
+    - जाँदिनँ
+  - page: 52
+    words:
+    - जानु पर्छ
+    - हुनु थियो
+    - सक्नु हुन्छ
+    - जान सक्छ
+    - पर्न सक्छ
+    - हिँड्न लाग्यो
+    - छुट्ने छ
+    - उठ्ने छ
+    - नाच्ने हुँदा
+    - सुन्दो हो
+    - पर्छ होला
+    - सुनाउँदो थियो
+    - खाँदो हो
+    - गर्दा हुने
+    - जाँदा जाँदै
+    - पढ्दै थिइन्
+    - खाँदै हिँड्छ
+    - रुदी हो
+    - जाँदैन
+    - सुन्दैन

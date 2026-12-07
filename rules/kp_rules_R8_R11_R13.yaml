@@ -1,0 +1,279 @@
+meta:
+  batch: 2
+  resolutions:
+  - 8
+  - 11
+  - 13
+  verified_by: Claude second reading at higher resolution, 2026-12-03, delegated by Anudip; no independent
+    human check
+rules:
+- id: KP-R08
+  title: Numerals may take long ई but never long ऊ
+  resolution_pages:
+  - 28
+  basis_pages:
+  - 45
+  - 46
+  precondition: word is a numeral
+  requirement: 'Never write ऊ in a numeral. Keep the prevailing long ई; p.46 records that this was settled
+    by majority, without calling short spellings unscientific.
+
+    '
+  default_action: abstain
+  corrections:
+  - wrong: ऊनासी
+    right: उनासी
+    evidence: derived
+    page: 45
+    action: apply
+  - wrong: ऊन्तीस
+    right: उन्तीस
+    evidence: derived
+    page: 45
+    action: apply
+  - wrong: ऊन्चालीस
+    right: उन्चालीस
+    evidence: derived
+    page: 45
+    action: apply
+  - wrong: तिन
+    right: तीन
+    evidence: derived
+    page: 45
+    action: context
+    note: 'p.45-46: short vowels in numerals are not rejected by the book; never changed automatically'
+  - wrong: बिस
+    right: बीस
+    evidence: derived
+    page: 45
+    action: context
+    note: 'p.45-46: short vowels in numerals are not rejected by the book; never changed automatically'
+  - wrong: तिस
+    right: तीस
+    evidence: derived
+    page: 45
+    action: context
+    note: 'p.45-46: short vowels in numerals are not rejected by the book; never changed automatically'
+  must_not_change:
+  - page: 28
+    words:
+    - तीन
+    - बीस
+    - तीस
+    - सत्ताईस
+    - एकचालीस
+    - पैँतालीस
+    - उन्तीस
+    - उन्चालीस
+    - उनासी
+  review_2026-12-05: 'Finding 1 accepted after checking p.45: only ऊ in numerals is changed.'
+- id: KP-R11
+  title: No extra ग where only ङ is pronounced
+  resolution_pages:
+  - 28
+  - 29
+  basis_pages:
+  - 46
+  - 47
+  precondition: the word is listed as one whose pronunciation has ङ with no ग
+  requirement: Write final ङ. English spelling is not a basis for Nepali spelling.
+  default_action: abstain
+  never: remove ग from ङ्ग by pattern (पुलिङ्ग and गङ्गा keep it)
+  corrections:
+  - wrong: दार्जिलिङ्ग
+    right: दार्जिलिङ
+    evidence: stated
+    page: 47
+    action: apply
+  - wrong: दार्जीलिङ
+    right: दार्जिलिङ
+    evidence: derived
+    page: 47
+    action: apply
+    note: p.47 describes this long vowel but does not print the word; vowel length, cf. KP-R02
+  - wrong: दार्जीलिङ्ग
+    right: दार्जिलिङ
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: कालेबुङ्ग
+    right: कालेबुङ
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: खर्साङ्ग
+    right: खर्साङ
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: गुरुङ्ग
+    right: गुरुङ
+    evidence: derived
+    page: 47
+    action: apply
+  - wrong: तामाङ्ग
+    right: तामाङ
+    evidence: derived
+    page: 47
+    action: apply
+  must_not_change:
+  - page: 29
+    words:
+    - दार्जिलिङ
+    - कालेबुङ
+    - खर्साङ
+    - गुरुङ
+    - तामाङ
+  - page: 47
+    words:
+    - पुलिङ्ग
+- id: KP-R13
+  title: Linear form for uneven conjuncts
+  resolution_pages:
+  - 29
+  basis_pages:
+  - 48
+  - 49
+  precondition: one of the listed clusters; word origin does not matter
+  requirement: Write the listed clusters in linear form (virama followed by U+200C). The list is closed;
+    other stacked conjuncts are left as they are.
+  default_action: apply
+  decision: 'D3, Anudip, 2026-12-03: linear form, as on p.29 and in the p.49 table; the p.48 bold heading
+    reads the other way'
+  clusters_shown_by_book:
+  - ङ्क
+  - ङ्ख
+  - ङ्ग
+  - ङ्घ
+  - ङ्म
+  - ट्ट
+  - ढ्न
+  - ड्न
+  - ड्ग
+  never: remove or move U+200D, which Nepali uses elsewhere (as in गर्‍यो)
+  corrections:
+  - wrong: अङ्क
+    right: अङ्‌क
+    evidence: derived
+    page: 49
+    action: apply
+    note: preferred rendering in the p.49 table; the other rendering is not called wrong
+  - wrong: सङ्कलन
+    right: सङ्‌कलन
+    evidence: derived
+    page: 49
+    action: apply
+    note: preferred rendering in the p.49 table; the other rendering is not called wrong
+  - wrong: सङ्गृहीत
+    right: सङ्‌गृहीत
+    evidence: derived
+    page: 49
+    action: apply
+    note: preferred rendering in the p.49 table; the other rendering is not called wrong
+  - wrong: चढ्नु
+    right: चढ्‌नु
+    evidence: derived
+    page: 49
+    action: apply
+    note: preferred rendering in the p.49 table; the other rendering is not called wrong
+  - wrong: सङ्ख्या
+    right: सङ्‌ख्या
+    evidence: derived
+    page: 49
+    action: apply
+    note: preferred rendering in the p.49 table; the other rendering is not called wrong
+  - wrong: टङ्कन
+    right: टङ्‌कन
+    evidence: derived
+    page: 49
+    action: apply
+    note: preferred rendering in the p.49 table; the other rendering is not called wrong
+  - wrong: वाङ्मय
+    right: वाङ्‌मय
+    evidence: derived
+    page: 49
+    action: apply
+    note: preferred rendering in the p.49 table; the other rendering is not called wrong
+  - wrong: छुट्ट्याएर
+    right: छुट्‌ट्याएर
+    evidence: derived
+    page: 49
+    action: apply
+    note: preferred rendering in the p.49 table; the other rendering is not called wrong
+  - wrong: शङ्का
+    right: शङ्‌का
+    evidence: derived
+    page: 29
+    action: apply
+  - wrong: सङ्घ
+    right: सङ्‌घ
+    evidence: derived
+    page: 29
+    action: apply
+  - wrong: सङ्ग्रह
+    right: सङ्‌ग्रह
+    evidence: derived
+    page: 29
+    action: apply
+  - wrong: छुट्ट्याउनु
+    right: छुट्‌ट्याउनु
+    evidence: derived
+    page: 29
+    action: apply
+  - wrong: छट्टु
+    right: छट्‌टु
+    evidence: derived
+    page: 48
+    action: apply
+  - wrong: छाङ्गू
+    right: छाङ्‌गू
+    evidence: derived
+    page: 48
+    action: apply
+  - wrong: खड्ग
+    right: खड्‌ग
+    evidence: derived
+    page: 49
+    action: apply
+  - wrong: लड्नु
+    right: लड्‌नु
+    evidence: derived
+    page: 49
+    action: apply
+  - wrong: पढ्नु
+    right: पढ्‌नु
+    evidence: derived
+    page: 49
+    action: apply
+  must_not_change:
+  - page: 48
+    words:
+    - द्वन्द्व
+    - ह्वात्त
+    - बुद्ध
+    - बौद्धिक
+    - पद्म
+  - page: 49
+    words:
+    - विद्या
+    - यद्यपि
+    - भक्त
+    - संयुक्त
+    - बुद्धि
+    - द्वित्व
+  review_2026-12-05: p.48-49 encourage the linear form and call the two forms alternatives. Applying it
+    follows decision D3; the engine can switch it off (--no-linear). Open for Anudip to confirm.
+ordering:
+- listed exceptions override general patterns
+- spelling rules match on the form with U+200C removed after virama
+- KP-R13 runs last, so it never hides a word from an earlier rule
+- two rules proposing different results for one word means abstain and log
+open_questions: []
+decisions:
+- id: D3
+  date: 2026-12-03
+  text: Linear conjunct form is the target.
+- id: Q4
+  date: 2026-12-03
+  text: तिन, बिस and every ambiguous word are decided from the sentence and the neighbouring words; if
+    these do not decide, do not change.
